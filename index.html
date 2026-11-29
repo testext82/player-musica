@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <!-- La pagina comunica solo con Dropbox; con MusicBrainz soltanto quando chiedi «Album che non hai» (riceve il nome dell'artista) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://api.dropboxapi.com https://content.dropboxapi.com https://musicbrainz.org https://it.wikipedia.org https://en.wikipedia.org https://www.wikidata.org https://upload.wikimedia.org; media-src https://*.dropboxusercontent.com blob: https://*.rai.it https://*.msvdn.net https://*.xdevel.com https://*.ithost.it; img-src 'self' data: blob: https://*.dropboxusercontent.com https://upload.wikimedia.org; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://api.dropboxapi.com https://content.dropboxapi.com https://musicbrainz.org https://it.wikipedia.org https://en.wikipedia.org https://www.wikidata.org https://upload.wikimedia.org; media-src https://*.dropboxusercontent.com blob: https://*.rai.it https://*.msvdn.net https://*.xdevel.com https://*.ithost.it https://streamingv2.shoutcast.com https://icstream.rds.radio https://*.unitedradio.it https://*.fluidstream.net https://*.fluidstream.eu https://radioitaliasmi.akamaized.net https://*.inmystream.it:* https://*.newradio.it:* https://streaming.centrosuono.com:8443 https://*.streamfm.it:* https://ssl1.mediastreaming.it:7010 https://radio.vaticannews.va https://dreamsiteradiocp5.com; img-src 'self' data: blob: https://*.dropboxusercontent.com https://upload.wikimedia.org; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Basalto">
@@ -138,6 +138,8 @@ details summary{cursor:pointer;font-weight:700;font-size:15px;padding:4px 0}
 .auxmid{display:flex;gap:8px}
 .card .art.rart{display:flex;align-items:flex-end;justify-content:flex-start;padding:12px;color:#fff;font-weight:700;font-size:19px;line-height:1.15;text-align:left;letter-spacing:-.01em}
 .hrow .card .art.rart{font-size:16px;padding:10px}.rgrid{margin-top:18px}
+.rfav{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px}.rfav .card .art.rart{font-size:14px;padding:9px}.rfav .t1{font-size:13px}.rfav .t2{font-size:11px}
+.rrow{gap:6px;padding:4px 0}.rmain{display:flex;align-items:center;gap:14px;flex:1;min-width:0;text-align:left}.rrow .rart{width:48px;height:48px;border-radius:8px;color:#fff;font-size:13px;font-weight:700;letter-spacing:-.01em}.rrow.on .t1{color:var(--acc)}.rstar.on{color:#e8b73a}
 .rcard.on .t1{color:var(--acc)}.rplay{position:absolute;top:8px;right:8px;color:#fff;display:flex}
 .pout{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px auto 0;height:34px;padding:0 14px;border-radius:17px;background:var(--surf);font-size:13px;font-weight:600;color:var(--mut);max-width:100%}
 .pout.on{color:var(--acc)}.pout svg{flex:none}.pout span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -343,7 +345,7 @@ a.item{color:inherit;text-decoration:none}
 
 <script>
 'use strict';
-const VERSION = '1.66';
+const VERSION = '1.67';
 const AUTH_URL = 'https://www.dropbox.com/oauth2/authorize';
 const TOKEN_URL = 'https://api.dropboxapi.com/oauth2/token';
 const API = 'https://api.dropboxapi.com/2/';
@@ -1318,14 +1320,71 @@ let actBy = null, pausedLogged = false, lastBeat = 0;
    Solo questi indirizzi sono permessi dalle regole di sicurezza della pagina; se un flusso cambia indirizzo, la regola che
    lo blocca finisce nel registro. Per ogni stazione più indirizzi: se uno non risponde provo il successivo. */
 const RADIO = [
-  { id: 'rai1', name: 'Rai Radio 1', short: 'R1', color: '#1d4f91', fmt: 'MP3', urls: ['https://icestreaming.rai.it/1.mp3'] },
-  { id: 'rai2', name: 'Rai Radio 2', short: 'R2', color: '#b3262d', fmt: 'MP3', urls: ['https://icestreaming.rai.it/2.mp3'] },
-  { id: 'rai3', name: 'Rai Radio 3', short: 'R3', color: '#23704a', fmt: 'MP3', urls: ['https://icestreaming.rai.it/3.mp3'] },
-  { id: 'deejay', name: 'Radio Deejay', short: 'DJ', color: '#26262b', fmt: 'AAC', urls: ['https://4c4b867c89244861ac216426883d1ad0.msvdn.net/radiodeejay/radiodeejay/play1.m3u8', 'https://streamcdnb1-4c4b867c89244861ac216426883d1ad0.msvdn.net/radiodeejay/radiodeejay/play1.m3u8', 'https://4c4b867c89244861ac216426883d1ad0.msvdn.net/radiodeejay/radiodeejay/master_ma.m3u8'] },
-  { id: 'capital', name: 'Radio Capital', short: 'C', color: '#8c1d40', fmt: 'AAC', urls: ['https://4c4b867c89244861ac216426883d1ad0.msvdn.net/radiocapital/radiocapital/play1.m3u8', 'https://streamcdng18-4c4b867c89244861ac216426883d1ad0.msvdn.net/radiocapital/radiocapital/play1.m3u8', 'https://4c4b867c89244861ac216426883d1ad0.msvdn.net/radiocapital/radiocapital/master_ma.m3u8'] },
-  { id: 'retesport', name: 'Retesport', short: 'RS', color: '#8e2a1c', fmt: 'AAC', urls: ['https://icecast.ithost.it/retesport.ogg'] },
-  { id: 'lifegate', name: 'LifeGate Radio', short: 'LG', color: '#2c5e50', fmt: 'MP3', urls: ['https://stream2.xdevel.com/audio0s975809-423/stream/icecast.audio'] },
+  { id: 'rai1', name: 'Rai Radio 1', short: 'R1', cats: 'naz', where: 'Nazionale', color: '#1d4f91', urls: ['https://icestreaming.rai.it/1.mp3', 'https://icestr-9511ff7r45b03c2.rai.it/1.mp3'] },
+  { id: 'rai2', name: 'Rai Radio 2', short: 'R2', cats: 'naz', where: 'Nazionale', color: '#b3262d', urls: ['https://icestreaming.rai.it/2.mp3', 'https://icestr-9511ff7r45b03c2.rai.it/2.mp3'] },
+  { id: 'rai3', name: 'Rai Radio 3', short: 'R3', cats: 'naz', where: 'Nazionale', color: '#23704a', urls: ['https://icestreaming.rai.it/3.mp3', 'https://icestr-9511ff7r45b03c2.rai.it/3.mp3'] },
+  { id: 'rtl', name: 'RTL 102.5', short: 'RTL', cats: 'naz', where: 'Nazionale', urls: ['https://streamingv2.shoutcast.com/rtl-1025'] },
+  { id: 'deejay', name: 'Radio Deejay', short: 'DJ', cats: 'naz', where: 'Nazionale', color: '#26262b', urls: ['https://4c4b867c89244861ac216426883d1ad0.msvdn.net/radiodeejay/radiodeejay/play1.m3u8', 'https://streamcdnb1-4c4b867c89244861ac216426883d1ad0.msvdn.net/radiodeejay/radiodeejay/play1.m3u8', 'https://4c4b867c89244861ac216426883d1ad0.msvdn.net/radiodeejay/radiodeejay/master_ma.m3u8'] },
+  { id: 'capital', name: 'Radio Capital', short: 'C', cats: 'naz', where: 'Nazionale', color: '#8c1d40', urls: ['https://4c4b867c89244861ac216426883d1ad0.msvdn.net/radiocapital/radiocapital/play1.m3u8', 'https://streamcdng18-4c4b867c89244861ac216426883d1ad0.msvdn.net/radiocapital/radiocapital/play1.m3u8', 'https://4c4b867c89244861ac216426883d1ad0.msvdn.net/radiocapital/radiocapital/master_ma.m3u8'] },
+  { id: 'm2o', name: 'm2o', short: 'm2o', cats: 'naz', where: 'Nazionale', urls: ['https://4c4b867c89244861ac216426883d1ad0.msvdn.net/radiom2o/radiom2o/master_ma.m3u8', 'https://streamcdnf26-4c4b867c89244861ac216426883d1ad0.msvdn.net/radiom2o/radiom2o/master_ma.m3u8', 'https://4c4b867c89244861ac216426883d1ad0.msvdn.net/radiom2o/radiom2o/play1.m3u8'] },
+  { id: 'rds', name: 'RDS', short: 'RDS', cats: 'naz', where: 'Nazionale', urls: ['https://icstream.rds.radio/rds'] },
+  { id: 'r105', name: 'Radio 105', short: '105', cats: 'naz', where: 'Nazionale', urls: ['https://icecast.unitedradio.it/Radio105.mp3', 'https://icy.unitedradio.it/Radio105.mp3'] },
+  { id: 'virgin', name: 'Virgin Radio', short: 'VR', cats: 'naz', where: 'Nazionale', urls: ['https://icecast.unitedradio.it/Virgin.mp3', 'https://icy.unitedradio.it/Virgin.mp3'] },
+  { id: 'r101', name: 'R101', short: '101', cats: 'naz', where: 'Nazionale', urls: ['https://icecast.unitedradio.it/r101'] },
+  { id: 'rmc', name: 'Radio Monte Carlo', short: 'RMC', cats: 'naz', where: 'Nazionale', urls: ['https://icy.unitedradio.it/RMC.aac', 'https://icecast.unitedradio.it/RMC.mp3'] },
+  { id: 'kisskiss', name: 'Radio Kiss Kiss', short: 'KK', cats: 'naz', where: 'Nazionale', urls: ['https://ice08.fluidstream.net/KissKiss.mp3'] },
+  { id: 'italia', name: 'Radio Italia', short: 'RI', cats: 'naz', where: 'Nazionale', urls: ['https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/stream01/streamPlaylist.m3u8'] },
+  { id: 'freccia', name: 'Radiofreccia', short: 'RF', cats: 'naz', where: 'Nazionale', urls: ['https://streamingv2.shoutcast.com/radiofreccia', 'https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S3160845/0tuSetc8UFkF/playlist_audio.m3u8'] },
+  { id: 'zeta', name: 'Radio Zeta', short: 'Z', cats: 'naz', where: 'Nazionale', urls: ['https://streamingv2.shoutcast.com/radio-zeta'] },
+  { id: 'subasio', name: 'Radio Subasio', short: 'SU', cats: 'naz', where: 'Nazionale', urls: ['https://icy.unitedradio.it/Subasio.mp3'] },
+  { id: 'lattemiele', name: 'Radio LatteMiele', short: 'LM', cats: 'naz', where: 'Nazionale', urls: ['https://sr15.inmystream.it/stream/lattemiele'] },
+  { id: 'cuore', name: 'Radio Cuore', short: 'CU', cats: 'naz', where: 'Nazionale', urls: ['https://mediahit.inmystream.it:9001/stream2'] },
+  { id: 'lifegate', name: 'LifeGate Radio', short: 'LG', cats: 'naz', where: 'Milano · 105.1 FM', color: '#2c5e50', urls: ['https://stream2.xdevel.com/audio0s975809-423/stream/icecast.audio', 'https://stream3.xdevel.com/audio0s975809-424/stream/icecast.audio'] },
+  { id: 'maria', name: 'Radio Maria', short: 'RM', cats: 'naz', where: 'Nazionale', urls: ['https://dreamsiteradiocp5.com/proxy/rmitalia?mp=/stream'] },
+  { id: 'vaticana', name: 'Radio Vaticana', short: 'RV', cats: 'naz', where: 'Roma · 103.8 FM', urls: ['https://radio.vaticannews.va/stream-it'] },
+  { id: 'rai3c', name: 'Rai Radio 3 Classica', short: 'R3C', cats: 'rai', where: 'Rai', urls: ['https://icestr-9511ff7r45b03c2.rai.it/5.mp3', 'https://icestreaming.rai.it/5.mp3'] },
+  { id: 'raitti', name: 'Rai Radio Tutta Italiana', short: 'RTI', cats: 'rai', where: 'Rai', urls: ['https://icestr-9511ff7r45b03c2.rai.it/4.mp3', 'https://icestreaming.rai.it/4.mp3'] },
+  { id: 'raiiso', name: 'Rai Isoradio', short: 'ISO', cats: 'rai', where: 'Rai · traffico', urls: ['https://icestr-9511ff7r45b03c2.rai.it/6.mp3', 'https://icestreaming.rai.it/6.mp3'] },
+  { id: 'raigr', name: 'Rai GR Parlamento', short: 'GR', cats: 'rai', where: 'Rai', urls: ['https://icestr-9511ff7r45b03c2.rai.it/7.mp3', 'https://icestreaming.rai.it/7.mp3'] },
+  { id: 'rai1s', name: 'Rai Radio 1 Sport', short: 'R1S', cats: 'rai sport', where: 'Rai', urls: ['https://icestr-9511ff7r45b03c2.rai.it/13.mp3', 'https://icestreaming.rai.it/13.mp3'] },
+  { id: 'railive', name: 'Rai Radio Live Napoli', short: 'RLN', cats: 'rai', where: 'Rai', urls: ['https://icestr-9511ff7r45b03c2.rai.it/10.mp3', 'https://icestreaming.rai.it/10.mp3'] },
+  { id: 'rainoname', name: 'Rai No Name Radio', short: 'NN', cats: 'rai', where: 'Rai', urls: ['https://icestr-9511ff7r45b03c2.rai.it/15.mp3', 'https://icestreaming.rai.it/15.mp3'] },
+  { id: 'raikids', name: 'Rai Radio Kids', short: 'RK', cats: 'rai', where: 'Rai', urls: ['https://icestr-9511ff7r45b03c2.rai.it/11.mp3', 'https://icestreaming.rai.it/11.mp3'] },
+  { id: 'retesport', name: 'Retesport', short: 'RS', cats: 'roma sport', where: 'Roma · 104.2 FM', color: '#8e2a1c', urls: ['https://icecast.ithost.it/retesport.ogg'] },
+  { id: 'cssport', name: 'Centro Suono Sport', short: 'CSS', cats: 'roma sport', where: 'Roma · 101.5 FM', urls: ['https://streaming.centrosuono.com:8443/cssport.mp3'] },
+  { id: 'romanista', name: 'Radio Romanista', short: 'RR', cats: 'roma sport', where: 'Roma · 97.7 FM', urls: ['https://romanista.newradio.it/stream', 'https://nr9.newradio.it:19371/stream?ext=.mp3'] },
+  { id: 'radioradio', name: 'Radio Radio', short: 'RAD', cats: 'roma sport', where: 'Roma · 104.5 FM', urls: ['https://sr6.inmystream.it:18102/stream'] },
+  { id: 'sportiva', name: 'Radio Sportiva', short: 'SP', cats: 'sport', where: 'Nazionale', urls: ['https://mediahit.inmystream.it:9000/stream'] },
+  { id: 'dsr', name: 'Dimensione Suono Roma', short: 'DSR', cats: 'roma', where: 'Roma · 101.9 FM', urls: ['https://icstream.rds.radio/dsr'] },
+  { id: 'dssoft', name: 'Dimensione Suono Soft', short: 'DSS', cats: 'roma', where: 'Roma · 105.3 FM', urls: ['https://icstream.rds.radio/dssc'] },
+  { id: 'globo', name: 'Radio Globo', short: 'GL', cats: 'roma', where: 'Roma · 99.6 FM', urls: ['https://globo.newradio.it/globorm64'] },
+  { id: 'globovintage', name: 'Globo Vintage Radio', short: 'GV', cats: 'roma', where: 'Roma · 100.7 FM', urls: ['https://m100.newradio.it/m100-128'] },
+  { id: 'radiorock', name: 'Radio Rock', short: 'RCK', cats: 'roma', where: 'Roma · 106.6 FM', urls: ['https://rrock.fluidstream.eu/radiorock.aac'] },
+  { id: 'csuono', name: 'Radio Centro Suono', short: 'CS', cats: 'roma', where: 'Roma · 101.3 FM', urls: ['https://streaming.centrosuono.com:8443/csuono.mp3'] },
+  { id: 'manamana', name: 'Radio Manà Manà', short: 'MM', cats: 'roma', where: 'Roma · 88.1 FM', urls: ['https://bay1.streamfm.it:8040/aacp'] },
+  { id: 'mambo', name: 'Radio Mambo', short: 'MB', cats: 'roma', where: 'Roma · 106.9 FM', urls: ['https://mambo.newradio.it/stream'] },
+  { id: 'spazio', name: 'Spazio Radio', short: 'SR', cats: 'roma', where: 'Roma · 92.9 FM', urls: ['https://ssl1.mediastreaming.it:7010/'] },
+  { id: 'rtr99', name: 'RTR99 · Radio Ti Ricordi', short: '99', cats: 'roma', where: 'Roma', urls: ['https://rtr99.fluidstream.eu/rtr99.aac'] },
+  { id: 'cusano', name: 'Radio Cusano Campus', short: 'CC', cats: 'roma', where: 'Roma · 89.1 FM', urls: ['https://bay5.streamfm.it:18908/stream'] },
+  { id: 'rtlbest', name: 'RTL 102.5 Best', short: 'RB', cats: 'tema', where: 'Successi di sempre', urls: ['https://streamingv2.shoutcast.com/rtl-1025-best'] },
+  { id: 'rdsrelax', name: 'RDS Relax', short: 'RX', cats: 'tema', where: 'Musica rilassante', urls: ['https://icstream.rds.radio/rdsrelax'] },
+  { id: 'subasioxl', name: 'Radio Subasio XL', short: 'SXL', cats: 'tema', where: 'Successi italiani', urls: ['https://icy.unitedradio.it/SubasioXL.mp3'] },
+  { id: 'rockitalia', name: 'Radio Rock Italia', short: 'RKI', cats: 'tema', where: 'Rock italiano', urls: ['https://rrock.fluidstream.eu/radiorock_ita.mp3'] },
+  { id: 'classica', name: 'Radio Classica', short: 'CL', cats: 'tema', where: 'Musica classica', urls: ['https://f027b3b473cf4361.msvdn.net/icecastRelay/S18953915/icecast'] },
+  { id: 'kkitalia', name: 'Kiss Kiss Italia', short: 'KKI', cats: 'tema', where: 'Musica italiana', urls: ['https://ice08.fluidstream.net/KKItalia.aac'] },
+  { id: 'happy', name: 'Happy Station Radio', short: 'HS', cats: 'tema', where: 'Roma · dance', urls: ['https://rtr99.fluidstream.eu/rtr99_happy.mp3'] },
 ];
+const RADIO_CATS = [['naz', 'Nazionali'], ['roma', 'Roma'], ['sport', 'Sport'], ['rai', 'Rai tematiche'], ['tema', 'Musica a tema']];
+const RADIO_FAV0 = ['rai1', 'rai2', 'rai3', 'deejay', 'capital', 'retesport', 'lifegate'];   // preferite di partenza (le stazioni che avevi)
+for (const r of RADIO) {          // formato dal primo indirizzo; colore di riquadro stabile per le stazioni senza colore scelto
+  const u = r.urls[0];
+  r.fmt = /m3u8/.test(u) ? 'AAC' : /\.aac|aacp|retesport/.test(u) ? 'AAC' : /\.mp3|mp3$/.test(u) || /rai\.it/.test(u) ? 'MP3' : '';
+  if (!r.color) { let x = 0; for (const ch of r.id) x = (x * 31 + ch.charCodeAt(0)) >>> 0; r.color = hslHex(x % 360, 0.42, 0.33); }
+}
+function hslHex(hh, ss, ll) {
+  const f = n => { const k = (n + hh / 30) % 12, a = ss * Math.min(ll, 1 - ll), c = ll - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)); return Math.round(c * 255).toString(16).padStart(2, '0'); };
+  return '#' + f(0) + f(8) + f(4);
+}
 const RAD = { el: null, st: null, by: null, fail: false, want: false, wd: 0, retryT: 0, lastCt: 0, lastProg: 0, sys: 0, song: '', urlI: 0, tries: 0, pausedAt: 0, poll: 0, t0: 0, art: {}, good: {} };
 /* ripartenza automatica: se è iOS a fermare la musica (microfono, Siri, chiamata), riparte quando l'interruzione finisce */
 let sysPause = 0, sysHid = false, visAt = 0, stalledLogged = '';
@@ -2856,7 +2915,10 @@ function radioRetry(why, nextUrl) {
   RAD.retryT = setTimeout(() => { RAD.retryT = 0; if (RAD.st === s.id && RAD.want) radioLoad(); }, wait);
 }
 function radioToggle() { if (!RAD.st) return; if (radioOn()) radioPause('tasto'); else radioPlay('tasto'); }
-function radioStep(d) { const i = RADIO.findIndex(s => s.id === RAD.st); radioStart(RADIO[(i + d + RADIO.length) % RADIO.length].id); }
+function radioStep(d) {           // ⏮ ⏭: tra le preferite se suona una preferita, altrimenti tra tutte
+  const favs = radioFavIds(), list = favs.includes(RAD.st) ? favs : RADIO.map(s => s.id), i = list.indexOf(RAD.st);
+  radioStart(list[(i + d + list.length) % list.length]);
+}
 function radioInterruptionEnded(source) {
   if (!RAD.sys) return;
   const start = RAD.sys, age = Date.now() - start; RAD.sys = 0;
@@ -2910,19 +2972,73 @@ function radioPaint() {
   document.querySelectorAll('[data-radio]').forEach(b => {
     const on = b.dataset.radio === RAD.st, playing = on && radioOn();
     b.classList.toggle('on', on); const sub = b.querySelector('.t2');
-    if (sub) sub.textContent = on ? radioState('In onda', 'In pausa') : radioStation(b.dataset.radio).fmt;
+    if (sub) sub.textContent = on ? radioState('In onda', 'In pausa') : radioSub(radioStation(b.dataset.radio));
     const ico = b.querySelector('.rplay'); if (ico) ico.innerHTML = playing ? ic('eq', 18) : '';
   });
   document.querySelectorAll('[data-radio-now]').forEach(e => e.replaceChildren(...radioNowKids()));
 }
+const radioSub = s => [s.where, s.fmt].filter(Boolean).join(' · ');
+const radFold = t => String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+let RADQ = '';
 function radioTile(s) {
   return h('button', { class: 'card rcard', 'data-radio': s.id, 'aria-label': s.name, onclick: () => RAD.st === s.id ? radioToggle() : radioStart(s.id) },
     h('div', { style: 'position:relative' }, radioTileArt(s), h('span', { class: 'rplay' })),
-    h('span', { class: 't1' }, s.name), h('span', { class: 't2' }, s.fmt));
+    h('span', { class: 't1' }, s.name), h('span', { class: 't2' }, radioSub(s)));
 }
-function radioGrid(row) { const g = h('div', { class: row ? 'hrow' : 'grid rgrid' }, ...RADIO.map(radioTile)); setTimeout(radioPaint, 0); return g; }
+// preferite: senza scelte tue valgono quelle di partenza; la prima stella le rende tue (salvate con gli altri preferiti)
+function radioFavIds() {
+  const ent = Object.entries(UD.rad || {});
+  if (!ent.length) return RADIO_FAV0.filter(id => radioStation(id));
+  return ent.filter(([id, v]) => v[0] && radioStation(id)).sort((x, y) => x[1][1] - y[1][1]).map(([id]) => id);
+}
+const radioIsFav = id => radioFavIds().includes(id);
+function radioFavToggle(id) {
+  const t = Date.now();
+  if (!Object.keys(UD.rad).length) RADIO_FAV0.forEach((x, i) => { UD.rad[x] = [1, t - 1000 + i]; });
+  const on = !(UD.rad[id] && UD.rad[id][0]);
+  UD.rad[id] = [on ? 1 : 0, t]; saveUD();
+  log(`☆ Radio «${radioStation(id).name}» ${on ? 'aggiunta alle' : 'tolta dalle'} preferite`);
+  radioFavsRepaint();
+}
+function radioStar(s) {
+  const on = radioIsFav(s.id);
+  return h('button', { class: 'ibtn rstar' + (on ? ' on' : ''), 'data-star': s.id, 'aria-label': on ? 'Togli dalle preferite' : 'Aggiungi alle preferite', onclick: () => radioFavToggle(s.id), html: ic(on ? 'starOn' : 'star', 22) });
+}
+function radioRow(s) {
+  return h('div', { class: 'item rrow', 'data-radio': s.id },
+    h('button', { class: 'rmain', 'aria-label': s.name, onclick: () => RAD.st === s.id ? radioToggle() : radioStart(s.id) },
+      h('div', { class: 'art rart', style: `background:${s.color}` }, s.short),
+      h('span', { class: 'txt' }, h('span', { class: 't1' }, s.name), h('span', { class: 't2' }, radioSub(s)))),
+    radioStar(s));
+}
+function radioFavsKids() {
+  const ids = radioFavIds();
+  if (!ids.length) return [h('p', { class: 'small mut' }, 'Tocca la stella accanto a una radio dell\'elenco per averla qui.')];
+  return [h('div', { class: 'grid rfav' }, ...ids.map(id => radioTile(radioStation(id))))];
+}
+function radioFavsRepaint() {
+  document.querySelectorAll('[data-radio-favs]').forEach(e => e.replaceChildren(...radioFavsKids()));
+  document.querySelectorAll('[data-star]').forEach(b => {
+    const on = radioIsFav(b.dataset.star); b.classList.toggle('on', on); b.innerHTML = ic(on ? 'starOn' : 'star', 22);
+    b.setAttribute('aria-label', on ? 'Togli dalle preferite' : 'Aggiungi alle preferite');
+  });
+  radioPaint();
+}
+function radioListKids(q) {
+  const n = radFold(q).trim();
+  if (n) {
+    const hits = RADIO.filter(s => radFold(s.name + ' ' + s.where).includes(n));
+    return hits.length ? hits.map(radioRow) : [h('p', { class: 'small mut' }, 'Nessuna radio con questo nome nell\'elenco. Se ne vuoi una che manca, chiedimela.')];
+  }
+  const out = [];
+  for (const [c, label] of RADIO_CATS) {
+    const list = RADIO.filter(s => s.cats.split(' ').includes(c)); if (!list.length) continue;
+    out.push(h('div', { class: 'sec-h' }, label), ...list.map(radioRow));
+  }
+  return out;
+}
 function radioNowKids() {
-  const s = radioStation(RAD.st); if (!s) return [h('p', { class: 'small mut' }, 'Tocca una stazione per ascoltarla.')];
+  const s = radioStation(RAD.st); if (!s) return [h('p', { class: 'small mut' }, 'Tocca una radio per ascoltarla.')];
   const playing = radioOn();
   return [h('div', { class: 'between', style: 'gap:12px' },
     h('div', { style: 'min-width:0' }, h('div', { style: 'font-weight:700;font-size:17px' }, s.name), h('div', { class: 'small mut' }, radioState('In diretta', 'In pausa'))),
@@ -2930,11 +3046,17 @@ function radioNowKids() {
     h('button', { class: 'small mut', style: 'margin-top:10px', onclick: () => radioStop('tasto Spegni') }, curTrack() ? 'Spegni la radio e torna alla musica' : 'Spegni la radio')];
 }
 function viewRadio() {
+  const input = h('input', { type: 'search', enterkeyhint: 'search', autocomplete: 'off', autocorrect: 'off', spellcheck: 'false', placeholder: `Cerca tra ${RADIO.length} radio`, 'aria-label': 'Cerca una radio', value: RADQ });
+  const list = h('div', { 'data-radio-list': '' }, ...radioListKids(RADQ));
+  let tm = null;
+  input.addEventListener('input', () => { RADQ = input.value; clearTimeout(tm); tm = setTimeout(() => { list.replaceChildren(...radioListKids(RADQ)); radioPaint(); }, 120); });
+  setTimeout(radioPaint, 0);
   return [NAV.length > 1 ? backBtnLabeled(prevLabel()) : null, h('h1', null, 'Radio'),
     h('div', { class: 'box', 'data-radio-now': '', style: 'margin-top:12px' }, ...radioNowKids()),
-    radioGrid(),
-    h('p', { class: 'small mut', style: 'margin-top:18px' }, 'Le radio trasmettono compresse (MP3 o AAC): la tua libreria resta in FLAC. La correzione di cuffie e casse e il crossfeed non si applicano alla radio. ⏮ ⏭ sulla schermata di blocco cambiano stazione. Dopo una pausa lunga la radio riprende dalla diretta.'),
-    h('p', { class: 'small mut' }, 'Il telefono si collega direttamente alle radio: vedono che c\'è un ascoltatore, come con le loro app, ma Basalto non manda cookie né dati e Dropbox non è coinvolto.')];
+    h('div', { class: 'sec-h' }, 'Preferite'), h('div', { 'data-radio-favs': '' }, ...radioFavsKids()),
+    h('div', { class: 'sec-h' }, 'Tutte le radio'), h('label', { class: 'search', html: ic('search', 18) }, input), list,
+    h('p', { class: 'small mut', style: 'margin-top:18px' }, 'Le radio trasmettono compresse (MP3 o AAC): la tua libreria resta in FLAC. La correzione di cuffie e casse e il crossfeed non si applicano alla radio. ⏮ ⏭ sulla schermata di blocco cambiano stazione tra le preferite. Dopo una pausa la radio riprende dalla diretta.'),
+    h('p', { class: 'small mut' }, 'Il telefono si collega direttamente alle radio: vedono che c\'è un ascoltatore, come con le loro app, ma Basalto non manda cookie né dati. Su Dropbox finisce solo l\'elenco delle tue preferite, nel file dei dati di Basalto.')];
 }
 
 /* ---------------- ripresa dal punto interrotto ---------------- */
@@ -5554,6 +5676,7 @@ const HIST_MAX = 3000;
 function normUD(d) {
   d = d && typeof d === 'object' ? d : {};
   return { v: 1, fav: d.fav && typeof d.fav === 'object' ? d.fav : {}, pl: d.pl && typeof d.pl === 'object' ? d.pl : {},
+    rad: d.rad && typeof d.rad === 'object' ? d.rad : {},                 // v1.67: radio preferite { id: [1|0, quando] }
     hist: Array.isArray(d.hist) ? d.hist.filter(e => Array.isArray(e) && typeof e[0] === 'string' && typeof e[1] === 'number') : [],
     agg: d.agg && typeof d.agg === 'object' ? d.agg : {}, aggUpto: typeof d.aggUpto === 'number' ? d.aggUpto : 0 };
 }
@@ -5565,7 +5688,7 @@ function saveUD() {
   if (Object.keys(OFFP.p).length) offSoon();                // playlist scaricate: brani aggiunti o tolti
   clearTimeout(udTimer); udTimer = setTimeout(syncUD, 3000);
 }
-function canonUD(u) { return JSON.stringify([Object.entries(u.fav).sort(), Object.entries(u.pl).sort(), u.hist, Object.entries(u.agg || {}).sort(), u.aggUpto || 0]); }
+function canonUD(u) { return JSON.stringify([Object.entries(u.fav).sort(), Object.entries(u.pl).sort(), u.hist, Object.entries(u.agg || {}).sort(), u.aggUpto || 0, Object.entries(u.rad || {}).sort()]); }
 // oltre i 3000 ascolti i più vecchi diventano un riepilogo mensile (ascolti, durata, album): servono alle statistiche.
 // Il riepilogo si unisce tra dispositivi prendendo il valore più alto: lo stesso ascolto non viene mai contato due volte.
 function rollHist(u) {
@@ -5593,6 +5716,7 @@ function mergeUD(a, b) {        // vince la modifica più recente, la cronologia
   for (const src of [a, b]) {
     for (const [k, v] of Object.entries(src.fav)) if (Array.isArray(v) && (!out.fav[k] || v[1] > out.fav[k][1])) out.fav[k] = v;
     for (const [id, p] of Object.entries(src.pl)) if (p && (!out.pl[id] || (p.t || 0) > (out.pl[id].t || 0))) out.pl[id] = p;
+    for (const [id, v] of Object.entries(src.rad || {})) if (Array.isArray(v) && (!out.rad[id] || v[1] > out.rad[id][1])) out.rad[id] = v;
   }
   const seen = new Set();
   for (const e of [...a.hist, ...b.hist].sort((x, y) => x[1] - y[1])) { const id = e[0] + '|' + e[1]; if (!seen.has(id)) { seen.add(id); out.hist.push(e); } }
@@ -5627,7 +5751,7 @@ async function syncUD() {
     const remote = await fetchRemoteUD();
     if (remote) UD = mergeUD(UD, remote);
     saveJSON(K.user, UD);
-    const hasData = Object.keys(UD.fav).length || Object.keys(UD.pl).length || UD.hist.length;
+    const hasData = Object.keys(UD.fav).length || Object.keys(UD.pl).length || UD.hist.length || Object.keys(UD.rad).length;
     const differs = remote ? canonUD(UD) !== canonUD(remote) : hasData;
     if (canWrite() && (udDirty || differs) && hasData) { await uploadUD(); udDirty = false; store(K.userDirty, null); }
     udLastSync = Date.now(); udError = '';
