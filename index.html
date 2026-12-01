@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <!-- La pagina comunica solo con Dropbox; con MusicBrainz soltanto quando chiedi «Album che non hai» (riceve il nome dell'artista) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://api.dropboxapi.com https://content.dropboxapi.com https://musicbrainz.org https://it.wikipedia.org https://en.wikipedia.org https://www.wikidata.org https://upload.wikimedia.org; media-src https://*.dropboxusercontent.com blob: https://*.rai.it https://*.msvdn.net https://*.xdevel.com https://*.ithost.it https://streamingv2.shoutcast.com https://icstream.rds.radio https://*.unitedradio.it https://*.fluidstream.net https://*.fluidstream.eu https://radioitaliasmi.akamaized.net https://*.inmystream.it:* https://*.newradio.it:* https://streaming.centrosuono.com:8443 https://*.streamfm.it:* https://ssl1.mediastreaming.it:7010 https://radio.vaticannews.va https://dreamsiteradiocp5.com; img-src 'self' data: blob: https://*.dropboxusercontent.com https://upload.wikimedia.org; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://api.dropboxapi.com https://content.dropboxapi.com https://musicbrainz.org https://it.wikipedia.org https://en.wikipedia.org https://www.wikidata.org https://upload.wikimedia.org https://lrclib.net; media-src https://*.dropboxusercontent.com blob: https://*.rai.it https://*.msvdn.net https://*.xdevel.com https://*.ithost.it https://streamingv2.shoutcast.com https://icstream.rds.radio https://*.unitedradio.it https://*.fluidstream.net https://*.fluidstream.eu https://radioitaliasmi.akamaized.net https://*.inmystream.it:* https://*.newradio.it:* https://streaming.centrosuono.com:8443 https://*.streamfm.it:* https://ssl1.mediastreaming.it:7010 https://radio.vaticannews.va https://dreamsiteradiocp5.com; img-src 'self' data: blob: https://*.dropboxusercontent.com https://upload.wikimedia.org; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Basalto">
@@ -141,6 +141,10 @@ details summary{cursor:pointer;font-weight:700;font-size:15px;padding:4px 0}
 .rfav{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px}.rfav .card .art.rart{font-size:14px;padding:9px}.rfav .t1{font-size:13px}.rfav .t2{font-size:11px}
 .rrow{gap:6px;padding:4px 0}.rmain{display:flex;align-items:center;gap:14px;flex:1;min-width:0;text-align:left}.rrow .rart{width:48px;height:48px;border-radius:8px;color:#fff;font-size:13px;font-weight:700;letter-spacing:-.01em}.rrow.on .t1{color:var(--acc)}.rstar.on{color:#e8b73a}
 .rcard.on .t1{color:var(--acc)}.rplay{position:absolute;top:8px;right:8px;color:#fff;display:flex}
+.prow2{display:flex;justify-content:center;gap:8px;margin-top:14px;max-width:100%}.prow2 .pout{margin:0;min-width:0}.pout.on{color:var(--acc)}
+.lyr{max-height:58vh;overflow-y:auto;padding:4px 0 36px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.lyl{display:block;width:100%;text-align:left;padding:7px 0;font-size:21px;font-weight:700;line-height:1.3;color:var(--mut);opacity:.7;transition:color .25s,opacity .25s}.lyl.on{color:var(--fg);opacity:1}
+.lyrp{white-space:pre-wrap;font-size:18px;line-height:1.55;font-weight:600;padding:4px 0 30px}
 .pout{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px auto 0;height:34px;padding:0 14px;border-radius:17px;background:var(--surf);font-size:13px;font-weight:600;color:var(--mut);max-width:100%}
 .pout.on{color:var(--acc)}.pout svg{flex:none}.pout span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sheet-h{padding:10px 14px 2px;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
@@ -333,10 +337,11 @@ a.item{color:inherit;text-decoration:none}
       <div class="auxmid"><button id="pQueue" class="qbtn">Coda</button><button id="pEq" class="qbtn" aria-label="Equalizzatore">EQ</button><button id="pRx" class="qbtn" aria-label="Remix">Remix</button><button id="pAir" class="qbtn hidden" aria-label="AirPlay: scegli dove ascoltare"></button></div>
       <button id="pRepeat" class="ibtn" aria-label="Ripeti"></button>
     </div>
-    <button id="pOut" class="pout" aria-label="Dove stai ascoltando: tocca per cambiare"></button>
+    <div class="prow2"><button id="pLyr" class="pout" aria-label="Testo della canzone"></button><button id="pOut" class="pout" aria-label="Dove stai ascoltando: tocca per cambiare"></button></div>
     <div id="queueBox" class="queue hidden"></div>
     <div id="eqBox" class="queue hidden" data-eq-host></div>
     <div id="rxBox" class="queue hidden"></div>
+    <div id="lyrBox" class="queue hidden"></div>
   </div>
 </section>
 
@@ -345,7 +350,7 @@ a.item{color:inherit;text-decoration:none}
 
 <script>
 'use strict';
-const VERSION = '1.67';
+const VERSION = '1.68';
 const AUTH_URL = 'https://www.dropbox.com/oauth2/authorize';
 const TOKEN_URL = 'https://api.dropboxapi.com/oauth2/token';
 const API = 'https://api.dropboxapi.com/2/';
@@ -910,6 +915,7 @@ async function readFlacMeta(path, wantPic, opt = {}) {
         else if (key === 'ALBUM' && !out.al) out.al = val;
         else if (key === 'GENRE' && !out.g) out.g = val;
         else if ((key === 'DATE' || key === 'YEAR' || key === 'ORIGINALDATE') && !out.y) { const m = val.match(/\d{4}/); if (m) out.y = m[0]; }
+        else if (opt.lyrics && /^(UNSYNCED ?LYRICS|LYRICS|SYNCED ?LYRICS)$/.test(key) && val && (!out.ly || /^\s*\[\d/.test(val))) out.ly = val;   // v1.68: testo (anche sincronizzato)
         else if (key === 'TRACKNUMBER' && !out.n) { const m = val.match(/\d+/); if (m) out.n = parseInt(m[0], 10); }
         else if (key === 'DISCNUMBER' && !out.dn) { const m = val.match(/\d+/); if (m) out.dn = parseInt(m[0], 10); }
         else if (/^REPLAYGAIN_(ALBUM|TRACK)_(GAIN|PEAK)$/.test(key)) {
@@ -1468,7 +1474,7 @@ function watchAudioSession() {      // dove Safari lo permette, la sessione audi
    altra app, cuffie tolte): non deve riprendersi l'audio. */
 const lockWakeOn = () => load(K.lockWake) !== 'off';
 const KA_MAX = 10 * 60 * 1000;
-const KA = { el: null, t0: 0, timer: 0, on: false };
+const KA = { el: null, t0: 0, timer: 0, on: false, hand: 0 };
 const kaActive = () => !!(KA.on && KA.el && !KA.el.paused);       // sta davvero suonando il silenzio (iOS può averlo fermato)
 function kaSilence() {                  // WAV 16 bit mono a 22,05 kHz: 1 secondo di zeri
   const sr = 22050, n = sr, b = new ArrayBuffer(44 + n * 2), v = new DataView(b), s = (o, t) => { for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
@@ -1506,9 +1512,60 @@ function lockPlayCheck() {
     if (el.currentTime - ct0 > 0.5) { log(`✓ Suono ripartito a schermo spento (${how})`); return; }
     if (late || !isHidden()) { log(`✗ Ripresa a schermo spento: tempo fermo, iOS ha sospeso l'app (${how})`); return; }
     if (el.readyState < 3) { log(`Ripresa a schermo spento: in attesa di dati (${how})`); return; }
+    if (ac && ac.state !== 'running') { engLockDrop(); return; }          // v1.68: è il motore audio rimasto spento
     log(`✗ A schermo spento iOS non ha fatto ripartire il suono (${how}): rimetto in pausa, così la schermata di blocco non conta a vuoto`);
     actBy = 'nessun suono a schermo spento'; el.pause();
   }, 3000);
+}
+/* v1.68 · ▶ dalla schermata di blocco con il motore audio (correzione, equalizzatore, Remix) — registro del 28/11, 22:24:
+   pausa dalla schermata di blocco, ▶ dopo 16 s, la musica riparte e 2 s dopo iOS la ferma di nuovo, con il motore audio
+   «suspended» e nessuna interruzione. Il silenzio che tiene sveglia la sessione si fermava 1,5 s dopo la ripartenza anche
+   se il motore era ancora spento: a quel punto per iOS Basalto non suonava più e lo fermava.
+   Ora: il silenzio si ferma solo quando il tempo avanza davvero e il motore è acceso; se dopo 3 s il motore resta spento
+   (a schermo spento iOS non lo lascia riaccendere) suono con il lettore normale, senza motore, e lo riaccendo al primo tocco
+   a schermo acceso; se iOS ferma la musica subito dopo il ▶, riprovo una volta tenendo sveglia la sessione. */
+let ENG_LOCK = false, LOCKRES = null;
+function engLockDrop() {
+  if (!ac || ENG_LOCK) return;
+  ENG_LOCK = true; LOCKRES = null; KA.dropLog = true;
+  log('✗ A schermo spento iOS non lascia suonare il motore audio: suono con il lettore normale (correzione, equalizzatore e Remix tornano al primo tocco a schermo acceso)');
+  kaStart(true); dropEqEngine(true); refreshEqUI();
+}
+function lockResumeMark() {
+  LOCKRES = { at: Date.now(), n: 0 };
+  if (ac) { eqWake(); setTimeout(() => { if (LOCKRES && ac) log(`Dopo il ▶ dalla schermata di blocco: motore audio «${ac.state}»`); }, 1200); }
+}
+function kaHandoff() {
+  const el = audio, r0 = relTime(), t0 = Date.now(); let warned = false, dropped = false;
+  clearInterval(KA.hand);
+  KA.hand = setInterval(() => {
+    if (!KA.on || el !== audio || el.paused) { clearInterval(KA.hand); return; }
+    const moving = relTime() - r0 > 0.5, eng = !ac || ac.state === 'running', age = Date.now() - t0;
+    if (moving && eng && age >= 1500) {
+      clearInterval(KA.hand); kaStop();
+      if (LOCKRES || KA.dropLog) { log(`✓ Suono ripartito dalla schermata di blocco${KA.dropLog ? ' con il lettore normale' : warned ? ' (motore audio acceso dopo ' + (age / 1000).toFixed(1) + ' s)' : ''}`); LOCKRES = null; KA.dropLog = false; }
+      return;
+    }
+    if (!eng) {
+      eqWake();
+      if (!warned) { warned = true; log(`Motore audio «${ac.state}» dopo il ▶: tengo sveglia la sessione finché non si accende`); }
+      if (age >= 2500 && isHidden() && !dropped) { dropped = true; clearInterval(KA.hand); engLockDrop(); }
+    }
+    if (age > 15000) clearInterval(KA.hand);      // il silenzio resta con il suo limite di 10 minuti
+  }, 500);
+}
+// pausa di iOS subito dopo il ▶ della schermata di blocco (nessuna interruzione): riprovo una volta, poi senza motore
+function lockResumeRefused() {
+  const L = LOCKRES; if (!L || !isHidden() || !curTrack() || Date.now() - L.at > 4000 || senState() === 'interrupted') return false;
+  if (!audio.getAttribute('src') || audio.readyState === 0) return false;        // pausa dovuta a un nuovo caricamento, non a iOS
+  L.n++; L.at = Date.now();
+  if (L.n === 1) {
+    log(`Schermata di blocco: iOS ha fermato la musica subito dopo il ▶${ac ? ' (motore «' + ac.state + '»)' : ''}: riprovo tenendo sveglia la sessione`);
+    kaStart(true); eqWake(); setTimeout(() => { if (audio.paused) { actBy = 'riprova dopo il ▶'; doPlay(); } }, 300);
+    return true;
+  }
+  if (L.n === 2 && ac) { LOCKRES = null; log('iOS ferma ancora la musica dopo il ▶'); engLockDrop(); return true; }
+  LOCKRES = null; return false;
 }
 /* v1.53 · Ripresa decisa da iOS (visto dopo aver mandato un vocale su WhatsApp): iOS fa ripartire il lettore da solo,
    a volte prima che l'interruzione sia finita davvero. Il lettore dice «suona», ma il tempo resta fermo e non si sente
@@ -2666,7 +2723,7 @@ function bindAudio(el) {
   on('loadeddata', () => tailCheck());        // alcuni browser danno il tempo della «fetta» solo qui (anche col lettore in pausa)
   on('loadedmetadata', () => { tailCheck(); checkDuration(); if (startMeas && startMeas.metaMs == null && loadedFile === startMeas.file) startMeas.metaMs = performance.now() - startMeas.t0; applyPendingSeek(); updateProgress(); updatePosition(); });
   on('playing', () => {
-    if (KA.on) setTimeout(() => { if (!audio.paused) kaStop(); }, 1500);   // il silenzio si ferma quando la musica è ben partita (sessione sempre attiva)
+    if (KA.on) kaHandoff();              // il silenzio si ferma solo quando la musica suona davvero (v1.68)
     tailCheck(); setPP(); reassertMediaSession(); if (audio._approx) approxLog();
     if (RX.on) { applyRate(audio); if (RX.drums.on) { DS.next = null; DS.off = null; rxEnsureAnalysis(); if (rxOpen) refreshRx(); } }
     if (!curTrack()) return;
@@ -2686,6 +2743,7 @@ function bindAudio(el) {
     if (GP && GP.state === 'starting') { actBy = null; return; }          // il brano finisce mentre parte il successivo
     if (GP && !audio.ended) gapCancel();
     setPP(); saveResume(true); updatePosition();
+    if (!actBy && lockResumeRefused()) { actBy = null; return; }
     if (audio.getAttribute('src') && audio.readyState > 0 && !audio.ended && actBy !== 'fine della coda') {
       const det = actBy ? '' : ` · ${srcKind()} a ${fmtTime(relTime())} · rete ${audio.networkState} · dati ${audio.readyState}${audio.error ? ' · errore ' + audio.error.code : ''}${ac ? ' · motore «' + ac.state + '»' : ''}${PRE ? ' · precarico ' + (PRE.ready ? 'pronto' : 'in corso') : ''}`;
       const ka = actBy && actBy !== 'nessun suono a schermo spento' && actBy !== 'radio' && kaStart();   // solo pause tue: il ▶ della schermata di blocco deve ripartire
@@ -2705,6 +2763,7 @@ function bindAudio(el) {
     if (byIOS && curTrack()) { eqWake(); resumeCheck('la ripresa decisa da iOS'); }
   });
   on('timeupdate', () => {
+    lyrTick();
     if (PZ && audio.paused) pzCheck();
     const t = curTrack();
     tailCheck();
@@ -3100,12 +3159,12 @@ function setupMediaSession() {
     hd('seekto', null); hd('seekbackward', null); hd('seekforward', null);
     return;
   }
-  hd('play', () => { actBy = 'schermata di blocco'; if (audio.paused) { togglePlay(); if (isHidden()) lockPlayCheck(); } else actBy = null; });
+  hd('play', () => { actBy = 'schermata di blocco'; if (audio.paused) { togglePlay(); if (isHidden()) { lockResumeMark(); lockPlayCheck(); } } else actBy = null; });
   // con la sessione tenuta sveglia iOS potrebbe credere che Basalto suoni e mandare «pausa» al posto di ▶: con la musica ferma vale come ▶
   hd('pause', () => {
     actBy = 'schermata di blocco';
     if (!audio.paused) { audio.pause(); return; }
-    if (kaActive() && isHidden()) { log('Schermata di blocco: «pausa» con la musica già ferma, la prendo come ▶'); togglePlay(); lockPlayCheck(); } else actBy = null;
+    if (kaActive() && isHidden()) { log('Schermata di blocco: «pausa» con la musica già ferma, la prendo come ▶'); togglePlay(); lockResumeMark(); lockPlayCheck(); } else actBy = null;
   });
   hd('previoustrack', prev);
   hd('nexttrack', next);
@@ -3226,7 +3285,7 @@ const hpOn = () => HP.id !== 'none' && !!HP_PROFILES[HP.id];
 let hpIn = null, hpFilters = [], hpWired = null;
 let ac = null, eqFilters = [], eqPre = null, eqWired = null;
 const ELG = new WeakMap();                 // ogni lettore <audio> → il suo guadagno (volume uniforme e dissolvenze)
-const engineWanted = () => EQ.on || RG.on || hpOn() || rxNeedsEngine();  // il motore Web Audio serve solo con equalizzatore, volume uniforme, correzione cuffie o remix
+const engineWanted = () => !ENG_LOCK && (EQ.on || RG.on || hpOn() || rxNeedsEngine());  // il motore Web Audio serve solo con equalizzatore, volume uniforme, correzione cuffie o remix
 function saveEq() { saveJSON(K.eq, EQ); }      // piccolo: lo salvo subito (la pagina può essere ricaricata subito dopo)
 // iOS: senza tipo "playback" Safari tratta Web Audio come suono di sottofondo (si ferma a schermo spento, tace col silenzioso)
 function audioSessionType(type) {
@@ -3366,6 +3425,9 @@ function eqWake() { if (ac && ac.state !== 'running') ac.resume().catch(() => {}
 // Safari non è un tocco: il motore restava fermo e la musica muta finché non si premeva play. Al rilascio di ogni tocco
 // riprovo subito e dopo un attimo (Safari «presta» il tocco ai timer brevi), quando il cursore ha già acceso il motore.
 function gestureWake() {
+  if (ENG_LOCK && !isHidden()) {            // v1.68: il motore era stato spento a schermo spento; al primo tocco lo riaccendo
+    ENG_LOCK = false; log('Primo tocco a schermo acceso: riaccendo il motore audio (correzione, equalizzatore, Remix)'); syncEngine(); refreshEqUI();
+  }
   const wake = () => { if (ac && ac.state !== 'running' && ac.state !== 'closed' && !audio.paused) ac.resume().then(() => { if (ac && ac.state === 'running') log('Motore audio acceso dal tocco'); }).catch(() => {}); };
   wake(); setTimeout(wake, 120); setTimeout(wake, 500);
 }
@@ -4574,7 +4636,7 @@ const RXPRE = { none: 'Originale', slowed: 'Slowed + riverbero', nightcore: 'Nig
 let rxOpen = false, rxTaps = [];
 function toggleRxBox() {
   rxOpen = !rxOpen;
-  if (rxOpen) { if (queueOpen) toggleQueue(); if (eqOpen) { eqOpen = false; $('eqBox').classList.add('hidden'); } }
+  if (rxOpen) { lyrClose(); if (queueOpen) toggleQueue(); if (eqOpen) { eqOpen = false; $('eqBox').classList.add('hidden'); } }
   $('rxBox').classList.toggle('hidden', !rxOpen); refreshRx();
   if (rxOpen) $('rxBox').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -5556,7 +5618,7 @@ function openOutSheet() {
 }
 let eqOpen = false;
 function toggleEqBox() {
-  eqOpen = !eqOpen; if (eqOpen && queueOpen) toggleQueue(); if (eqOpen && rxOpen) { rxOpen = false; $('rxBox').classList.add('hidden'); }
+  eqOpen = !eqOpen; if (eqOpen) lyrClose(); if (eqOpen && queueOpen) toggleQueue(); if (eqOpen && rxOpen) { rxOpen = false; $('rxBox').classList.add('hidden'); }
   $('eqBox').classList.toggle('hidden', !eqOpen); refreshEqUI();
   if (eqOpen) $('eqBox').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -5586,6 +5648,7 @@ function updateNowPlaying() {
   $('pTitle').textContent = info.title; $('pArtist').textContent = info.artist || '—'; $('pAlbum').textContent = al ? al.title : '';
   $('pBadge').textContent = info.quality; $('pBadge').classList.toggle('hidden', !info.quality);
   $('pFav').dataset.fav = 't:' + t.lower; paintFav($('pFav'));
+  if (LYR.open && LYR.key !== lyrKey(t)) lyrLoad();
   if ($('pStars').dataset.rate !== t.lower) { $('pStars').dataset.rate = t.lower; paintStars($('pStars')); }
   for (const [id, size] of [['miniArt', 'w128h128'], ['pArt', 'w960h640']]) {
     const box = $(id), k = al ? al.key : t.lower;
@@ -5607,7 +5670,7 @@ function updateProgress() {
 function openPlayer() { if (!curTrack() || playerOpen) return; playerOpen = true; $('player').classList.remove('hidden'); document.body.style.overflow = 'hidden'; history.pushState({ player: true }, ''); }
 function closePlayer(fromPop) {
   if (!playerOpen) return; playerOpen = false; $('player').classList.add('hidden'); document.body.style.overflow = '';
-  queueOpen = false; $('queueBox').classList.add('hidden'); eqOpen = false; $('eqBox').classList.add('hidden'); rxOpen = false; $('rxBox').classList.add('hidden');
+  queueOpen = false; $('queueBox').classList.add('hidden'); eqOpen = false; $('eqBox').classList.add('hidden'); rxOpen = false; $('rxBox').classList.add('hidden'); lyrClose();
   if (!fromPop) { ignorePop = true; history.back(); }
 }
 function afterQueueEdit() { saveResume(true); updateModes(); renderQueue(); }
@@ -5647,7 +5710,111 @@ function renderQueue() {
   if (rows.length === 1) rows.push(h('div', { class: 'empty', style: 'padding:12px 0' }, Q.repeat === 'all' ? 'La coda ricomincia dall\'inizio.' : 'Nessun altro brano in coda.'));
   box.replaceChildren(...rows);
 }
-function toggleQueue() { queueOpen = !queueOpen; if (queueOpen && eqOpen) { eqOpen = false; $('eqBox').classList.add('hidden'); } if (queueOpen && rxOpen) { rxOpen = false; $('rxBox').classList.add('hidden'); } $('queueBox').classList.toggle('hidden', !queueOpen); renderQueue(); if (queueOpen) $('queueBox').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+function toggleQueue() { queueOpen = !queueOpen; if (queueOpen) lyrClose(); if (queueOpen && eqOpen) { eqOpen = false; $('eqBox').classList.add('hidden'); } if (queueOpen && rxOpen) { rxOpen = false; $('rxBox').classList.add('hidden'); } $('queueBox').classList.toggle('hidden', !queueOpen); renderQueue(); if (queueOpen) $('queueBox').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+
+/* ---------------- testi delle canzoni (v1.68) ----------------
+   Si cercano solo quando apri «Testo», in quest'ordine: nel file (tag LYRICS / UNSYNCEDLYRICS dei FLAC), in un file .lrc
+   con lo stesso nome del brano nella sua cartella, e infine su LRCLIB (lrclib.net: archivio libero, senza account; riceve
+   solo artista, titolo, album e durata del brano). Il risultato resta sul telefono (anche «non trovato», per 7 giorni).
+   Con i tempi riga per riga il testo scorre con la musica e toccando una riga si va a quel punto. */
+const LYR = { open: false, key: '', data: null, busy: false, lines: [], plain: '', cur: -1, userAt: 0 };
+const lyrKey = t => t.file + (t.start != null ? '#' + t.start : '');
+function lyrParse(txt) {
+  const out = []; let off = 0;
+  for (const raw of String(txt).replace(/\r/g, '').split('\n')) {
+    const mo = raw.match(/^\s*\[offset:\s*([+-]?\d+)\s*\]/i); if (mo) { off = parseInt(mo[1], 10) / 1000; continue; }
+    const times = []; let rest = raw, m;
+    while ((m = rest.match(/^\s*\[(\d{1,3}):(\d{1,2}(?:[.,:]\d{1,3})?)\]/))) { times.push(parseInt(m[1], 10) * 60 + parseFloat(m[2].replace(/[,:]/, '.'))); rest = rest.slice(m[0].length); }
+    if (!times.length) continue;
+    const line = rest.replace(/<\d{1,3}:\d{1,2}(?:[.,]\d{1,3})?>/g, '').trim();
+    for (const t of times) out.push({ t: Math.max(0, t - off), s: line });
+  }
+  out.sort((a, b) => a.t - b.t);
+  return out.filter(x => x.s).length >= 3 ? out : null;
+}
+const lyrPlain = txt => String(txt).replace(/\r/g, '').split('\n').filter(l => !/^\s*\[[a-z]+:.*\]\s*$/i.test(l)).map(l => l.replace(/\[\d{1,3}:\d{1,2}(?:[.,:]\d{1,3})?\]/g, '').trim()).join('\n').replace(/\n{3,}/g, '\n\n').trim();
+const lyrClean = s => String(s || '').replace(/\s*[(\[][^)\]]*(remaster|mix|live|version|versione|edit|mono|stereo|deluxe|bonus|demo|take)[^)\]]*[)\]]/ig, '').replace(/\s+-\s+[^-]*(remaster|mix|live|version|edit)[^-]*$/i, '').trim();
+function lyrPick(list, dur, tol) {
+  const ok = (list || []).filter(x => x && (!dur || !x.duration || Math.abs(x.duration - dur) <= tol));
+  const best = ok.find(x => x.syncedLyrics) || ok.find(x => x.plainLyrics) || ok.find(x => x.instrumental);
+  if (!best) return null;
+  return { src: 'lrclib', txt: best.syncedLyrics || best.plainLyrics || '', inst: !!(best.instrumental && !best.syncedLyrics && !best.plainLyrics) };
+}
+async function lyrLrclib(title, artist, album, dur) {
+  if (!title || !artist) return null;
+  const q = o => Object.entries(o).filter(([, v]) => v).map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&');
+  try {
+    let r = await fetch('https://lrclib.net/api/get?' + q({ artist_name: artist, track_name: title, album_name: album, duration: dur ? Math.round(dur) : '' }));
+    if (r.ok) { const x = lyrPick([await r.json()], dur, 4); if (x) return x; }
+    else if (r.status !== 404) return { err: 'LRCLIB ' + r.status };
+    r = await fetch('https://lrclib.net/api/search?' + q({ track_name: lyrClean(title), artist_name: artist }));
+    if (!r.ok) return { err: 'LRCLIB ' + r.status };
+    return lyrPick(await r.json(), dur, 6);
+  } catch (e) { return { err: 'LRCLIB non raggiungibile' }; }
+}
+async function lyrFind(t) {
+  const key = lyrKey(t), info = trackInfo(t), al = LIB.albums.get(t.albumKey);
+  const hit = await skCache('get', 'testi/' + key);
+  if (hit) { try { const j = await hit.json(); if (j.v === 1 && (j.found || Date.now() - j.at < 7 * 864e5)) return Object.assign(j, { cached: true }); } catch (e) {} }
+  if (navOff()) return { v: 1, off: true };
+  let res = null;
+  if (t.start == null && t.ext === 'flac') { try { const m = await readFlacMeta(t.file, false, { lyrics: true }); if (m.ly) res = { src: 'file', txt: m.ly }; } catch (e) {} }
+  if (!res && t.start == null) { try { const b = await dbxGet(t.file.replace(/\.[^./]+$/, '') + '.lrc'); if (b) res = { src: 'lrc', txt: await b.text() }; } catch (e) {} }
+  if (!res) res = await lyrLrclib(info.title, info.artist, al ? al.title : '', info.dur);
+  if (res && res.err) return Object.assign({ v: 1 }, res);           // problema di rete: non lo ricordo
+  const j = Object.assign({ v: 1, at: Date.now(), found: !!(res && (res.txt || res.inst)) }, res || {});
+  await skCache('put', 'testi/' + key, JSON.stringify(j));
+  return j;
+}
+const LYR_FROM = { file: 'dal file', lrc: 'dal file .lrc', lrclib: 'da LRCLIB' };
+async function lyrLoad() {
+  const t = curTrack(); if (!t) return;
+  const key = lyrKey(t); if (LYR.key === key && (LYR.data || LYR.busy)) { lyrRender(); return; }
+  Object.assign(LYR, { key, data: null, busy: true, lines: [], plain: '', cur: -1 }); lyrRender();
+  const t0 = performance.now(), d = await lyrFind(t).catch(e => ({ err: e.message }));
+  if (LYR.key !== key) return;
+  const syn = d && d.txt ? lyrParse(d.txt) : null;
+  Object.assign(LYR, { busy: false, data: d, lines: syn || [], plain: !syn && d && d.txt ? lyrPlain(d.txt) : '' });
+  const name = trackInfo(t).title, from = LYR_FROM[d && d.src] || '';
+  log(d.err ? `Testo di «${name}»: non disponibile adesso (${d.err})` : d.off ? `Testo di «${name}»: senza rete`
+    : d.found ? `Testo di «${name}» ${from}${syn ? ' · sincronizzato' : ''}${d.inst ? ' · strumentale' : ''}${d.cached ? ' · già sul telefono' : ` · ${Math.round(performance.now() - t0)} ms`}`
+    : `Testo di «${name}»: non trovato`);
+  lyrRender();
+}
+function lyrRender() {
+  const box = $('lyrBox'); if (!LYR.open) return;
+  const d = LYR.data, from = d && LYR_FROM[d.src];
+  const kids = [h('div', { class: 'between', style: 'margin:8px 0 6px' }, h('div', { class: 'sec-h', style: 'margin:0' }, 'Testo'), h('span', { class: 'small mut' }, from ? from + (LYR.lines.length ? ' · sincronizzato' : '') : ''))];
+  if (LYR.busy) kids.push(h('p', { class: 'small mut' }, 'Cerco il testo…'));
+  else if (LYR.lines.length) {
+    const list = h('div', { class: 'lyr' }, ...LYR.lines.map(l => h('button', { class: 'lyl', onclick: () => { const t = curTrack(); if (t) { LYR.userAt = 0; seekAbs(trackStart(t) + l.t); updatePosition(); } } }, l.s || '♪')));
+    for (const ev of ['touchstart', 'wheel']) list.addEventListener(ev, () => { LYR.userAt = Date.now(); }, { passive: true });
+    kids.push(list);
+  } else if (LYR.plain) kids.push(h('div', { class: 'lyrp' }, LYR.plain));
+  else if (d && d.inst) kids.push(h('p', { class: 'small mut' }, 'Brano strumentale.'));
+  else if (d && d.off) kids.push(h('p', { class: 'small mut' }, 'Senza rete: il testo di questo brano non è ancora sul telefono.'));
+  else if (d && d.err) kids.push(h('p', { class: 'small mut' }, `Testo non disponibile adesso (${d.err}). Riprova più tardi.`));
+  else kids.push(h('p', { class: 'small mut' }, 'Testo non trovato per questo brano. Se ce l\'hai, mettilo in un file .lrc con lo stesso nome del brano nella sua cartella su Dropbox.'));
+  box.replaceChildren(...kids); LYR.cur = -1; lyrTick();
+}
+function lyrTick() {
+  if (!LYR.open || !LYR.lines.length) return;
+  const tt = relTime() + 0.2, L = LYR.lines; let lo = 0, hi = L.length - 1, i = -1;
+  while (lo <= hi) { const m = (lo + hi) >> 1; if (L[m].t <= tt) { i = m; lo = m + 1; } else hi = m - 1; }
+  if (i === LYR.cur) return; LYR.cur = i;
+  const list = document.querySelector('#lyrBox .lyr'); if (!list) return;
+  list.querySelectorAll('.lyl.on').forEach(e => e.classList.remove('on'));
+  const el = i >= 0 ? list.children[i] : null; if (!el) return;
+  el.classList.add('on');
+  if (Date.now() - LYR.userAt > 4000) list.scrollTo({ top: Math.max(0, el.offsetTop - list.offsetTop - list.clientHeight * 0.4), behavior: 'smooth' });
+}
+function lyrClose() { if (!LYR.open) return; LYR.open = false; $('lyrBox').classList.add('hidden'); $('pLyr').classList.remove('on'); }
+function toggleLyr() {
+  if (LYR.open) { lyrClose(); return; }
+  if (queueOpen) toggleQueue(); if (eqOpen) toggleEqBox(); if (rxOpen) toggleRxBox();
+  LYR.open = true; $('lyrBox').classList.remove('hidden'); $('pLyr').classList.add('on');
+  lyrLoad(); $('lyrBox').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
 
 /* ---------------- navigazione ---------------- */
 let NAV = [{ v: 'home' }];
@@ -7579,7 +7746,8 @@ $('pClose').innerHTML = ic('down', 26); $('pClose').addEventListener('click', ()
 $('pQueueIcon').innerHTML = ic('queue', 24); $('pQueueIcon').addEventListener('click', toggleQueue);
 $('pQueue').addEventListener('click', toggleQueue);
 $('pEq').addEventListener('click', toggleEqBox);
-$('pOut').addEventListener('click', openOutSheet); paintOut();
+$('pOut').addEventListener('click', openOutSheet);
+$('pLyr').addEventListener('click', toggleLyr); $('pLyr').innerHTML = ic('book', 16) + '<span>Testo</span>'; paintOut();
 $('pRx').addEventListener('click', toggleRxBox);
 // AirPlay (Safari): sceglie casse, HomePod o Apple TV; con AirPlay attivo non cambio lettore, così l'audio resta sul dispositivo scelto
 const airOn = () => !!audio.webkitCurrentPlaybackTargetIsWireless;
