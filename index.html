@@ -141,7 +141,25 @@ details summary{cursor:pointer;font-weight:700;font-size:15px;padding:4px 0}
 .rfav{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px}.rfav .card .art.rart{font-size:14px;padding:9px}.rfav .t1{font-size:13px}.rfav .t2{font-size:11px}
 .rrow{gap:6px;padding:4px 0}.rmain{display:flex;align-items:center;gap:14px;flex:1;min-width:0;text-align:left}.rrow .rart{width:48px;height:48px;border-radius:8px;color:#fff;font-size:13px;font-weight:700;letter-spacing:-.01em}.rrow.on .t1{color:var(--acc)}.rstar.on{color:#e8b73a}
 .rcard.on .t1{color:var(--acc)}.rplay{position:absolute;top:8px;right:8px;color:#fff;display:flex}
-.prow2{display:flex;justify-content:center;gap:8px;margin-top:14px;max-width:100%}.prow2 .pout{margin:0;min-width:0}.pout.on{color:var(--acc)}
+.stage{position:fixed;inset:0;z-index:200;background:#000;color:#fff;overflow:hidden;--dx:0px;--dy:0px}
+.stg-bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(40px) brightness(.38) saturate(1.2);transform:scale(1.1)}
+.stg-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:calc(var(--st) + 56px) 28px calc(var(--sb) + 40px);transform:translate(var(--dx),var(--dy));transition:transform 3s ease}
+.stg-art{width:min(84vw,52vh);aspect-ratio:1;flex:none;border-radius:10px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.stg-art img{width:100%;height:100%;object-fit:cover;display:block}.stg-art .art{width:100%;height:100%;border-radius:0}
+.stg-txt{width:100%;max-width:720px;text-align:center;min-width:0}
+.stg-t{font-size:clamp(22px,6vw,34px);font-weight:800;line-height:1.15;letter-spacing:-.01em}
+.stg-a{font-size:clamp(15px,4vw,20px);color:rgba(255,255,255,.7);margin-top:6px}
+.stg-lyr{margin-top:20px;min-height:3.6em}.stg-l0{font-size:clamp(20px,5.4vw,30px);font-weight:700;line-height:1.25}.stg-l1{font-size:clamp(16px,4.2vw,22px);font-weight:600;color:rgba(255,255,255,.45);margin-top:8px}
+.stg-l0.in{animation:stgIn .45s ease}@keyframes stgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.stg-prog{height:3px;border-radius:2px;background:rgba(255,255,255,.18);margin:22px auto 0;max-width:420px;overflow:hidden}.stg-prog>div{height:100%;background:rgba(255,255,255,.8);width:0}
+.stg-ctl{display:flex;justify-content:center;align-items:center;gap:26px;margin-top:18px;opacity:0;pointer-events:none;transition:opacity .3s}
+.stage .stg-x{position:absolute;top:calc(var(--st) + 10px);right:14px;color:#fff;opacity:0;pointer-events:none;transition:opacity .3s}
+.stage.ctl .stg-ctl,.stage.ctl .stg-x{opacity:1;pointer-events:auto}.stage .ibtn{color:#fff}
+@media (orientation:landscape){.stg-in{flex-direction:row;gap:5vw;padding:calc(var(--st) + 20px) 6vw calc(var(--sb) + 20px)}.stg-art{width:min(42vw,78vh)}.stg-txt{text-align:left;flex:1}.stg-prog{margin-left:0}.stg-ctl{justify-content:flex-start}}
+.fckr{padding:12px 0;border-bottom:1px solid var(--line)}.fckr .st{flex:none;display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;font-weight:800;font-size:14px}.fckr .st.warn{background:rgba(245,197,24,.18);color:var(--warn)}.fckr .st.ok{background:rgba(103,206,103,.16);color:var(--ok)}.fckr .st.info{background:var(--surf2);color:var(--mut)}.fckc{margin-top:8px}
+.pstars{margin-left:-6px}.pstars .star{padding:2px 4px}
+.chain{display:flex;flex-direction:column;gap:2px;padding:0 4px 8px}.chain .cr{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}.chain .cr:last-child{border-bottom:0}.chain .ci{flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--card);color:var(--mut)}.chain .ci.on{color:var(--acc)}.chain .ct{min-width:0}.chain .c1{font-weight:600}.chain .c2{font-size:13px;color:var(--mut);margin-top:2px}
+.prow2{display:flex;justify-content:center;gap:8px;margin-top:14px;max-width:100%}.prow2 .pout{margin:0;min-width:0}#pStage{padding:0 12px}.pout.on{color:var(--acc)}
 .lyr{max-height:58vh;overflow-y:auto;padding:4px 0 36px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .lyl{display:block;width:100%;text-align:left;padding:7px 0;font-size:21px;font-weight:700;line-height:1.3;color:var(--mut);opacity:.7;transition:color .25s,opacity .25s}.lyl.on{color:var(--fg);opacity:1}
 .lyrp{white-space:pre-wrap;font-size:18px;line-height:1.55;font-weight:600;padding:4px 0 30px}
@@ -319,8 +337,8 @@ a.item{color:inherit;text-decoration:none}
     </div>
     <div id="pArt" class="art big"></div>
     <div class="between" style="margin-top:24px;align-items:flex-end">
-      <div style="min-width:0;display:flex;flex-direction:column;gap:4px"><div id="pTitle" class="ptitle"></div><button id="pArtist" class="partist"></button></div>
-      <div style="display:flex;align-items:center;gap:2px;flex:none"><span id="pBadge" class="badge hidden" style="margin-right:6px"></span><button id="pFav" class="ibtn" data-fav=""></button><button id="pMore" class="ibtn" aria-label="Altre azioni sul brano"></button></div>
+      <div style="min-width:0;display:flex;flex-direction:column;gap:4px"><div id="pTitle" class="ptitle"></div><button id="pArtist" class="partist"></button><div id="pStars" class="stars pstars" role="group" data-rate=""></div></div>
+      <div style="display:flex;align-items:center;gap:2px;flex:none"><button id="pBadge" class="badge hidden" style="margin-right:6px" aria-label="Cosa arriva alle cuffie"></button><button id="pFav" class="ibtn" data-fav=""></button><button id="pMore" class="ibtn" aria-label="Altre azioni sul brano"></button></div>
     </div>
     <div id="pStars" class="stars" data-rate="" role="group" style="margin:6px 0 0 -6px"></div>
     <input id="pSeek" class="scrub" type="range" min="0" max="1000" value="0" aria-label="Posizione nel brano">
@@ -337,7 +355,7 @@ a.item{color:inherit;text-decoration:none}
       <div class="auxmid"><button id="pQueue" class="qbtn">Coda</button><button id="pEq" class="qbtn" aria-label="Equalizzatore">EQ</button><button id="pRx" class="qbtn" aria-label="Remix">Remix</button><button id="pAir" class="qbtn hidden" aria-label="AirPlay: scegli dove ascoltare"></button></div>
       <button id="pRepeat" class="ibtn" aria-label="Ripeti"></button>
     </div>
-    <div class="prow2"><button id="pLyr" class="pout" aria-label="Testo della canzone"></button><button id="pOut" class="pout" aria-label="Dove stai ascoltando: tocca per cambiare"></button></div>
+    <div class="prow2"><button id="pStage" class="pout" aria-label="Modalità schermo: copertina grande e schermo sempre acceso"></button><button id="pLyr" class="pout" aria-label="Testo della canzone"></button><button id="pOut" class="pout" aria-label="Dove stai ascoltando: tocca per cambiare"></button></div>
     <div id="queueBox" class="queue hidden"></div>
     <div id="eqBox" class="queue hidden" data-eq-host></div>
     <div id="rxBox" class="queue hidden"></div>
@@ -350,7 +368,7 @@ a.item{color:inherit;text-decoration:none}
 
 <script>
 'use strict';
-const VERSION = '1.69';
+const VERSION = '1.70';
 const AUTH_URL = 'https://www.dropbox.com/oauth2/authorize';
 const TOKEN_URL = 'https://api.dropboxapi.com/oauth2/token';
 const API = 'https://api.dropboxapi.com/2/';
@@ -633,6 +651,7 @@ const ICONS = {
   settings: '<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>',
   queue: '<line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/>',
   home: '<path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/>',
+  screen: '<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/>',
   heart: '<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"/>',
   heartOn: '<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z" fill="currentColor"/>',
   more: '<circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/>',
@@ -2817,6 +2836,7 @@ bindAudio(audio); bindAudio(spare);
 document.addEventListener('visibilitychange', () => {
   if (!isHidden()) {
     visAt = Date.now();
+    if (STAGE.on) stageLock();                    // il blocco dello schermo cade quando l'app va in sottofondo
     // tornato in Basalto dopo un'interruzione: se iOS non manda l'avviso di fine ma il sensore non è più interrotto, riparto lo stesso
     const pend = RAD.st ? RAD.sys : sysPause;
     if (pend) setTimeout(() => {
@@ -3021,6 +3041,7 @@ function radioTileArt(s, small) {
 }
 function radioMini() {
   const s = radioStation(RAD.st); if (!s) return;
+  if (STAGE.on) stageRender();
   $('mini').classList.remove('hidden');
   $('miniTitle').textContent = s.name;
   $('miniSub').textContent = radioState('Radio · in diretta', 'Radio · in pausa');
@@ -3103,7 +3124,8 @@ function radioNowKids() {
   return [h('div', { class: 'between', style: 'gap:12px' },
     h('div', { style: 'min-width:0' }, h('div', { style: 'font-weight:700;font-size:17px' }, s.name), h('div', { class: 'small mut' }, radioState('In diretta', 'In pausa'))),
     h('button', { class: 'playbig', style: 'width:52px;height:52px', 'aria-label': playing ? 'Pausa' : 'Riproduci', onclick: radioToggle, html: ic(playing ? 'pause' : 'play', 24) })),
-    h('button', { class: 'small mut', style: 'margin-top:10px', onclick: () => radioStop('tasto Spegni') }, curTrack() ? 'Spegni la radio e torna alla musica' : 'Spegni la radio')];
+    h('div', { class: 'between', style: 'margin-top:10px' }, h('button', { class: 'small mut', onclick: () => radioStop('tasto Spegni') }, curTrack() ? 'Spegni la radio e torna alla musica' : 'Spegni la radio'),
+      h('button', { class: 'small mut', style: 'display:flex;align-items:center;gap:6px', onclick: stageOpen, html: ic('screen', 16) + '<span>Modalità schermo</span>' }))];
 }
 function viewRadio() {
   const input = h('input', { type: 'search', enterkeyhint: 'search', autocomplete: 'off', autocorrect: 'off', spellcheck: 'false', placeholder: `Cerca tra ${RADIO.length} radio`, 'aria-label': 'Cerca una radio', value: RADQ });
@@ -5624,6 +5646,138 @@ function toggleEqBox() {
   if (eqOpen) $('eqBox').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+/* ---------------- modalità schermo (v1.70) ----------------
+   L'iPhone fa da display: copertina grande, titolo, testo sincronizzato (se c'è) e lo schermo resta acceso (Wake Lock:
+   dalle app sulla schermata Home funziona da iOS 18.4). Un tocco mostra i tasti per qualche secondo. In orizzontale la
+   copertina va a sinistra. Per non segnare lo schermo OLED, tutto si sposta di pochi pixel ogni minuto. */
+const STAGE = { on: false, el: null, lock: null, key: '', lines: [], cur: -2, ctlT: 0, drift: 0, tick: 0 };
+async function stageLock() {
+  if (!STAGE.on || document.visibilityState !== 'visible') return;
+  if (!('wakeLock' in navigator)) { if (!STAGE.warned) { STAGE.warned = true; log('Modalità schermo: questo iPhone non può tenere lo schermo acceso da un\'app web (serve iOS 18.4 o successivo)'); toast('Lo schermo seguirà il Blocco automatico di iOS'); } return; }
+  try {
+    if (STAGE.lock && !STAGE.lock.released) return;
+    STAGE.lock = await navigator.wakeLock.request('screen');
+    STAGE.lock.addEventListener('release', () => { if (STAGE.on && document.visibilityState === 'visible') setTimeout(stageLock, 1000); });
+    if (!STAGE.lockLogged) { STAGE.lockLogged = true; log('Modalità schermo: schermo sempre acceso'); }
+  } catch (e) { if (!STAGE.warned) { STAGE.warned = true; log(`Modalità schermo: iOS non ha concesso lo schermo acceso (${e.name})`); toast('Lo schermo seguirà il Blocco automatico di iOS'); } }
+}
+function stageShowCtl() {
+  if (!STAGE.el) return;
+  STAGE.el.classList.add('ctl'); clearTimeout(STAGE.ctlT);
+  STAGE.ctlT = setTimeout(() => STAGE.el && STAGE.el.classList.remove('ctl'), 5000);
+}
+function stageOpen() {
+  if (STAGE.on) return;
+  STAGE.on = true; STAGE.key = ''; STAGE.cur = -2;
+  const btn = (id, icon, label, fn, size = 30) => h('button', { class: 'ibtn', id, 'aria-label': label, html: ic(icon, size), onclick: e => { e.stopPropagation(); fn(); stageShowCtl(); } });
+  STAGE.el = h('div', { id: 'stage', class: 'stage', role: 'dialog', 'aria-label': 'Modalità schermo', onclick: stageShowCtl },
+    h('div', { class: 'stg-bg' }),
+    h('div', { class: 'stg-in' },
+      h('div', { class: 'stg-art' }),
+      h('div', { class: 'stg-txt' },
+        h('div', { class: 'stg-t' }), h('div', { class: 'stg-a' }),
+        h('div', { class: 'stg-lyr' }, h('div', { class: 'stg-l0' }), h('div', { class: 'stg-l1' })),
+        h('div', { class: 'stg-prog' }, h('div')),
+        h('div', { class: 'stg-ctl' }, btn('stgPrev', 'prev', 'Precedente', () => RAD.st ? radioStep(-1) : prev()), btn('stgPP', 'pause', 'Pausa', () => RAD.st ? radioToggle() : togglePlay(), 40), btn('stgNext', 'next', 'Successivo', () => RAD.st ? radioStep(1) : next())))),
+    h('button', { class: 'ibtn stg-x', 'aria-label': 'Esci dalla modalità schermo', html: ic('x', 26), onclick: e => { e.stopPropagation(); stageClose(); } }));
+  document.body.append(STAGE.el);
+  stageRender(); stageShowCtl(); stageLock();
+  STAGE.tick = setInterval(stageTick, 500);
+  STAGE.drift = setInterval(() => { if (STAGE.el) STAGE.el.style.setProperty('--dx', (Math.round(Math.random() * 12) - 6) + 'px'), STAGE.el.style.setProperty('--dy', (Math.round(Math.random() * 12) - 6) + 'px'); }, 60000);
+  log('Modalità schermo aperta');
+}
+function stageClose() {
+  if (!STAGE.on) return;
+  STAGE.on = false; clearInterval(STAGE.tick); clearInterval(STAGE.drift); clearTimeout(STAGE.ctlT);
+  try { if (STAGE.lock) STAGE.lock.release(); } catch (e) {}
+  STAGE.lock = null; if (STAGE.el) STAGE.el.remove(); STAGE.el = null;
+  log('Modalità schermo chiusa');
+}
+function stageRender() {
+  const E = STAGE.el; if (!E) return;
+  const q = s => E.querySelector(s);
+  if (RAD.st) {
+    const s = radioStation(RAD.st), k = 'radio:' + s.id + ':' + RAD.song;
+    if (STAGE.key !== k) {
+      STAGE.key = k; STAGE.lines = []; STAGE.cur = -2;
+      q('.stg-art').replaceChildren(h('div', { class: 'art rart', style: `background:linear-gradient(150deg, ${s.color}, ${s.color}cc);font-size:34px;padding:24px` }, s.name));
+      q('.stg-bg').style.background = s.color; q('.stg-bg').style.backgroundImage = '';
+      q('.stg-t').textContent = RAD.song || s.name; q('.stg-a').textContent = RAD.song ? s.name : 'Radio · in diretta';
+      q('.stg-l0').textContent = ''; q('.stg-l1').textContent = '';
+    }
+  } else {
+    const t = curTrack(); if (!t) { stageClose(); return; }
+    const info = trackInfo(t), al = LIB.albums.get(t.albumKey), k = lyrKey(t);
+    if (STAGE.key !== k) {
+      STAGE.key = k; STAGE.lines = []; STAGE.cur = -2;
+      const im = $('pArt').querySelector('img'), src = im && im.getAttribute('src');
+      q('.stg-art').replaceChildren(src ? h('img', { src, alt: '' }) : h('div', { class: 'art', style: `background:${colorFor(al ? al.title : info.title)};font-size:80px` }, h('span', null, initial(al ? al.title : info.title))));
+      q('.stg-bg').style.backgroundImage = src ? `url("${src}")` : ''; q('.stg-bg').style.background = src ? '' : colorFor(al ? al.title : info.title);
+      if (src) q('.stg-bg').style.backgroundImage = `url("${src}")`;
+      q('.stg-t').textContent = info.title; q('.stg-a').textContent = [info.artist, al ? al.title : ''].filter(Boolean).join(' · ');
+      q('.stg-l0').textContent = ''; q('.stg-l1').textContent = '';
+      lyrFind(t).then(d => { if (STAGE.key !== k || !d || !d.txt) return; STAGE.lines = lyrParse(d.txt) || []; STAGE.cur = -2; stageTick(); }).catch(() => {});
+    }
+  }
+  stageTick();
+}
+function stageTick() {
+  const E = STAGE.el; if (!E) return;
+  const playing = RAD.st ? radioOn() : !audio.paused, pp = E.querySelector('#stgPP');
+  if (pp && pp.dataset.on !== String(playing)) { pp.dataset.on = String(playing); pp.innerHTML = ic(playing ? 'pause' : 'play', 40); pp.setAttribute('aria-label', playing ? 'Pausa' : 'Riproduci'); }
+  const bar = E.querySelector('.stg-prog > div');
+  if (RAD.st) { bar.style.width = '0%'; return; }
+  const dur = relDur(), c = relTime(); bar.style.width = dur ? Math.min(100, c / dur * 100) + '%' : '0%';
+  const L = STAGE.lines; if (!L.length) return;
+  const tt = c + 0.2; let lo = 0, hi = L.length - 1, i = -1;
+  while (lo <= hi) { const m = (lo + hi) >> 1; if (L[m].t <= tt) { i = m; lo = m + 1; } else hi = m - 1; }
+  if (i === STAGE.cur) return; STAGE.cur = i;
+  const l0 = E.querySelector('.stg-l0'), l1 = E.querySelector('.stg-l1');
+  l0.textContent = i >= 0 ? (L[i].s || '♪') : ''; l1.textContent = L[i + 1] ? (L[i + 1].s || '♪') : '';
+  l0.classList.remove('in'); void l0.offsetWidth; l0.classList.add('in');
+}
+
+/* ---------------- cosa arriva alle cuffie (v1.70) ----------------
+   Tocco sul formato nel lettore: il file, ogni elaborazione attiva nell'ordine in cui la incontra il suono e la frequenza a cui
+   lavora l'uscita dell'iPhone (cuffie, DAC esterno o Bluetooth), letta dal motore audio o dal sensore delle interruzioni. */
+function outRate() { const c = ac || SEN.ctx; return c && c.sampleRate ? c.sampleRate : 0; }
+const kHz = hz => String(+(hz / 1000).toFixed(1)).replace('.', ',') + ' kHz';
+function chainSteps(t) {
+  const st = [];
+  if (ENG_LOCK) st.push(['health', 'Motore audio sospeso', 'A schermo spento iOS non lo lasciava suonare: correzione, equalizzatore e Remix tornano al primo tocco a schermo acceso.', false]);
+  if (RX.on && RX.rate !== 1) st.push(['refresh', 'Remix · velocità ' + String(Math.round(RX.rate * 100)) + '%', RX.vinyl ? 'Come un giradischi: cambia anche la tonalità' : 'La tonalità resta la stessa', true]);
+  if (ENG_LOCK) return st;
+  if (RG.on) { const r = rgPick(t); st.push(['chart', 'Volume uniforme ' + dbTxt(rgLinear(t)), r.src === 'stima' ? 'Valore stimato: il brano non ha dati ReplayGain' : 'ReplayGain dell\'' + r.src + (r.peak ? ', senza superare il picco' : ''), true]); }
+  if (RX.on && RX.semi) st.push(['sparkle', 'Remix · tonalità ' + (RX.semi > 0 ? '+' : '') + RX.semi + (Math.abs(RX.semi) === 1 ? ' semitono' : ' semitoni'), '', true]);
+  if (RX.on && rxFxOn()) st.push(['sparkle', 'Remix · effetti', Object.entries(RX.fx).filter(([, f]) => f.on).map(([k]) => ({ rev: 'riverbero', echo: 'eco', filt: 'filtro', dist: 'distorsione', flang: 'flanger', pan8: 'panning 8D' })[k]).join(', '), true]);
+  if (RX.on && RX.drums.on) st.push(['sparkle', 'Remix · batteria', '', true]);
+  if (EQ.on) st.push(['eq', 'Equalizzatore · ' + ((PRESETS[EQ.preset] || [])[0] || 'personalizzato'), '', true]);
+  if (hpOn()) {
+    const p = HP_PROFILES[HP.id], k = hpK(HP.id);
+    st.push([p.kind === 'casse' ? 'speaker' : 'headph', (p.kind === 'casse' ? 'Correzione casse · ' : 'Correzione cuffie · ') + p.name, (p.kind === 'casse' ? 'Profilo di partenza con le tue regolazioni' : `Intensità ${k}%`) + ' · volume abbassato per non distorcere', true]);
+    if (p.kind !== 'casse' && XF[HP.xf]) st.push(['headph', 'Crossfeed ' + XF[HP.xf][0].toLowerCase(), `I canali si mescolano un po' sotto i ${XF[HP.xf][1]} Hz, come con le casse`, true]);
+  }
+  return st;
+}
+function openChainSheet() {
+  const t = curTrack(); if (!t) return;
+  const g = tagOf(t), info = trackInfo(t), out = outRate(), steps = chainSteps(t);
+  const where = curBlob ? 'dalla memoria del telefono' : offHas(fileOf(t)) ? 'dai brani scaricati' : 'in streaming da Dropbox';
+  const row = (icon, a, b, on) => h('div', { class: 'cr' }, h('span', { class: 'ci' + (on ? ' on' : ''), html: ic(icon, 16) }), h('div', { class: 'ct' }, h('div', { class: 'c1' }, a), b ? h('div', { class: 'c2' }, b) : null));
+  const rows = [row('disc', 'File · ' + (g && g.sr ? `${t.ext.toUpperCase()} ${g.b} bit · ${kHz(g.sr)}` : (info.quality || t.ext.toUpperCase())), 'Letto ' + where, false)];
+  if (steps.length) rows.push(...steps.map(x => row(...x)));
+  else rows.push(row('check', 'Nessuna elaborazione', 'Il suono arriva all\'iPhone così com\'è nel file, senza correzioni né cambi di volume', true));
+  let outTxt = 'Si vede quando la musica suona';
+  if (out && g && g.sr) outTxt = out === g.sr ? 'Stessa frequenza del file: nessuna conversione' : `iOS converte da ${kHz(g.sr)} a ${kHz(out)}: la qualità resta alta, ma non è più identica al file`;
+  else if (out) outTxt = 'Frequenza di lavoro dell\'iPhone';
+  rows.push(row('headph', 'Uscita dell\'iPhone · ' + (out ? kHz(out) : '—'), outTxt, false));
+  const notes = [];
+  if (HP.id === 'fitpro') notes.push('Con le Beats Fit Pro (Bluetooth) il suono viene poi compresso in AAC per arrivare alle cuffie.');
+  if (out && g && g.sr && out < g.sr) notes.push('L\'uscita dell\'iPhone la decide iOS: un\'app web non la può cambiare. Con un DAC esterno è la frequenza che riceve il DAC.');
+  log(`Cosa arriva alle cuffie: ${g && g.sr ? `${g.b}/${g.sr}` : '?'} → ${steps.length ? steps.map(x => x[1]).join(' → ') : 'nessuna elaborazione'} → uscita ${out || '?'} Hz`);
+  openSheet('Cosa arriva alle cuffie', [h('div', { class: 'chain' }, ...rows), ...notes.map(n => h('p', { class: 'small mut', style: 'padding:0 4px' }, n))]);
+}
+
 /* ---------------- mini-lettore e lettore a tutto schermo ---------------- */
 let playerOpen = false, queueOpen = false, seeking = false, ignorePop = false;
 function setPP() {
@@ -5648,6 +5802,8 @@ function updateNowPlaying() {
   $('miniTitle').textContent = info.title; $('miniSub').textContent = info.artist || (al ? al.title : '');
   $('pTitle').textContent = info.title; $('pArtist').textContent = info.artist || '—'; $('pAlbum').textContent = al ? al.title : '';
   $('pBadge').textContent = info.quality; $('pBadge').classList.toggle('hidden', !info.quality);
+  $('pStars').dataset.rate = t.lower; paintStars($('pStars'));
+  if (STAGE.on) stageRender();
   $('pFav').dataset.fav = 't:' + t.lower; paintFav($('pFav'));
   if (LYR.open && LYR.key !== lyrKey(t)) lyrLoad();
   if ($('pStars').dataset.rate !== t.lower) { $('pStars').dataset.rate = t.lower; paintStars($('pStars')); }
@@ -6719,6 +6875,8 @@ function viewHealth() {
       ? h('button', { class: 'btn sec', onclick: () => { HS.stop = true; toast('Analisi interrotta'); } }, 'Interrompi')
       : R.read < R.files ? h('button', { class: 'btn', onclick: () => { deepScan(); refreshViews(); } }, 'Analizza tutti i brani') : h('button', { class: 'btn sec', onclick: () => refreshViews() }, 'Aggiorna i risultati'))));
   nodes.push(box);
+  const fbox = h('div'); nodes.push(fbox);               // v1.70: autenticità dei FLAC
+  fckHealthBox().then(ns => fbox.replaceChildren(...ns.filter(Boolean))).catch(e => log('Controllo FLAC: ' + e.message));
   if (HS.running) setTimeout(healthProgress, 0);
   let problems = 0;
   for (const [id, kind, title, desc] of HEALTH_CHECKS) {
@@ -6739,6 +6897,221 @@ function viewHealth() {
   }
   nodes.splice(3, 0, h('div', { class: 'small', style: 'margin-top:10px;color:' + (problems ? 'var(--warn)' : 'var(--ok)') }, problems ? `${plural(problems, 'segnalazione da controllare', 'segnalazioni da controllare')}` : 'Nessun problema importante'));
   return nodes;
+}
+
+/* ---------------- controllo dei FLAC «finti» (v1.70) ----------------
+   Per ogni FLAC leggo tre pezzi da circa 1 MB (a un quarto, metà e tre quarti del brano), li faccio decodificare a iOS
+   alla frequenza del file (senza conversioni) e guardo:
+   - lo spettro medio: un taglio netto sotto i 19,5 kHz è la firma di un MP3/AAC (128 kbps ≈ 16 kHz, 192–256 ≈ 18–19 kHz);
+     tra 19,5 e 20,5 kHz è un dubbio (MP3 a 320 kbps oppure un master filtrato);
+   - nei file oltre 48 kHz: se sopra i 22–26 kHz non c'è niente, è un CD ricampionato, non un vero hi-res;
+   - nei 24 bit: se tutti i campioni stanno su una griglia a 16 bit, dentro c'è un 16 bit allungato.
+   È un'indicazione, non una certezza. I risultati restano sul telefono, legati alla versione del file. */
+const FCK = { running: false, stop: false, done: 0, total: 0, cur: '' };
+const FCK_V = 1, FCK_CHUNK = 1048576, FCK_N = 8192, FCK_BW = 250;
+const FCK_CRC8 = (() => { const t = new Uint8Array(256); for (let i = 0; i < 256; i++) { let c = i; for (let j = 0; j < 8; j++) c = c & 0x80 ? ((c << 1) ^ 7) & 255 : (c << 1) & 255; t[i] = c; } return t; })();
+function fckFrame(b, i) {                 // lunghezza dell'intestazione di un frame FLAC valido in b[i], altrimenti 0
+  if (b[i] !== 0xFF || (b[i + 1] & 0xFE) !== 0xF8 || i + 16 > b.length) return 0;
+  const bs = b[i + 2] >> 4, src = b[i + 2] & 15, chn = b[i + 3] >> 4, ss = (b[i + 3] >> 1) & 7;
+  if (bs === 0 || src === 15 || chn > 10 || ss === 3 || (b[i + 3] & 1)) return 0;
+  let p = i + 4; const c = b[p]; let n;
+  if (c < 0x80) n = 0; else if ((c & 0xE0) === 0xC0) n = 1; else if ((c & 0xF0) === 0xE0) n = 2; else if ((c & 0xF8) === 0xF0) n = 3;
+  else if ((c & 0xFC) === 0xF8) n = 4; else if ((c & 0xFE) === 0xFC) n = 5; else if (c === 0xFE) n = 6; else return 0;
+  for (let k = 1; k <= n; k++) if ((b[p + k] & 0xC0) !== 0x80) return 0;
+  p += 1 + n + (bs === 6 ? 1 : bs === 7 ? 2 : 0) + (src === 12 ? 1 : src === 13 || src === 14 ? 2 : 0);
+  let crc = 0; for (let k = i; k < p; k++) crc = FCK_CRC8[crc ^ b[k]];
+  return crc === b[p] ? p + 1 - i : 0;
+}
+async function fckHead(path) {            // STREAMINFO e inizio dell'audio (salto ID3, copertine e altri blocchi)
+  let base = 0, buf = await readRange(path, 0, 16384);
+  const need = async (p, n) => { if (p >= base && p + n <= base + buf.length) return; base = p; buf = await readRange(path, p, Math.max(n, 8192)); if (buf.length < n) throw new Error('file troncato'); };
+  const B = p => buf[p - base];
+  let pos = 0;
+  if (B(0) === 0x49 && B(1) === 0x44 && B(2) === 0x33) pos = 10 + (((B(6) & 0x7f) << 21) | ((B(7) & 0x7f) << 14) | ((B(8) & 0x7f) << 7) | (B(9) & 0x7f));
+  await need(pos, 4); if (String.fromCharCode(B(pos), B(pos + 1), B(pos + 2), B(pos + 3)) !== 'fLaC') throw new Error('non è un FLAC');
+  pos += 4; let si = null, last = false, guard = 0;
+  while (!last && guard++ < 64) {
+    await need(pos, 4);
+    const hb = B(pos), len = (B(pos + 1) << 16) | (B(pos + 2) << 8) | B(pos + 3); last = !!(hb & 0x80);
+    if ((hb & 0x7f) === 0) { await need(pos + 4, 34); si = new Uint8Array(34); for (let k = 0; k < 34; k++) si[k] = B(pos + 4 + k); }
+    pos += 4 + len;
+  }
+  if (!si) throw new Error('STREAMINFO mancante');
+  const sr = (si[10] << 12) | (si[11] << 4) | (si[12] >> 4), ch = ((si[12] >> 1) & 7) + 1, bits = (((si[12] & 1) << 4) | (si[13] >> 4)) + 1;
+  return { si, sr, ch, bits, audio: pos };
+}
+function fckMini(si, frames, keepTotal) {   // un piccolo FLAC valido: intestazione + frame interi
+  const s = si.slice(); if (!keepTotal) { s[13] &= 0xF0; s.fill(0, 14, 18); } s.fill(0, 18, 34);
+  const out = new Uint8Array(8 + 34 + frames.length);
+  out.set([0x66, 0x4C, 0x61, 0x43, 0x80, 0, 0, 34]); out.set(s, 8); out.set(frames, 42);
+  return out;
+}
+function fckFrames(b) {                   // dal primo all'ultimo inizio di frame valido: solo frame completi
+  let a = -1; for (let i = 0; i < b.length - 16; i++) if (b[i] === 0xFF && fckFrame(b, i)) { a = i; break; }
+  let z = -1; for (let i = b.length - 17; i > a; i--) if (b[i] === 0xFF && fckFrame(b, i)) { z = i; break; }
+  return a >= 0 && z > a ? b.subarray(a, z) : null;
+}
+function fckDecode(bytes, H) {
+  const ctx = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(Math.min(2, H.ch), H.sr, H.sr);
+  return new Promise((res, rej) => { const p = ctx.decodeAudioData(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), res, e => rej(e || new Error('decodifica non riuscita'))); if (p && p.catch) p.catch(() => {}); });
+}
+async function fckAnalyze(path) {
+  const H = await fckHead(path), size = fileSize(path) || 0;
+  if (!size || size - H.audio < 65536) throw new Error('file troppo piccolo');
+  const span = size - H.audio, len = Math.min(FCK_CHUNK, Math.floor(span / 4));
+  const N = FCK_N, half = N / 2, win = new Float32Array(N); for (let i = 0; i < N; i++) win[i] = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / (N - 1));
+  const pow = new Float64Array(half + 1), re = new Float64Array(N), im = new Float64Array(N);
+  let frames = 0, nz = 0, off16 = 0, checked = 0, decErr = '';
+  for (const at of [0.25, 0.5, 0.75]) {
+    if (FCK.stop) throw new Error('interrotto');
+    const raw = await readRange(path, H.audio + Math.floor(span * at - len / 2), len);
+    const fr = fckFrames(raw); if (!fr) continue;
+    let buf = null;
+    for (const keep of [false, true]) { try { buf = await fckDecode(fckMini(H.si, fr, keep), H); break; } catch (e) { decErr = (e && (e.message || e.name)) || 'decodifica non riuscita'; } }
+    if (!buf) continue;
+    const L = buf.getChannelData(0), R = buf.numberOfChannels > 1 ? buf.getChannelData(1) : L;
+    if (H.bits > 16) for (let i = 0; i < L.length; i += 3) { const x = L[i]; if (x !== 0) { nz++; const v = x * 32768; if (Math.abs(v - Math.round(v)) > 1e-3) off16++; } checked++; }
+    for (let s = 0; s + N <= L.length; s += N) {
+      let e = 0; for (let i = 0; i < N; i++) { const x = (L[s + i] + R[s + i]) * 0.5; e += x * x; re[i] = x * win[i]; im[i] = 0; }
+      if (e / N < 1e-6) continue;            // silenzio (sotto −60 dB): non conta
+      btFft(re, im); frames++;
+      for (let k = 0; k <= half; k++) pow[k] += re[k] * re[k] + im[k] * im[k];
+    }
+    await sleep(0);
+  }
+  if (!frames) throw new Error(decErr || 'nessun pezzo leggibile');
+  const nyq = H.sr / 2, hz = H.sr / N, nb = Math.floor(nyq / FCK_BW), lv = new Array(nb).fill(-200);
+  for (let j = 0; j < nb; j++) { let s = 0, c = 0; for (let k = Math.ceil(j * FCK_BW / hz); k < (j + 1) * FCK_BW / hz && k <= half; k++) { s += pow[k]; c++; } if (c) lv[j] = 10 * Math.log10(s / c / frames + 1e-30); }
+  const band = (f0, f1) => { const a = []; for (let j = Math.floor(f0 / FCK_BW); j < Math.min(nb, Math.ceil(f1 / FCK_BW)); j++) a.push(lv[j]); return a; };
+  const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : -200;
+  const ref = (a => (a.sort((x, y) => x - y), a[a.length >> 1]))(band(1000, 8000));
+  let best = { j: -1, drop: 0 };
+  for (let j = Math.floor(12000 / FCK_BW); j < nb - 7; j++) { const d = mean(lv.slice(j - 6, j)) - mean(lv.slice(j + 1, j + 7)); if (d > best.drop) best = { j, drop: d }; }
+  const above = best.j >= 0 ? mean(lv.slice(best.j + 1, Math.min(nb, best.j + 20))) : 0;
+  let cut = null;
+  if (best.j >= 0 && best.drop >= 18 && ref - above >= 40) {     // il taglio è dove il livello passa la metà del salto
+    const mid = (mean(lv.slice(best.j - 6, best.j)) + above) / 2; let j = Math.max(0, best.j - 8);
+    while (j < best.j + 6 && lv[j] > mid) j++;
+    cut = j * FCK_BW;
+  }
+  const fake16 = H.bits > 16 && nz > 1000 && off16 === 0;
+  const flags = [];
+  if (cut && cut < 19500) flags.push('lossy');
+  else if (cut && cut < 20500) flags.push('dubbio');
+  if (H.sr > 50000 && cut && cut <= 27000 && !flags.includes('lossy')) flags.push('up');   // sorgente a 44,1/48 kHz: il filtro del ricampionamento finisce entro ~26 kHz
+  if (fake16) flags.push('fake24');
+  // spettro compatto per il grafico: 96 punti fino a metà della frequenza del file
+  const spec = []; for (let i = 0; i < 96; i++) { const j = Math.min(nb - 1, Math.floor(i * nb / 96)); spec.push(Math.round(Math.max(-140, lv[j] - ref))); }
+  return { v: FCK_V, at: Date.now(), sr: H.sr, bits: H.bits, cut, drop: Math.round(best.drop), flags, spec, fr: frames };
+}
+const fckKey = f => 'analisi/' + f + '@' + (fileRev(f) || '');
+async function fckGet(f) { const hit = await skCache('get', fckKey(f)); if (!hit) return null; try { const j = await hit.json(); return j.v === FCK_V ? j : null; } catch (e) { return null; } }
+const FCK_TXT = {
+  ok: ['ok', 'Sembra autentico'], lossy: ['warn', 'Probabilmente ricavato da un MP3 o AAC'], dubbio: ['info', 'Dubbio: MP3 a 320 kbps o master filtrato'],
+  up: ['warn', 'Non è un vero hi-res: ricampionato da 44,1 o 48 kHz'], fake24: ['warn', '24 bit finti: dentro c\'è un 16 bit'], err: ['info', 'Non analizzabile'],
+};
+function fckVerdict(r) { if (!r) return null; if (r.err) return 'err'; return r.flags.includes('lossy') ? 'lossy' : r.flags.includes('up') ? 'up' : r.flags.includes('fake24') ? 'fake24' : r.flags.includes('dubbio') ? 'dubbio' : 'ok'; }
+function fckWhy(r) {
+  if (!r) return 'Non ancora analizzato';
+  if (r.err) return 'Non analizzabile (' + r.err + ')';
+  const parts = r.flags.length ? r.flags.map(x => FCK_TXT[x][1]) : [FCK_TXT.ok[1]];
+  const c = r.cut ? `taglio netto a ${kHz(r.cut)}` : r.sr > 50000 ? 'contenuto anche sopra i 24 kHz' : 'nessun taglio netto';
+  return parts.join(' · ') + ' (' + c + ')';
+}
+function fckFilesOf(keys) { const s = new Map(); for (const k of keys) { const t = LIB.tracks.get(k); if (t && t.ext === 'flac' && !s.has(t.file)) s.set(t.file, t); } return s; }
+async function fckRun(keys, label) {
+  if (FCK.running) { toast('C\'è già un controllo in corso'); return; }
+  const files = fckFilesOf(keys); if (!files.size) { toast('Nessun FLAC da controllare'); return; }
+  Object.assign(FCK, { running: true, stop: false, done: 0, total: files.size, cur: '' }); refreshViews();
+  log(`Controllo FLAC: ${label} · ${plural(files.size, 'file', 'file')}`);
+  const cnt = {}; let fresh = 0;
+  try {
+    for (const [f, t] of files) {
+      if (FCK.stop) break;
+      if (navOff()) { log('Controllo FLAC: senza rete, mi fermo'); break; }
+      FCK.cur = trackInfo(t).title; fckPaint();
+      let r = await fckGet(f);
+      if (!r) {
+        await offIdle(60000);
+        try { r = await fckAnalyze(f); } catch (e) { if (FCK.stop) break; r = { v: FCK_V, at: Date.now(), err: e.message || String(e), flags: [] }; }
+        await skCache('put', fckKey(f), JSON.stringify(r)); fresh++;
+        const v = fckVerdict(r); if (v !== 'ok') log(`Controllo FLAC: «${trackInfo(t).title}» · ${fckWhy(r)}`);
+      }
+      const v = fckVerdict(r); cnt[v] = (cnt[v] || 0) + 1;
+      FCK.done++; fckPaint();
+    }
+  } finally {
+    FCK.running = false; FCK.cur = '';
+    log(`Controllo FLAC ${FCK.stop ? 'interrotto' : 'finito'}: ${Object.entries(cnt).map(([k, n]) => `${FCK_TXT[k][1]}: ${n}`).join(' · ') || 'niente'}${fresh ? ` · ${fresh} analizzati ora` : ''}`);
+    refreshViews();
+  }
+}
+function fckPaint() {
+  const b = document.getElementById('fckBar'), x = document.getElementById('fckTxt');
+  if (b) b.style.width = (FCK.total ? FCK.done / FCK.total * 100 : 0) + '%';
+  if (x) x.textContent = `${FCK.done} di ${FCK.total}${FCK.cur ? ' · ' + FCK.cur : ''}`;
+}
+function fckChart(r) {                    // spettro medio, con il taglio segnato
+  if (!r || !r.spec) return null;
+  const W = 300, Hh = 64, nyq = r.sr / 2, pts = r.spec.map((d, i) => `${(i / 95 * W).toFixed(1)},${(Math.min(Hh, Math.max(0, -d / 100 * Hh))).toFixed(1)}`).join(' ');
+  const xs = [5000, 10000, 15000, 20000, 30000, 40000].filter(f => f < nyq);
+  const cutX = r.cut ? r.cut / nyq * W : null;
+  const svg = `<svg viewBox="0 0 ${W} ${Hh + 14}" width="100%" role="img" aria-label="Spettro medio${r.cut ? ', taglio a ' + kHz(r.cut) : ''}">` +
+    xs.map(f => `<line x1="${f / nyq * W}" x2="${f / nyq * W}" y1="0" y2="${Hh}" stroke="var(--line)" stroke-width="1"/><text x="${f / nyq * W}" y="${Hh + 12}" font-size="9" text-anchor="middle" fill="var(--mut)">${f / 1000}k</text>`).join('') +
+    (cutX != null ? `<line x1="${cutX}" x2="${cutX}" y1="0" y2="${Hh}" stroke="var(--warn)" stroke-width="1.5" stroke-dasharray="3 3"/>` : '') +
+    `<polyline points="${pts}" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linejoin="round"/></svg>`;
+  return h('div', { class: 'fckc', html: svg });
+}
+function viewFck(key) {
+  const al = LIB.albums.get(key); if (!al) return [backBtnLabeled(prevLabel()), h('div', { class: 'empty' }, 'Album non trovato.')];
+  const box = h('div', { 'data-fck': key }, h('p', { class: 'small mut' }, 'Carico i risultati…'));
+  fckFill(box, al).catch(e => box.replaceChildren(h('div', { class: 'err' }, e.message)));
+  return [backBtnLabeled(prevLabel()), h('h1', { style: 'margin-top:6px' }, 'Autenticità dei FLAC'), h('div', { class: 'small mut', style: 'margin-top:4px' }, al.title + (al.artistName ? ' · ' + al.artistName : '')), box];
+}
+async function fckFill(box, al) {
+  const files = fckFilesOf(al.tracks.filter(k => LIB.tracks.has(k)));
+  const res = new Map(); for (const f of files.keys()) res.set(f, await fckGet(f));
+  const missing = [...res.values()].filter(x => !x).length;
+  const nodes = [];
+  if (!files.size) { box.replaceChildren(h('div', { class: 'empty' }, 'In questo album non ci sono file FLAC.')); return; }
+  nodes.push(h('div', { class: 'box', style: 'margin-top:12px' },
+    FCK.running ? h('div', null, h('div', { class: 'progress' }, h('div', { id: 'fckBar' })), h('p', { id: 'fckTxt', class: 'small mut', style: 'margin-top:6px' })) : h('p', { class: 'small mut', style: 'margin:0 0 8px' }, missing ? `${plural(missing, 'file da analizzare', 'file da analizzare')}: leggo circa 3 MB per brano.` : 'Analisi completa.'),
+    h('div', { class: 'btnrow' }, FCK.running ? h('button', { class: 'btn sec', onclick: () => { FCK.stop = true; } }, 'Interrompi')
+      : missing ? h('button', { class: 'btn', onclick: () => fckRun([...al.tracks], '«' + al.title + '»') }, 'Analizza l\'album') : null)));
+  if (FCK.running) setTimeout(fckPaint, 0);
+  for (const [f, t] of files) {
+    const r = res.get(f), v = fckVerdict(r), st = FCK_TXT[v || 'err'];
+    nodes.push(h('div', { class: 'fckr' },
+      h('div', { class: 'between', style: 'gap:10px' }, h('div', { style: 'min-width:0' }, h('div', { class: 't1', style: 'font-weight:600' }, trackInfo(t).title), h('div', { class: 'small mut' }, (r && r.sr ? `${r.bits} bit · ${kHz(r.sr)} · ` : '') + fckWhy(r))),
+        r ? h('span', { class: 'st ' + st[0], html: v === 'ok' ? ic('check', 16, 3) : '!' }) : null),
+      fckChart(r)));
+  }
+  nodes.push(h('p', { class: 'small mut', style: 'margin-top:14px' }, 'Come leggere il grafico: lo spettro medio del brano, dai bassi (a sinistra) agli acuti. Un FLAC vero scende piano verso destra; uno ricavato da un MP3 crolla di colpo (linea tratteggiata). È un\'indicazione, non una certezza: alcune vecchie registrazioni hanno pochi acuti per natura.'));
+  box.replaceChildren(...nodes);
+}
+async function fckLibrarySummary() {
+  const files = fckFilesOf([...LIB.tracks.keys()]), cnt = {}, bad = new Map(); let todo = 0;
+  for (const [f, t] of files) {
+    const r = await fckGet(f); if (!r) { todo++; continue; }
+    const v = fckVerdict(r); cnt[v] = (cnt[v] || 0) + 1;
+    if (v !== 'ok') { const a = bad.get(t.albumKey) || []; a.push(v); bad.set(t.albumKey, a); }
+  }
+  return { files: files.size, todo, cnt, bad };
+}
+async function fckHealthBox() {
+  const S = await fckLibrarySummary();
+  const box = h('div', { class: 'box' }, h('div', { class: 'eq' }, h('strong', null, 'Autenticità dei FLAC'),
+    h('p', { class: 'small mut' }, S.todo ? `Analizzati ${S.files - S.todo} file su ${S.files}. Per ogni brano leggo circa 3 MB e controllo se è ricavato da un MP3, se l'hi-res è vero e se i 24 bit sono pieni.` : `Tutti i ${S.files} file FLAC sono stati analizzati.`),
+    Object.keys(S.cnt).length ? h('p', { class: 'small' }, Object.entries(S.cnt).sort((a, b) => (a[0] === 'ok' ? -1 : b[0] === 'ok' ? 1 : 0)).map(([k, n]) => `${FCK_TXT[k][1]}: ${n}`).join(' · ')) : null,
+    FCK.running ? h('div', null, h('div', { class: 'progress' }, h('div', { id: 'fckBar' })), h('p', { id: 'fckTxt', class: 'small mut', style: 'margin-top:6px' })) : null,
+    h('div', { class: 'btnrow', style: 'margin-top:4px' }, FCK.running ? h('button', { class: 'btn sec', onclick: () => { FCK.stop = true; toast('Controllo interrotto'); } }, 'Interrompi')
+      : S.todo ? h('button', { class: 'btn', onclick: () => fckRun([...LIB.tracks.keys()], 'tutta la libreria') }, 'Analizza tutti i FLAC') : null)));
+  if (FCK.running) setTimeout(fckPaint, 0);
+  const list = [...S.bad.entries()].map(([k, vs]) => [LIB.albums.get(k), vs]).filter(x => x[0]);
+  const det = list.length ? h('details', { class: 'hc', open: '' }, h('summary', null, h('span', { class: 'st warn' }, String(list.length)), h('span', { class: 'txt' }, h('span', { class: 't1' }, 'Album da controllare'), h('span', { class: 't2', style: 'white-space:normal' }, 'Almeno un brano sospetto'))),
+    h('div', { class: 'hb' }, ...list.map(([al, vs]) => h('button', { class: 'item', onclick: () => go({ v: 'fck', key: al.key }) }, albumArt(al, 'w128h128', '', 'width:44px;height:44px;border-radius:4px;font-size:18px'),
+      h('span', { class: 'txt' }, h('span', { class: 't1', style: 'font-size:15px' }, al.title + (al.artistName ? ' · ' + al.artistName : '')), h('span', { class: 't2', style: 'white-space:normal' }, [...new Set(vs)].map(v => FCK_TXT[v][1]).join(' · '))))))) : null;
+  return [box, det];
 }
 
 /* ---------------- statistiche ----------------
@@ -6931,6 +7304,7 @@ function render() {
   else if (cur.v === 'favArtists') nodes.push(...viewFavArtists());
   else if (cur.v === 'playlist') nodes.push(...viewPlaylist(cur.id));
   else if (cur.v === 'offline') nodes.push(...viewOffline());
+  else if (cur.v === 'fck') nodes.push(...viewFck(cur.key));
   else if (cur.v === 'radio') nodes.push(...viewRadio());
   else if (cur.v === 'mix') nodes.push(...viewMix());
   else if (cur.v === 'smart') nodes.push(...viewSmart(cur.id));
@@ -7629,7 +8003,8 @@ function viewAlbum(key) {
         sAct('list', 'Aggiungi a una playlist…', () => pickPlaylist(al.tracks.slice())),
         sAct('queue', 'Riproduci dopo', () => { if (!curTrack()) playQueue(al.tracks, 0, false); else { al.tracks.slice().reverse().forEach(k => { Q.items.push(k); Q.order.splice(Q.pos + 1, 0, Q.items.length - 1); }); toast('L\'album parte dopo il brano in ascolto'); } }),
         LIB.artists.has(al.artistKey) ? sAct('radio', 'Avvia un mix da ' + al.artistName, () => startSeedMix({ artistKey: al.artistKey }, al.artistName)) : null,
-        LIB.artists.has(al.artistKey) ? sAct('user', 'Vai all\'artista', () => go({ v: 'artist', key: al.artistKey })) : null]) })),
+        LIB.artists.has(al.artistKey) ? sAct('user', 'Vai all\'artista', () => go({ v: 'artist', key: al.artistKey })) : null,
+        al.tracks.some(k => { const t = LIB.tracks.get(k); return t && t.ext === 'flac'; }) ? sAct('health', 'Controlla l\'autenticità dei FLAC', () => go({ v: 'fck', key: al.key })) : null]) })),
     offRow('a', al.key, al.title),
     hasBooklet(al) ? h('div', { style: 'margin-top:10px' }, bookletRow(al)) : null,
     h('div', { style: 'margin-top:10px' }, ...rows),
@@ -7784,6 +8159,8 @@ $('pQueueIcon').innerHTML = ic('queue', 24); $('pQueueIcon').addEventListener('c
 $('pQueue').addEventListener('click', toggleQueue);
 $('pEq').addEventListener('click', toggleEqBox);
 $('pOut').addEventListener('click', openOutSheet);
+$('pBadge').addEventListener('click', openChainSheet);
+$('pStage').addEventListener('click', stageOpen); $('pStage').innerHTML = ic('screen', 18);
 $('pLyr').addEventListener('click', toggleLyr); $('pLyr').innerHTML = ic('book', 16) + '<span>Testo</span>'; paintOut();
 $('pRx').addEventListener('click', toggleRxBox);
 // AirPlay (Safari): sceglie casse, HomePod o Apple TV; con AirPlay attivo non cambio lettore, così l'audio resta sul dispositivo scelto
