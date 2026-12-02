@@ -58,6 +58,11 @@ v1.69: i testi restano anche fuori dal telefono e arrivano con i download.
 - Copia su Dropbox: ogni testo trovato su LRCLIB si salva anche in /_player/testi/ (un file .json con lo stesso percorso del brano), così resta se iOS svuota la memoria di Basalto e serve su ogni dispositivo. Ordine di ricerca: memoria del telefono → tag del FLAC → file .lrc accanto al brano → copia su Dropbox → LRCLIB. I testi che sono già nei tuoi file non vengono copiati. Senza permesso di scrittura restano solo sul telefono.
 - Download: dopo aver scaricato brani per l'ascolto senza rete (e a ogni apertura per quelli già scaricati) Basalto cerca anche i loro testi, uno alla volta e lasciando la precedenza alla musica; nel registro «Testi dei brani scaricati: N trovati su M cercati».
 
+v1.71: correzione anche per le CMF Headphone Pro.
+- AutoEQ non le ha ancora misurate: i 10 filtri sono calcolati con il codice di AutoEQ, con lo stesso metodo e lo stesso target che AutoEQ usa per le cuffie over-ear misurate su B&K 5128 («LMG 5128 0.6» con +6 dB di bassi a 105 Hz), dalla misura di SoundGuys (B&K 5128, terzi d'ottava). Verifica del metodo: con le misure Rtings di Sony WH-1000XM5 e AirPods Max ridotte a terzi d'ottava, la correzione resta entro 0,3–0,5 dB RMS da quella ufficiale.
+- Effetto: −3/−5 dB sui bassi, +6 dB intorno ai 4 kHz, acuti oltre i 12 kHz rialzati fino a +6 dB; volume −6,3 dB per non distorcere. Presuppone il suono di fabbrica (app Nothing X senza equalizzazione, Personal Sound e audio spaziale spenti).
+- In «Cosa arriva alle cuffie»: in Bluetooth l'iPhone comprime in AAC (non usa LDAC); con il cavo no.
+
 v1.70: cosa arriva alle cuffie, stelle nel lettore, modalità schermo, controllo dei FLAC.
 - Cosa arriva alle cuffie: toccando il formato nel lettore (es. «FLAC 24/96») si vede il file, ogni elaborazione attiva nell'ordine (Remix, volume uniforme, equalizzatore, correzione cuffie/casse, crossfeed) e la frequenza a cui lavora l'uscita dell'iPhone, con l'avviso se iOS converte la frequenza del file. Con le Beats Fit Pro ricorda che il Bluetooth comprime in AAC.
 - Stelle: il voto da 1 a 5 (c'era già nel menu ••• dalla v1.19) ora si dà anche direttamente nel lettore, sotto il titolo.

@@ -368,7 +368,7 @@ a.item{color:inherit;text-decoration:none}
 
 <script>
 'use strict';
-const VERSION = '1.70';
+const VERSION = '1.71';
 const AUTH_URL = 'https://www.dropbox.com/oauth2/authorize';
 const TOKEN_URL = 'https://api.dropboxapi.com/oauth2/token';
 const API = 'https://api.dropboxapi.com/2/';
@@ -3246,6 +3246,10 @@ let RG = Object.assign({ on: false, mode: 'album' }, loadJSON(K.rg) || {});
    Filtri misurati da AutoEQ (github.com/jaakkopasanen/AutoEq, licenza MIT; misure di Super Review, oratory1990, Rtings)
    per le cuffie di Simone (Meze Alba, HiFiMAN Ananda Stealth, Beats Fit Pro): portano la risposta verso la curva di riferimento di AutoEQ, ricavata dalle ricerche Harman su
    ciò che in media gli ascoltatori preferiscono. I dati sono scritti qui: nessuna richiesta esterna.
+   v1.71 · CMF Headphone Pro: AutoEQ non le ha ancora misurate. Filtri calcolati con il codice di AutoEQ (stesso metodo e
+   stesso target dei suoi risultati per le misure su B&K 5128 di cuffie over-ear: «LMG 5128 0.6» + bassi +6 dB a 105 Hz)
+   dalla misura di SoundGuys (B&K 5128, in terzi d'ottava). Prova del metodo: con le misure Rtings di Sony WH-1000XM5 e
+   AirPods Max ridotte a terzi d'ottava la correzione resta entro 0,3–0,5 dB RMS da quella ufficiale di AutoEQ.
    Stessi filtri di AutoEQ (biquadratici RBJ; i filtri a mensola di Web Audio hanno Q 0,707 invece di 0,70: scarto < 0,04 dB).
    Il volume scende del picco della correzione, così non distorce. Va in fondo alla catena (corregge anche batteria e basso
    del remix) e non entra nei remix salvati: è per l'ascolto. Il DAC Fosi DS1 è lineare (20 Hz–20 kHz ±0,5 dB): non serve correggerlo. */
@@ -3256,6 +3260,8 @@ const HP_PROFILES = {
     f: [['LSC', 105, 5.7, 0.7], ['PK', 84, -2.7, 0.32], ['PK', 2044, 4.1, 2], ['PK', 3064, -3.3, 2.02], ['PK', 1428, 2, 3.19], ['HSC', 10000, -4.7, 0.7], ['PK', 6231, -2, 6], ['PK', 5374, 2.1, 6], ['PK', 965, -1.1, 5.99], ['PK', 119, 0.3, 2.44]] },
   'fitpro': { name: 'Beats Fit Pro', src: 'Rtings', kind: 'in-ear', pre: -2.3,
     f: [['LSC', 105, 1.8, 0.7], ['PK', 313, 2.3, 0.84], ['PK', 5866, -4.4, 4.07], ['PK', 2445, -2.7, 2.06], ['PK', 40, -3.7, 0.92], ['HSC', 10000, 1, 0.7], ['PK', 1263, -1.4, 2.35], ['PK', 4035, 1.8, 4.11], ['PK', 5017, -1.4, 6], ['PK', 942, 0.7, 4.33]] },
+  'cmf-pro': { name: 'CMF Headphone Pro', src: 'SoundGuys', via: 'filtri calcolati con il metodo di AutoEQ', kind: 'over-ear', pre: -6.3,
+    f: [['LSC', 105, -2.9, 0.7], ['PK', 251, -3.2, 1.23], ['PK', 4056, 5.7, 2.87], ['PK', 9117, -5, 0.97], ['PK', 461, 1.5, 0.96], ['HSC', 10000, 6.3, 0.7], ['PK', 2330, 3.5, 1.08], ['PK', 40, -2.8, 1], ['PK', 1307, -1.8, 1.81], ['PK', 114, -1.5, 1.54]] },
 };
 /* v1.56 · Casse: per le SB-PS10 e le SB-CA10 non esistono misure, e con le casse conta molto anche la stanza. Quindi un
    profilo di partenza ragionato, da regolare a orecchio con Bassi, Medi e Alti (salvati per ogni impianto).
@@ -3440,7 +3446,7 @@ function setHp(id) {
   applyHp();
   const p = HP_PROFILES[id];
   log(!p ? 'Correzione cuffie e casse spenta' : p.kind === 'casse' ? (a => `Correzione casse: ${p.name} · profilo di partenza · bassi ${hpDb(a.b)}, medi ${hpDb(a.m)}, alti ${hpDb(a.t)} · volume ${hpDb(hpPre(id, ac && ac.sampleRate))}`)(hpAdj(id))
-    : `Correzione cuffie: ${p.name} · misura ${p.src} (AutoEQ) · ${p.f.length} filtri · intensità ${hpK(id)}% · volume ${hpDb(hpPre(id, ac && ac.sampleRate))} · crossfeed ${XF[HP.xf] ? XF[HP.xf][0].toLowerCase() : 'spento'}`);
+    : `Correzione cuffie: ${p.name} · misura ${p.src} (${p.via || 'AutoEQ'}) · ${p.f.length} filtri · intensità ${hpK(id)}% · volume ${hpDb(hpPre(id, ac && ac.sampleRate))} · crossfeed ${XF[HP.xf] ? XF[HP.xf][0].toLowerCase() : 'spento'}`);
   refreshEqUI();
 }
 function eqWake() { if (ac && ac.state !== 'running') ac.resume().catch(() => {}); }
@@ -5541,11 +5547,13 @@ function hpRow() {
   // cuffie, con le loro regolazioni subito sotto
   box.append(h('div', { class: 'small mut', style: 'margin-top:8px' }, 'Cuffie'),
     h('div', { class: 'eqp' }, chip(!p || casse, 'Nessuna', () => { if (p && !casse) setHp('none'); }), chip(fam === 'alba', 'Meze Alba', () => setHp('alba')),
-      chip(fam === 'ananda-stealth', 'HiFiMAN Ananda Stealth', () => setHp('ananda-stealth')), chip(fam === 'fitpro', 'Beats Fit Pro', () => setHp('fitpro'))));
+      chip(fam === 'ananda-stealth', 'HiFiMAN Ananda Stealth', () => setHp('ananda-stealth')), chip(fam === 'fitpro', 'Beats Fit Pro', () => setHp('fitpro')),
+      chip(fam === 'cmf-pro', 'CMF Headphone Pro', () => setHp('cmf-pro'))));
   if (p && !casse) box.append(rxSlider('Intensità', 0, 100, 5, hpK(id), v => Math.round(v) + '%', v => hpSetK(id, v)),
     h('p', { class: 'small mut', 'data-hp-pre': '' }, hpPreText(id)),
-    h('p', { class: 'small mut' }, `Misura di ${p.src} (tramite AutoEQ) · ${p.f.length} filtri. Con l'intensità sotto il 100% la correzione si fa più leggera, in proporzione su tutte le frequenze.` +
+    h('p', { class: 'small mut' }, (p.via ? `Misura di ${p.src} (B&K 5128), ${p.via}: AutoEQ non ha ancora queste cuffie` : `Misura di ${p.src} (tramite AutoEQ)`) + ` · ${p.f.length} filtri. Con l'intensità sotto il 100% la correzione si fa più leggera, in proporzione su tutte le frequenze.` +
       (id === 'fitpro' ? ' Le Fit Pro arrivano via Bluetooth e, con cancellazione del rumore e modalità trasparenza spente, si regolano da sole (equalizzazione adattiva): qui la correzione è più approssimativa.'
+        : id === 'cmf-pro' ? ' La correzione parte dal suono di fabbrica: nell\'app Nothing X lascia l\'equalizzatore com\'è di serie, i cursori di bassi e acuti al centro, Personal Sound e audio spaziale spenti. Toglie 3–5 dB di bassi, riempie il buco intorno ai 4 kHz e rialza gli acuti più alti, che queste cuffie tagliano. La misura non dice se la cancellazione del rumore era accesa: se ti sembra troppo, abbassa l\'intensità.'
         : ' Il DAC Fosi DS1 non cambia la risposta (20 Hz–20 kHz ±0,5 dB): non serve correggerlo.') + ' Vale per l\'ascolto: non entra nei remix salvati.'),
     h('div', { class: 'small mut', style: 'margin-top:10px' }, 'Crossfeed'),
     h('div', { class: 'eqp', 'data-xf': '' }, ...[['off', 'Spento'], ...Object.entries(XF).map(([k, v]) => [k, v[0]])].map(([k, l]) => chip((HP.xf || 'off') === k, l, () => setXf(k)))),
@@ -5773,6 +5781,7 @@ function openChainSheet() {
   rows.push(row('headph', 'Uscita dell\'iPhone · ' + (out ? kHz(out) : '—'), outTxt, false));
   const notes = [];
   if (HP.id === 'fitpro') notes.push('Con le Beats Fit Pro (Bluetooth) il suono viene poi compresso in AAC per arrivare alle cuffie.');
+  if (HP.id === 'cmf-pro') notes.push('Con le CMF Headphone Pro in Bluetooth il suono viene poi compresso in AAC (l\'iPhone non usa LDAC); con il cavo arriva senza compressione.');
   if (out && g && g.sr && out < g.sr) notes.push('L\'uscita dell\'iPhone la decide iOS: un\'app web non la può cambiare. Con un DAC esterno è la frequenza che riceve il DAC.');
   log(`Cosa arriva alle cuffie: ${g && g.sr ? `${g.b}/${g.sr}` : '?'} → ${steps.length ? steps.map(x => x[1]).join(' → ') : 'nessuna elaborazione'} → uscita ${out || '?'} Hz`);
   openSheet('Cosa arriva alle cuffie', [h('div', { class: 'chain' }, ...rows), ...notes.map(n => h('p', { class: 'small mut', style: 'padding:0 4px' }, n))]);
