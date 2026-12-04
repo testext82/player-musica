@@ -58,6 +58,11 @@ v1.69: i testi restano anche fuori dal telefono e arrivano con i download.
 - Copia su Dropbox: ogni testo trovato su LRCLIB si salva anche in /_player/testi/ (un file .json con lo stesso percorso del brano), così resta se iOS svuota la memoria di Basalto e serve su ogni dispositivo. Ordine di ricerca: memoria del telefono → tag del FLAC → file .lrc accanto al brano → copia su Dropbox → LRCLIB. I testi che sono già nei tuoi file non vengono copiati. Senza permesso di scrittura restano solo sul telefono.
 - Download: dopo aver scaricato brani per l'ascolto senza rete (e a ogni apertura per quelli già scaricati) Basalto cerca anche i loro testi, uno alla volta e lasciando la precedenza alla musica; nel registro «Testi dei brani scaricati: N trovati su M cercati».
 
+v1.75: AirPlay e duplicazione dello schermo (registro del 4/12, 20:36–20:40, televisore Hisense).
+- iOS ha chiuso e riaperto Basalto 3 volte in 2 minuti, ogni volta dopo che era andato in sottofondo. Intanto Basalto teneva in memoria brani interi (42 MB il brano in corso, 25 MB il successivo) che con AirPlay non servono.
+- Con AirPlay (e fino a 90 s dopo) niente brani in memoria: niente precarico, niente download del brano in corso, niente lettore di riserva; quando AirPlay si accende la memoria viene liberata («AirPlay: libero la memoria del telefono»). Senza AirPlay tutto torna come prima.
+- Segno di vita ogni 5 s: se Basalto si chiude mentre suona senza una chiusura normale, alla riapertura il registro lo dice («Riapertura: l'ultima volta Basalto si è chiuso mentre la musica suonava…», con da quanto era in sottofondo, la memoria usata e AirPlay).
+
 v1.74: AirPlay (registro del 4/12, 19:56–19:58).
 - Alla pausa con AirPlay Safari dava la posizione 8 s indietro (è quella del dispositivo AirPlay, in ritardo sul telefono). Basalto la «correggeva» passando alla copia in memoria: da lì AirPlay si spegneva e riaccendeva di continuo, fino all'errore 3, e gli spostamenti precisi venivano spenti per sempre.
 - Ora con AirPlay il brano arriva sempre da Dropbox in streaming: niente copia in memoria, niente «fette», niente lettore di riserva, niente cambi di lettore. Se AirPlay si accende mentre il brano suona dalla memoria, passa allo streaming dallo stesso punto. Con AirPlay la posizione data da Safari in pausa è quella giusta e non viene più toccata.

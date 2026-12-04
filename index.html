@@ -368,7 +368,7 @@ a.item{color:inherit;text-decoration:none}
 
 <script>
 'use strict';
-const VERSION = '1.74';
+const VERSION = '1.75';
 const AUTH_URL = 'https://www.dropbox.com/oauth2/authorize';
 const TOKEN_URL = 'https://api.dropboxapi.com/oauth2/token';
 const API = 'https://api.dropboxapi.com/2/';
@@ -1674,7 +1674,7 @@ function loadSpare(t) {
 }
 function prepareSpare() {           // durante la riproduzione: il successivo, appena il brano attuale è partito da 1 s
   if (isHidden()) return;            // a schermo spento non serve: non lo carico né lo svuoto, per non disturbare iOS
-  if (!preloadOn()) { clearSpare(); return; }
+  if (!preloadOn() || airRecent()) { clearSpare(); return; }       // v1.75: con AirPlay il lettore di riserva non si usa
   const t = curTrack(); if (!t) return;
   const nt = nextTrack();
   if (!nt || fileOf(nt) === fileOf(t)) { clearSpare(); return; }
@@ -1919,7 +1919,7 @@ function safariSeek(x) {
 let CURDL = null;
 async function fetchCurrent(t) {
   const f = fileOf(t);
-  if (CURDL || (curBlob && curBlob.file === f) || !pseekOn() || !preloadOn() || t.ext !== 'flac' || noPre.has(f)) return;   // precarico spento: niente download completi
+  if (CURDL || (curBlob && curBlob.file === f) || !pseekOn() || !preloadOn() || t.ext !== 'flac' || noPre.has(f) || airRecent()) return;   // precarico spento (o AirPlay, v1.75): niente download completi
   const size = fileSize(f); if (!size || size > PRE_MAX) return;
   const d = CURDL = { file: f, ctrl: new AbortController(), t0: performance.now(), got: 0, size, parts: [] };
   try {
@@ -2177,6 +2177,7 @@ function dropPre() {
 }
 function maybePreload() {
   const t = curTrack(); if (!t) return;
+  if (airRecent() && !navOff()) { if (PRE) dropPre(); return; }     // v1.75: con AirPlay si suona in streaming, la memoria non serve
   const n0 = nextTrack(), local = !!n0 && fileOf(n0) !== fileOf(t) && offHas(fileOf(n0)) && !noPre.has(fileOf(n0));   // il successivo è scaricato: lo preparo dal telefono
   const nt = preloadOn() || local ? n0 : null, nf = nt ? fileOf(nt) : null;
   if (PRE && PRE.file !== nf) dropPre();                       // coda cambiata o precarico spento
@@ -2188,14 +2189,14 @@ function maybePreload() {
   startPreload(nt, nf, 'successivo');
 }
 function maybeFetchCurrent() {          // brano in corso in streaming: lo scarico in memoria (a schermo acceso)
-  const t = curTrack(); if (!t || curBlob || CURDL || isHidden() || !preloadOn() || loadedFile !== fileOf(t)) return;
+  const t = curTrack(); if (!t || curBlob || CURDL || isHidden() || !preloadOn() || loadedFile !== fileOf(t) || airRecent()) return;
   if (!srcPlayingAt || Date.now() - srcPlayingAt < START_FREE) return;     // v1.47: prima lascio partire lo streaming da solo
   if (PRE && !PRE.ready) return;
   fetchCurrent(t);
 }
 // Album aperto con la musica ferma: preparo il primo brano, così "Riproduci" parte dalla memoria
 function preloadForAlbum(al) {
-  if (!al || !preloadOn() || !linked() || !audio.paused) return;
+  if (!al || !preloadOn() || !linked() || !audio.paused || airRecent()) return;
   const t = LIB.tracks.get(al.tracks[0]); if (!t) return;
   const f = fileOf(t);
   if (offHas(f)) { offBlob(f).catch(() => {}); return; }             // scaricato: parte dal telefono, niente rete
@@ -2619,11 +2620,8 @@ function loadAndPlay(pos, startAt = 0, autoplay = true, force = false) {
         preciseSeek(target, autoplay); return;
       }
       audio.preload = autoplay ? 'auto' : 'metadata'; setSrc(l); loadedFile = f; pendingSeek = target; setElGain(audio, t);
-      if (!blob && air && old && old.file === f) {}                 // AirPlay: streaming, ma la copia in memoria del brano resta per dopo
-      else {
-        curBlob = blob || null;
-        if (old && old.url !== l) URL.revokeObjectURL(old.url);     // libero la memoria del brano precedente
-      }
+      curBlob = blob || null;
+      if (old && old.url !== l) URL.revokeObjectURL(old.url);       // libero la memoria del brano precedente (con AirPlay anche quella dello stesso brano: v1.75)
       if (autoplay) doPlay();
     };
     const pre = PRE && PRE.file === f ? PRE : null;
@@ -2778,6 +2776,7 @@ function bindAudio(el) {
     announce(); ensureAhead();
   });
   on('pause', () => {
+    setTimeout(() => aliveBeat(true), 0);
     if (KICK && KICK === audio) { actBy = null; setPP(); return; }        // pausa e ▶ miei per far ripartire il suono (v1.53)
     if (GP && GP.state === 'starting') { actBy = null; return; }          // il brano finisce mentre parte il successivo
     if (GP && !audio.ended) gapCancel();
@@ -2795,6 +2794,7 @@ function bindAudio(el) {
     actBy = null;
   });
   on('play', () => {
+    setTimeout(() => aliveBeat(true), 0);
     const byIOS = !actBy && Date.now() - ourPlayAt > 1500 && !KICK;       // ripartito da solo, non da Basalto né da te
     sysPause = 0; PZ = null; senStart();
     if (pausedLogged) { log(`▶ Riprende · ${actBy || 'iOS'}${isHidden() ? ' · schermo spento' : ''}`); pausedLogged = false; }
@@ -2836,7 +2836,7 @@ function bindAudio(el) {
   });
   on('webkitcurrentplaybacktargetiswirelesschanged', () => {
     paintAir(); log(airOn() ? 'AirPlay attivo' : 'AirPlay spento: audio sul dispositivo');
-    if (airOn()) { AIR.last = Date.now(); airToStream('il brano suonava dalla memoria del telefono'); }
+    if (airOn()) { AIR.last = Date.now(); airToStream('il brano suonava dalla memoria del telefono'); airLight(); }
   });
   on('stalled', () => { if (isHidden() && !audio.paused && stalledLogged !== el.src) { stalledLogged = el.src; log('Dati fermi dalla rete (stalled) a schermo spento (lo segnalo una volta per brano)'); } });
   on('error', () => {
@@ -2858,6 +2858,23 @@ function bindAudio(el) {
   });
 }
 bindAudio(audio); bindAudio(spare);
+/* v1.75 · Segno di vita ogni 5 s (e a ogni pausa, ▶ e passaggio in sottofondo). Se alla riapertura l'ultimo segno diceva
+   «sta suonando» e Basalto non si era chiuso normalmente, lo scrivo nel registro: così si vede quando è iOS a chiuderlo. */
+let hidAt = 0, aliveAt = 0;
+const playingNow = () => !!((!audio.paused && curTrack()) || radioOn());
+function aliveBeat(force) {
+  if (!force && Date.now() - aliveAt < 4500) return; aliveAt = Date.now();
+  store('mx_alive', JSON.stringify({ t: Date.now(), p: playingNow(), h: isHidden() ? hidAt : 0, m: Math.round(memBytes() / 1048576), air: airRecent(), r: !!RAD.st }));
+}
+function aliveCheck() {
+  const A = loadJSON('mx_alive'); store('mx_alive', null);
+  if (!A || !A.p || A.bye || Date.now() - A.t > 6 * 3600e3) return;
+  const at = new Date(A.t).toTimeString().slice(0, 8), bg = A.h ? Math.max(0, Math.round((A.t - A.h) / 1000)) : 0;
+  log(`Riapertura: l'ultima volta Basalto si è chiuso mentre ${A.r ? 'la radio' : 'la musica'} suonava (ultimo segno di vita alle ${at}${bg ? ', in sottofondo da ' + bg + ' s' : ', a schermo acceso'} · brani in memoria ${A.m} MB${A.air ? ' · AirPlay' : ''}): l'ha chiuso iOS, oppure l'hai chiuso tu dalle app aperte`);
+}
+setInterval(() => aliveBeat(), 5000);
+window.addEventListener('pagehide', () => { const A = loadJSON('mx_alive') || {}; A.bye = Date.now(); store('mx_alive', JSON.stringify(A)); });
+document.addEventListener('visibilitychange', () => { if (isHidden()) hidAt = Date.now(); aliveBeat(true); });
 document.addEventListener('visibilitychange', () => {
   if (!isHidden()) {
     visAt = Date.now();
@@ -8331,6 +8348,25 @@ const airOn = () => !!audio.webkitCurrentPlaybackTargetIsWireless;
    «AirPlay spento» anche se resta collegato: per questo conto AirPlay come attivo fino a 90 s dopo l'ultima volta. */
 const AIR = { last: 0 };
 const airRecent = () => { if (airOn()) { AIR.last = Date.now(); return true; } return AIR.last > 0 && Date.now() - AIR.last < 90000; };
+/* v1.75 · Registro del 4/12 (20:36–20:40), AirPlay e duplicazione dello schermo sul televisore Hisense: Basalto è stato
+   chiuso e riaperto da iOS 3 volte in 2 minuti, ogni volta dopo essere andato in sottofondo. Intanto teneva in memoria brani
+   interi (42 MB il brano in corso, 25 MB il successivo) che con AirPlay non servono. Con AirPlay la memoria resta libera. */
+function airLight() {
+  const n = memBytes(); let freed = false;
+  if (PRE) { dropPre(); freed = true; }
+  if (CURDL) { dropCurDl(); freed = true; }
+  if (curBlob && !(audio.getAttribute('src') || '').startsWith('blob:')) { URL.revokeObjectURL(curBlob.url); curBlob = null; freed = true; }
+  clearSpare();
+  if (freed && n > 1048576) log(`AirPlay: libero la memoria del telefono (${mb(n)} di brani), con AirPlay si suona in streaming`);
+}
+function memBytes() {                      // brani tenuti in memoria (stima)
+  let n = 0;
+  if (curBlob && curBlob.blob) n += curBlob.blob.size;
+  if (PRE) n += PRE.blob ? PRE.blob.size : (PRE.got || 0);
+  if (CURDL) n += CURDL.got || 0;
+  for (const b of OFF.blobs.values()) if (!(curBlob && curBlob.blob === b)) n += (b && b.size) || 0;
+  return n;
+}
 function airToStream(why) {                // con AirPlay: dalla memoria del telefono allo streaming, stesso punto
   const t = curTrack(), src = audio.getAttribute('src') || '';
   if (!t || !src.startsWith('blob:') || navOff()) return false;
@@ -8378,6 +8414,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 (async function boot() {
   try { ['mx_news', 'mx_news_v1', 'mx_index_v2', 'mx_ameta_v1'].forEach(k => localStorage.removeItem(k)); } catch (e) {}   // novità da MusicBrainz tolte nella v1.11
   log(`App aperta ${isStandalone() ? 'dalla schermata Home' : 'nel browser'} · v${VERSION}`);
+  aliveCheck();
   try { await handleRedirect(); } catch (e) { bootError = 'Errore nel collegamento: ' + e.message; }
   await Promise.all([loadCoverCache(), loadTagsDb(), offLoad()]);
   buildLib(); applyCachedEmbedded();
