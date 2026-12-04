@@ -368,7 +368,7 @@ a.item{color:inherit;text-decoration:none}
 
 <script>
 'use strict';
-const VERSION = '1.73';
+const VERSION = '1.74';
 const AUTH_URL = 'https://www.dropbox.com/oauth2/authorize';
 const TOKEN_URL = 'https://api.dropboxapi.com/oauth2/token';
 const API = 'https://api.dropboxapi.com/2/';
@@ -1701,6 +1701,7 @@ function swapToSpare(f, target, autoplay) {
    niente (è una «fetta» del file già in memoria). Così so sempre a che punto del brano si trova la musica. */
 const FX = new WeakMap();                    // Blob → indice del FLAC
 const pseekOn = () => load(K.pseek) !== 'no';
+if (load(K.pseek) === 'no' && !load('mx_pseek_v174')) { store(K.pseek, null); store('mx_pseek_v174', '1'); setTimeout(() => log('Spostamenti precisi riattivati: li aveva spenti un errore con AirPlay (4/12)'), 0); }
 async function flacIndex(blob) {
   if (FX.has(blob)) return FX.get(blob);
   const rd = async (a, n) => new Uint8Array(await blob.slice(a, a + n).arrayBuffer());
@@ -1815,7 +1816,7 @@ function flacTail(blob, ix, fr) {
 let pseekTok = 0, pseekLogged = '';
 function canPrecise() {
   const t = curTrack();
-  return !!(pseekOn() && t && t.ext === 'flac' && curBlob && curBlob.blob && curBlob.file === loadedFile && loadedFile === fileOf(t) && !isHidden() && !airOn());
+  return !!(pseekOn() && t && t.ext === 'flac' && curBlob && curBlob.blob && curBlob.file === loadedFile && loadedFile === fileOf(t) && !isHidden() && !airRecent());
 }
 // x: secondi dall'inizio del file
 async function preciseSeek(x, play) {
@@ -1847,6 +1848,7 @@ function tailWatch(el, cb) {                      // Safari non riesce a usare l
   tailFailed(el, cb, 'non parte');
 }
 function tailFailed(el, cb, why) {
+  if (airRecent() && airToStream(`la copia in memoria non va con AirPlay (${why})`)) return;   // v1.74: non spengo gli spostamenti precisi
   log(`Spostamento preciso non supportato qui (${why}): da ora uso quello di Safari`);
   store(K.pseek, 'no');
   const at = (el._off || 0) + (el.currentTime || 0), play = el._want !== false;
@@ -1890,12 +1892,13 @@ function swapToMemory(why, pos) {
   const t = curTrack(), src = audio.getAttribute('src') || '';
   if (!audio.paused || audio.ended || seekWait || GP || src.startsWith('blob:') || audio.readyState === 0) return false;
   if (sysPause && pos == null) return false;     // durante un'interruzione no: riparte da sola (iOS o sensore)
-  if (!(pseekOn() && t && t.ext === 'flac' && curBlob && curBlob.blob && curBlob.file === loadedFile && loadedFile === fileOf(t) && !airOn())) return false;
+  if (!(pseekOn() && t && t.ext === 'flac' && curBlob && curBlob.blob && curBlob.file === loadedFile && loadedFile === fileOf(t) && !airRecent())) return false;
   const x = pos != null ? pos : absNow();
   log(`In pausa passo alla copia in memoria (${why}) · ${fmtTime(Math.max(0, x - trackStart(t)))}`);
   preciseSeek(x, false); return true;
 }
 function pzCheck() {
+  if (PZ && airRecent()) { PZ = null; return; }  // v1.74: con AirPlay in pausa Safari dà la posizione del dispositivo AirPlay (in ritardo): è giusta
   if (!PZ || !audio.paused || PZ.el !== audio || audio.getAttribute('src') !== PZ.src || audio.seeking || seekWait || audio.readyState === 0) return;
   const now = absNow(); if (Math.abs(now - PZ.pos) < 1.5) return;
   const t = curTrack(), st = t ? trackStart(t) : 0, was = PZ.pos; PZ = null;
@@ -1981,7 +1984,7 @@ let GP = null;                               // { n, nt, nf, el, mode, state: 'a
 let gapLead = Math.min(250, Math.max(0, parseFloat(load(K.gapLead)) || 60));     // ms di anticipo, misurati sul dispositivo
 let gapMiss = '';
 function gapCandidate() {
-  if (!gapOn() || Q.repeat === 'one' || airOn()) return null;
+  if (!gapOn() || Q.repeat === 'one' || airRecent()) return null;
   if (isHidden() && load(K.gapBg) === 'no') return null;
   const t = curTrack(); if (!t || t.end != null) return null;        // dentro un file unico con .cue è già senza pause
   if (t.ext !== 'flac' || !(tagOf(t) && tagOf(t).d > 0)) return null;  // serve la durata esatta del file
@@ -2603,26 +2606,29 @@ function loadAndPlay(pos, startAt = 0, autoplay = true, force = false) {
   Q.pos = pos; const t = curTrack(); if (!t) return;
   if (CURDL && CURDL.file !== fileOf(t)) dropCurDl();
   announced = null;
-  const f = fileOf(t), target = trackStart(t) + startAt;
+  const f = fileOf(t), target = trackStart(t) + startAt, air = airRecent() && !navOff();
   if (!force && loadedFile === f && audio.getAttribute('src')) {
     if (autoplay && audio.paused && canPrecise()) { seekWait = null; preciseSeek(target, true); }   // in memoria e in pausa: mi sposto e poi parto
     else { seekAbs(target); if (autoplay && audio.paused) doPlay(); }   // stesso file (album con .cue, brano ritoccato): basta spostarsi
   } else {
     const go = (l, blob) => {
       const old = curBlob;
-      if (blob && blob.blob && target > 0.5 && t.ext === 'flac' && pseekOn() && !isHidden() && !airOn()) {     // dalla memoria a metà brano: punto esatto
+      if (blob && blob.blob && target > 0.5 && t.ext === 'flac' && pseekOn() && !isHidden() && !air) {     // dalla memoria a metà brano: punto esatto
         curBlob = blob; loadedFile = f; setElGain(audio, t);
         if (old && old.url !== blob.url) URL.revokeObjectURL(old.url);
         preciseSeek(target, autoplay); return;
       }
       audio.preload = autoplay ? 'auto' : 'metadata'; setSrc(l); loadedFile = f; pendingSeek = target; setElGain(audio, t);
-      curBlob = blob || null;
-      if (old && old.url !== l) URL.revokeObjectURL(old.url);       // libero la memoria del brano precedente
+      if (!blob && air && old && old.file === f) {}                 // AirPlay: streaming, ma la copia in memoria del brano resta per dopo
+      else {
+        curBlob = blob || null;
+        if (old && old.url !== l) URL.revokeObjectURL(old.url);     // libero la memoria del brano precedente
+      }
       if (autoplay) doPlay();
     };
     const pre = PRE && PRE.file === f ? PRE : null;
-    const spareOk = autoplay && !autoNext && !isHidden() && !airOn() && SP.file === f && spare.getAttribute('src') && !spare.error && !(pre && pre.ready);
-    if (!(pre && pre.ready) && offHas(f) && !noPre.has(f)) {          // v1.52 · brano scaricato: dal telefono, niente rete
+    const spareOk = autoplay && !autoNext && !isHidden() && !airRecent() && SP.file === f && spare.getAttribute('src') && !spare.error && !(pre && pre.ready);
+    if (!(pre && pre.ready) && offHas(f) && !noPre.has(f) && !air) {          // v1.52 · brano scaricato: dal telefono, niente rete
       if (pre) dropPre();
       if (autoplay) startMeas = { file: f, t0: performance.now(), from: 'scaricato' };
       const useB = b => { const u = URL.createObjectURL(b); go(u, { file: f, url: u, blob: b }); };
@@ -2635,10 +2641,10 @@ function loadAndPlay(pos, startAt = 0, autoplay = true, force = false) {
       if (autoplay && PRE && PRE.file !== f && !PRE.ready && preEta(PRE) > 3) { log(`Avvio: fermo il precarico di un altro brano, la rete serve allo streaming`); dropPre(); }
       if (autoplay && !CURDL && !isHidden()) fcWanted = f;
       swapToSpare(f, target, autoplay);           // il download in memoria parte da solo 1,5 s dopo la musica (maybeFetchCurrent)
-    } else if (pre && pre.ready && !noPre.has(f)) {          // dalla memoria: niente rete
+    } else if (pre && pre.ready && !noPre.has(f) && !air) {          // dalla memoria: niente rete
       PRE = null; if (autoplay) startMeas = { file: f, t0: startMeas && startMeas.file === f && startMeas.waited ? startMeas.t0 : performance.now(), from: pre.local ? 'scaricato' : 'memoria' };
       go(pre.url, { file: f, url: pre.url, blob: pre.blob });
-    } else if (force && curBlob && curBlob.file === f && curBlob.blob && !noPre.has(f)) {   // ricarico lo stesso brano già in memoria (equalizzatore, errore…)
+    } else if (force && curBlob && curBlob.file === f && curBlob.blob && !noPre.has(f) && !air) {   // ricarico lo stesso brano già in memoria (equalizzatore, errore…)
       if (autoplay) startMeas = { file: f, t0: performance.now(), from: 'memoria' };
       go(curBlob.url, curBlob);
     } else {
@@ -2828,7 +2834,10 @@ function bindAudio(el) {
     if (isHidden()) pendingAuto = Date.now();
     autoNext = true; try { loadAndPlay(n); } finally { autoNext = false; }
   });
-  on('webkitcurrentplaybacktargetiswirelesschanged', () => { paintAir(); log(airOn() ? 'AirPlay attivo' : 'AirPlay spento: audio sul dispositivo'); });
+  on('webkitcurrentplaybacktargetiswirelesschanged', () => {
+    paintAir(); log(airOn() ? 'AirPlay attivo' : 'AirPlay spento: audio sul dispositivo');
+    if (airOn()) { AIR.last = Date.now(); airToStream('il brano suonava dalla memoria del telefono'); }
+  });
   on('stalled', () => { if (isHidden() && !audio.paused && stalledLogged !== el.src) { stalledLogged = el.src; log('Dati fermi dalla rete (stalled) a schermo spento (lo segnalo una volta per brano)'); } });
   on('error', () => {
     if (!audio.getAttribute('src')) return;
@@ -2836,6 +2845,7 @@ function bindAudio(el) {
     const t = curTrack(); const code = audio.error ? audio.error.code : 0;
     const why = { 1: 'interrotto', 2: 'errore di rete', 3: 'errore di decodifica', 4: 'formato non supportato o link scaduto' }[code] || 'sconosciuto';
     log(`Errore sul brano «${t ? t.name : '?'}»: ${why}`);
+    if (audio.getAttribute('src').startsWith('blob:') && t && airRecent() && airToStream(`con AirPlay la copia in memoria non si apre (${why})`)) return;
     if (audio.getAttribute('src').startsWith('blob:') && t) {
       log(offHas(fileOf(t)) ? 'Il brano scaricato non si apre: passo allo streaming' : 'Il brano precaricato non si apre: passo allo streaming');
       noPre.add(fileOf(t)); if (curBlob) { URL.revokeObjectURL(curBlob.url); curBlob = null; }
@@ -3479,7 +3489,7 @@ function eqWake() { if (ac && ac.state !== 'running') ac.resume().catch(() => {}
 function gestureWake() {
   if (ENG_LOCK && !isHidden()) {            // v1.68: il motore era stato spento a schermo spento; al primo tocco lo riaccendo
     ENG_LOCK = false; log('Primo tocco a schermo acceso: riaccendo il motore audio (correzione, equalizzatore, Remix)'); syncEngine(); refreshEqUI();
-  } else if (ENG_INT && ac && !isHidden() && ac.state !== 'interrupted') {
+  } else if (ENG_INT && ac && !isHidden() && ac.state !== 'interrupted' && !airRecent()) {
     ENG_INT = 0; engineRebuild('primo tocco dopo un\'interruzione di iOS');
   }
   const wake = () => { if (ac && ac.state !== 'running' && ac.state !== 'closed' && !audio.paused) ac.resume().then(() => { if (ac && ac.state === 'running') log('Motore audio acceso dal tocco'); }).catch(() => {}); };
@@ -3617,12 +3627,13 @@ function dropEqEngine(keepPlaying) {
 function syncEngine() {
   if (engineWanted()) {
     if (!ac) {
-      const src = audio.getAttribute('src'), reload = !!(curTrack() && src && audio.crossOrigin !== 'anonymous');
+      const src = audio.getAttribute('src'), reload = !!(curTrack() && src && audio.crossOrigin !== 'anonymous'), air = airRecent();
       const at = absNow(), tail = { t: audio._tail, o: audio._off || 0, a: audio._approx }, playing = !audio.paused;
-      if (reload) { gapCancel('motore audio acceso'); freshPlayers(); }   // v1.72: lettore nuovo, collegato al motore prima di ricevere il brano (CORS)
-      if (!ensureGraph()) { if (reload) reloadAt(src, at, tail, playing); return false; }
+      if (reload && !air) { gapCancel('motore audio acceso'); freshPlayers(); }   // v1.72: lettore nuovo, collegato al motore prima di ricevere il brano (CORS)
+      if (!ensureGraph()) { if (reload && !air) reloadAt(src, at, tail, playing); return false; }
       eqWake(); clearSpare();                // la riserva va ricaricata in modalità adatta al motore
-      if (reload) {
+      if (reload && air) { loadAndPlay(Q.pos, Math.max(0, at - trackStart(curTrack())), playing, true); if (playing) setTimeout(() => silArm(0), 50); }   // v1.74: con AirPlay stesso lettore (come prima della v1.72)
+      else if (reload) {
         setElGain(audio, curTrack());
         log(`Lettore nuovo collegato al motore audio · riprendo da ${fmtTime(Math.max(0, at - trackStart(curTrack())))}`);
         reloadAt(src, at, tail, playing); setPP(); updateProgress();
@@ -8313,6 +8324,20 @@ $('pLyr').addEventListener('click', toggleLyr); $('pLyr').innerHTML = ic('book',
 $('pRx').addEventListener('click', toggleRxBox);
 // AirPlay (Safari): sceglie casse, HomePod o Apple TV; con AirPlay attivo non cambio lettore, così l'audio resta sul dispositivo scelto
 const airOn = () => !!audio.webkitCurrentPlaybackTargetIsWireless;
+/* v1.74 · Registro del 4/12 (19:56–19:58): con AirPlay, alla pausa Safari ha dato una posizione 8 s indietro (è quella che
+   suona sul dispositivo AirPlay, in ritardo sul telefono); Basalto l'ha «corretta» passando alla copia in memoria, e da lì
+   AirPlay si spegneva e riaccendeva di continuo, fino all'errore 3 («fetta» in memoria non decodificata). Con AirPlay il brano
+   deve arrivare da Dropbox (streaming): niente memoria, niente «fette», niente cambi di lettore. Alla pausa iOS dice
+   «AirPlay spento» anche se resta collegato: per questo conto AirPlay come attivo fino a 90 s dopo l'ultima volta. */
+const AIR = { last: 0 };
+const airRecent = () => { if (airOn()) { AIR.last = Date.now(); return true; } return AIR.last > 0 && Date.now() - AIR.last < 90000; };
+function airToStream(why) {                // con AirPlay: dalla memoria del telefono allo streaming, stesso punto
+  const t = curTrack(), src = audio.getAttribute('src') || '';
+  if (!t || !src.startsWith('blob:') || navOff()) return false;
+  const playing = !audio.paused, rel = Math.max(0, absNow() - trackStart(t));
+  log(`AirPlay: ${why} · passo allo streaming da Dropbox a ${fmtTime(rel)}`);
+  loadAndPlay(Q.pos, rel, playing, true); return true;
+}
 function paintAir() { $('pAir').classList.toggle('on', airOn()); }
 if (typeof audio.webkitShowPlaybackTargetPicker === 'function') {
   $('pAir').classList.remove('hidden'); $('pAir').innerHTML = ic('airplay', 18);
