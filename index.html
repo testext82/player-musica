@@ -368,7 +368,7 @@ a.item{color:inherit;text-decoration:none}
 
 <script>
 'use strict';
-const VERSION = '1.72';
+const VERSION = '1.73';
 const AUTH_URL = 'https://www.dropbox.com/oauth2/authorize';
 const TOKEN_URL = 'https://api.dropboxapi.com/oauth2/token';
 const API = 'https://api.dropboxapi.com/2/';
@@ -1341,6 +1341,7 @@ let spare = makeSpare(); audio.after(spare);
 let SP = { file: null, t0: 0 }, spareUnlocked = false, autoNext = false;   // autoNext: passaggio a fine brano (non è un tuo gesto)
 let Q = { items: [], order: [], pos: -1, shuffle: false, repeat: 'off' };
 let actBy = null, pausedLogged = false, lastBeat = 0;
+const BEAT = { ac: null, a: 0, t: 0 };     // v1.73: orologio del motore al battito precedente
 /* v1.60 · Radio: le stazioni scelte da Simone, in un lettore tutto suo (mai collegato al motore audio né alla coda dei FLAC).
    Solo questi indirizzi sono permessi dalle regole di sicurezza della pagina; se un flusso cambia indirizzo, la regola che
    lo blocca finisce nel registro. Per ogni stazione più indirizzi: se uno non risponde provo il successivo. */
@@ -1544,10 +1545,16 @@ function lockPlayCheck() {
    (a schermo spento iOS non lo lascia riaccendere) suono con il lettore normale, senza motore, e lo riaccendo al primo tocco
    a schermo acceso; se iOS ferma la musica subito dopo il ▶, riprovo una volta tenendo sveglia la sessione. */
 let ENG_LOCK = false, LOCKRES = null;
-function engLockDrop() {
+/* v1.73 · Registro del 4/12 (18:57): dettatura col microfono in un'altra app → motore audio «interrupted», poi di nuovo
+   «running»; il brano andava avanti ma non si sentiva niente. È un difetto noto di WebKit: dopo un'interruzione il
+   contesto audio può dire «running» e restare muto (a volte il suo orologio si ferma, a volte no, e da qui non si vede).
+   Rimedio sicuro: motore nuovo (contesto audio e lettori nuovi). Lo faccio al primo tocco a schermo acceso; a schermo
+   spento, al ▶ della schermata di blocco, suono con il lettore normale e il motore torna al primo tocco. */
+let ENG_INT = 0;                           // ora dell'ultima interruzione subita dal motore ancora da «curare»
+function engLockDrop(why) {
   if (!ac || ENG_LOCK) return;
   ENG_LOCK = true; LOCKRES = null; KA.dropLog = true;
-  log('✗ A schermo spento iOS non lascia suonare il motore audio: suono con il lettore normale (correzione, equalizzatore e Remix tornano al primo tocco a schermo acceso)');
+  log(why || '✗ A schermo spento iOS non lascia suonare il motore audio: suono con il lettore normale (correzione, equalizzatore e Remix tornano al primo tocco a schermo acceso)');
   kaStart(true); dropEqEngine(true); refreshEqUI();
 }
 function lockResumeMark() {
@@ -1604,6 +1611,12 @@ function resumeCheck(why, step = 0, waits = 0) {
       log(`Tempo fermo a ${fmtTime(at)} dopo ${why} (${det}): pausa e ▶ per far ripartire il suono`);
       KICK = el; el.pause();
       setTimeout(() => { KICK = null; if (el !== audio || !el.paused || !curTrack()) return; doPlay(); resumeCheck(why, 1); }, 300);
+    } else if (step === 1 && ac && ENG_INT) {        // v1.73: il motore dopo un'interruzione può restare muto anche quando riparte
+      log(`Tempo ancora fermo dopo ${why} (${det}), con il motore audio appena interrotto: ${isHidden() ? 'suono con il lettore normale' : 'motore nuovo'} da ${fmtTime(at)}`);
+      KICK = el; ENG_INT = 0;
+      if (isHidden()) engLockDrop('Motore audio sostituito dal lettore normale dopo l\'interruzione (correzione, equalizzatore e Remix tornano al primo tocco a schermo acceso)'); else engineRebuild(why);
+      setTimeout(() => { KICK = null; }, 800);
+      resumeCheck(why, 2);
     } else if (step === 1) {
       log(`Tempo ancora fermo dopo ${why} (${det}): ricarico il brano da ${fmtTime(at)}`);
       KICK = el; loadAndPlay(Q.pos, at, true, true); setTimeout(() => { KICK = null; }, 800);
@@ -2783,7 +2796,7 @@ function bindAudio(el) {
     if (byIOS && curTrack()) { eqWake(); resumeCheck('la ripresa decisa da iOS'); }
   });
   on('timeupdate', () => {
-    lyrTick(); if (RPOS) rposCheck();
+    lyrTick(); if (RPOS) rposCheck(); if (ac) engClockCheck();
     if (PZ && audio.paused) pzCheck();
     const t = curTrack();
     tailCheck();
@@ -2795,7 +2808,9 @@ function bindAudio(el) {
     gapTick();
     if (RX.on && RX.drums.on) drumTick();
     if (isHidden() && t && !audio.paused && Date.now() - lastBeat > 60000) {     // battito a schermo spento: dimostra che la musica sta andando avanti
-      lastBeat = Date.now(); log(`… suona ${fmtTime(relTime())} / ${fmtTime(relDur())} «${trackInfo(t).title}»${ac ? ' · motore «' + ac.state + '»' : ''}`);
+      const ka = ac ? ac.currentTime : 0, kw = Date.now(), still = ac && BEAT.ac === ac && kw - BEAT.t < 90000 && ka - BEAT.a < (kw - BEAT.t) / 2000;
+      BEAT.ac = ac; BEAT.a = ka; BEAT.t = kw;
+      lastBeat = Date.now(); log(`… suona ${fmtTime(relTime())} / ${fmtTime(relDur())} «${trackInfo(t).title}»${ac ? ' · motore «' + ac.state + '»' + (still ? ' (orologio fermo!)' : '') : ''}`);
     }
   });
   on('waiting', () => { if (isHidden() && Date.now() - lastWaitLog > 10000) { lastWaitLog = Date.now(); log('In attesa di dati (rete lenta?)'); } });
@@ -3172,6 +3187,13 @@ function restoreResumeIfNeeded() {
 }
 
 /* ---------------- comandi sulla schermata di blocco ---------------- */
+// v1.73: ▶ a schermo spento dopo un'interruzione subita dal motore: suono con il lettore normale (sicuro); motore al primo tocco
+function engIntLock() {
+  if (!(ENG_INT && ac && isHidden() && curTrack() && audio.getAttribute('src'))) return false;
+  ENG_INT = 0;
+  engLockDrop('▶ dalla schermata di blocco dopo un\'interruzione: il motore audio di iOS può restare muto, suono con il lettore normale (correzione, equalizzatore e Remix tornano al primo tocco a schermo acceso)');
+  return true;
+}
 function setupMediaSession() {
   if (!('mediaSession' in navigator)) return;
   const hd = (n, f) => { try { navigator.mediaSession.setActionHandler(n, f); } catch (e) {} };
@@ -3182,12 +3204,12 @@ function setupMediaSession() {
     hd('seekto', null); hd('seekbackward', null); hd('seekforward', null);
     return;
   }
-  hd('play', () => { actBy = 'schermata di blocco'; if (audio.paused) { togglePlay(); if (isHidden()) { lockResumeMark(); lockPlayCheck(); } } else actBy = null; });
+  hd('play', () => { actBy = 'schermata di blocco'; if (audio.paused) { if (engIntLock()) return; togglePlay(); if (isHidden()) { lockResumeMark(); lockPlayCheck(); } } else actBy = null; });
   // con la sessione tenuta sveglia iOS potrebbe credere che Basalto suoni e mandare «pausa» al posto di ▶: con la musica ferma vale come ▶
   hd('pause', () => {
     actBy = 'schermata di blocco';
     if (!audio.paused) { audio.pause(); return; }
-    if (kaActive() && isHidden()) { log('Schermata di blocco: «pausa» con la musica già ferma, la prendo come ▶'); togglePlay(); lockResumeMark(); lockPlayCheck(); } else actBy = null;
+    if (kaActive() && isHidden()) { log('Schermata di blocco: «pausa» con la musica già ferma, la prendo come ▶'); if (engIntLock()) return; togglePlay(); lockResumeMark(); lockPlayCheck(); } else actBy = null;
   });
   hd('previoustrack', prev);
   hd('nexttrack', next);
@@ -3354,7 +3376,7 @@ function ensureGraph() {
     ctx.onstatechange = () => {
       log(`Motore audio «${ctx.state}»`);
       if (ctx === ac && ctx.state !== 'running' && ctx.state !== 'closed' && !audio.paused) ctx.resume().catch(() => {});
-      if (ctx === ac && ctx.state === 'interrupted') SEN.seen = Date.now();
+      if (ctx === ac && ctx.state === 'interrupted') { SEN.seen = Date.now(); ENG_INT = Date.now(); }
       if (ctx === ac && prevState === 'interrupted' && (ctx.state === 'running' || ctx.state === 'suspended')) interruptionEnded('motore audio');
       prevState = ctx.state;
     };
@@ -3457,6 +3479,8 @@ function eqWake() { if (ac && ac.state !== 'running') ac.resume().catch(() => {}
 function gestureWake() {
   if (ENG_LOCK && !isHidden()) {            // v1.68: il motore era stato spento a schermo spento; al primo tocco lo riaccendo
     ENG_LOCK = false; log('Primo tocco a schermo acceso: riaccendo il motore audio (correzione, equalizzatore, Remix)'); syncEngine(); refreshEqUI();
+  } else if (ENG_INT && ac && !isHidden() && ac.state !== 'interrupted') {
+    ENG_INT = 0; engineRebuild('primo tocco dopo un\'interruzione di iOS');
   }
   const wake = () => { if (ac && ac.state !== 'running' && ac.state !== 'closed' && !audio.paused) ac.resume().then(() => { if (ac && ac.state === 'running') log('Motore audio acceso dal tocco'); }).catch(() => {}); };
   wake(); setTimeout(wake, 120); setTimeout(wake, 500);
@@ -3537,15 +3561,53 @@ function silFound(tries) {
     toast('Con la correzione iOS non faceva arrivare il suono: l\'ho spenta. Riprova quando vuoi');
   }
 }
+function engineTeardown() {                // smonta contesto audio e catena (i lettori li sostituisce chi chiama)
+  clearInterval(DS.timer); DS.srcs = []; DS.next = null; DS.off = null; RXN = { all: [], srcs: [] }; rxUnlisten(); RXL.loading = false; fxIn = fxMaster = drumBus = bassBus = null; KIT = null;
+  const ctx = ac; ac = null; eqFilters = []; eqPre = null; eqWired = null; hpIn = null; hpFilters = []; hpWired = null; xfNodes = null; xfWired = null;
+  ctx.onstatechange = null; ctx.close().catch(() => {});
+  ENG_INT = 0; ECK.t = 0;
+}
+function engineRebuild(why) {              // v1.73: motore nuovo (contesto audio e lettori nuovi), stesso brano, stesso punto
+  if (!ac) return false;
+  gapCancel('motore audio rinnovato'); silStop();
+  const src = audio.getAttribute('src'), at = absNow(), tail = { t: audio._tail, o: audio._off || 0, a: audio._approx }, playing = !audio.paused;
+  freshPlayers(); engineTeardown();
+  const ok = ensureGraph();
+  if (ok) { applyEq(); applyGain(false); applyHp(); setElGain(audio, curTrack()); }
+  else audioSessionType('auto');
+  log(ok ? `Motore audio rinnovato (${why}): contesto audio e lettore nuovi${src ? ', riprendo da ' + fmtTime(Math.max(0, at - trackStart(curTrack()))) : ''}`
+         : `Motore audio non ricreato (${why}): suono con il lettore normale`);
+  reloadAt(src, at, tail, playing); setPP(); updateProgress(); refreshEqUI();
+  if (ok && playing) setTimeout(() => silArm(0), 50);
+  return ok;
+}
+/* Orologio del motore: con la musica che va, il motore audio deve andare avanti anche lui. Se dice «running» ma il suo
+   orologio è fermo mentre il brano avanza, non sta suonando: lo riavvio; se resta fermo, motore nuovo (a schermo spento
+   lettore normale). Quando invece l'orologio va ma il suono non esce, da qui non si vede: ci pensa il primo tocco. */
+const ECK = { t: 0, e: 0, a: 0, kick: 0 };
+function engClockCheck() {
+  if (!ac || audio.paused || audio.seeking || ac.state !== 'running' || audio.readyState < 3) { ECK.t = 0; return; }
+  const now = performance.now();
+  if (!ECK.t) { ECK.t = now; ECK.e = audio.currentTime; ECK.a = ac.currentTime; return; }
+  if (now - ECK.t < 2000) return;
+  const de = audio.currentTime - ECK.e, da = ac.currentTime - ECK.a, dt = (now - ECK.t) / 1000;
+  ECK.t = now; ECK.e = audio.currentTime; ECK.a = ac.currentTime;
+  if (!(de > 1 && de < dt * 3 + 1) || da > 0.25) return;       // brano fermo o spostato, oppure motore che va: normale
+  if (!ECK.kick || now - ECK.kick > 20000) {
+    ECK.kick = now; log(`Motore audio «running» ma fermo: il brano è andato avanti di ${de.toFixed(1)} s, il motore di ${da.toFixed(2)} s · lo riavvio`);
+    const c = ac; c.suspend().then(() => c.resume()).catch(() => {});
+    return;
+  }
+  ECK.kick = 0;
+  if (isHidden()) engLockDrop('Motore audio ancora fermo a schermo spento: suono con il lettore normale (correzione, equalizzatore e Remix tornano al primo tocco a schermo acceso)');
+  else engineRebuild('motore audio fermo');
+}
 function dropEqEngine(keepPlaying) {
   if (!ac) return;
   gapCancel('motore audio spento'); silStop();
   const old = audio, src = old.getAttribute('src'), at = absNow(), tail = { t: old._tail, o: old._off || 0, a: old._approx };   // absNow: anche se il lettore non ha ancora raggiunto il punto voluto (brano ancora in caricamento)
   const wasPlaying = keepPlaying != null ? keepPlaying : !old.paused;
-  freshPlayers();
-  clearInterval(DS.timer); DS.srcs = []; DS.next = null; DS.off = null; RXN = { all: [], srcs: [] }; rxUnlisten(); RXL.loading = false; fxIn = fxMaster = drumBus = bassBus = null; KIT = null;
-  const ctx = ac; ac = null; eqFilters = []; eqPre = null; eqWired = null; hpIn = null; hpFilters = []; hpWired = null; xfNodes = null; xfWired = null;
-  ctx.onstatechange = null; ctx.close().catch(() => {});
+  freshPlayers(); engineTeardown();
   audioSessionType('auto');
   reloadAt(src, at, tail, wasPlaying);
   setPP(); updateProgress();

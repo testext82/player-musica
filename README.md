@@ -58,6 +58,12 @@ v1.69: i testi restano anche fuori dal telefono e arrivano con i download.
 - Copia su Dropbox: ogni testo trovato su LRCLIB si salva anche in /_player/testi/ (un file .json con lo stesso percorso del brano), così resta se iOS svuota la memoria di Basalto e serve su ogni dispositivo. Ordine di ricerca: memoria del telefono → tag del FLAC → file .lrc accanto al brano → copia su Dropbox → LRCLIB. I testi che sono già nei tuoi file non vengono copiati. Senza permesso di scrittura restano solo sul telefono.
 - Download: dopo aver scaricato brani per l'ascolto senza rete (e a ogni apertura per quelli già scaricati) Basalto cerca anche i loro testi, uno alla volta e lasciando la precedenza alla musica; nel registro «Testi dei brani scaricati: N trovati su M cercati».
 
+v1.73: motore audio dopo un'interruzione di iOS (registro del 4/12, 18:57).
+- Dettatura col microfono in un'altra app con Remix/correzione accesi: il motore audio è passato da «interrupted» a «running», il brano andava avanti ma non si sentiva niente. È un difetto noto di WebKit: dopo un'interruzione il contesto audio può restare muto pur dicendo «running».
+- Al primo tocco a schermo acceso dopo un'interruzione Basalto rinnova il motore (contesto audio e lettore nuovi, stesso brano, stesso punto): «Motore audio rinnovato».
+- A schermo spento, il ▶ della schermata di blocco dopo un'interruzione suona con il lettore normale; correzione, equalizzatore e Remix tornano al primo tocco a schermo acceso. Lo stesso se dopo la ripresa decisa da iOS il tempo resta fermo.
+- Se il motore dice «running» ma il suo orologio è fermo mentre il brano avanza: riavvio, poi motore nuovo. Nel battito del registro compare «(orologio fermo!)».
+
 v1.72: cambio di cuffie o correzione con la musica che suona (registro del 2/12, 15:13–15:15).
 - Accendendo la correzione a brano partito il brano veniva ricaricato nello stesso lettore e su iPhone non si sentiva niente (al brano successivo sì). Ora, come già allo spegnimento, Basalto usa un lettore nuovo, collegato al motore audio prima di ricevere il brano, e riprende dallo stesso punto (nel registro: «Lettore nuovo collegato al motore audio»).
 - Rete di sicurezza: per qualche secondo dopo l'accensione controlla che dal lettore arrivi davvero suono. Se il brano avanza ma arrivano solo zeri per 3 s lo ricarica nello stesso punto; se ancora niente spegne equalizzatore, correzione e volume uniforme e avvisa (il lettore normale suona sempre). Il controllo ascolta soltanto, non tocca il suono.
