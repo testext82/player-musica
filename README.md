@@ -58,6 +58,10 @@ v1.69: i testi restano anche fuori dal telefono e arrivano con i download.
 - Copia su Dropbox: ogni testo trovato su LRCLIB si salva anche in /_player/testi/ (un file .json con lo stesso percorso del brano), così resta se iOS svuota la memoria di Basalto e serve su ogni dispositivo. Ordine di ricerca: memoria del telefono → tag del FLAC → file .lrc accanto al brano → copia su Dropbox → LRCLIB. I testi che sono già nei tuoi file non vengono copiati. Senza permesso di scrittura restano solo sul telefono.
 - Download: dopo aver scaricato brani per l'ascolto senza rete (e a ogni apertura per quelli già scaricati) Basalto cerca anche i loro testi, uno alla volta e lasciando la precedenza alla musica; nel registro «Testi dei brani scaricati: N trovati su M cercati».
 
+v1.76: musica che riparte da sola dopo un'interruzione con il motore audio acceso (registro dell'11/12, 16:24–16:27, e del 4/12, 20:35–20:43).
+- Pausa, motore «interrupted», poi la musica riparte da sola (decisa da iOS o dalla ripartenza automatica): il brano «andava» ma il motore era muto, e dopo 16 s iOS ha sospeso e chiuso Basalto (riga «Riapertura» delle 21:07). La v1.73 copriva solo il primo tocco e il ▶ della schermata di blocco.
+- Ora, quando la musica riparte da sola dopo un'interruzione subita dal motore: a schermo spento suona il lettore normale (correzione, equalizzatore e Remix tornano al primo tocco a schermo acceso); a schermo acceso motore nuovo, stesso punto.
+
 v1.75: AirPlay e duplicazione dello schermo (registro del 4/12, 20:36–20:40, televisore Hisense).
 - iOS ha chiuso e riaperto Basalto 3 volte in 2 minuti, ogni volta dopo che era andato in sottofondo. Intanto Basalto teneva in memoria brani interi (42 MB il brano in corso, 25 MB il successivo) che con AirPlay non servono.
 - Con AirPlay (e fino a 90 s dopo) niente brani in memoria: niente precarico, niente download del brano in corso, niente lettore di riserva; quando AirPlay si accende la memoria viene liberata («AirPlay: libero la memoria del telefono»). Senza AirPlay tutto torna come prima.

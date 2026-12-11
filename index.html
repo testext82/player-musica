@@ -368,7 +368,7 @@ a.item{color:inherit;text-decoration:none}
 
 <script>
 'use strict';
-const VERSION = '1.75';
+const VERSION = '1.76';
 const AUTH_URL = 'https://www.dropbox.com/oauth2/authorize';
 const TOKEN_URL = 'https://api.dropboxapi.com/oauth2/token';
 const API = 'https://api.dropboxapi.com/2/';
@@ -1431,7 +1431,9 @@ function interruptionEnded(source) {
   if (age > AUTO_MAX) { log(`Interruzione di iOS durata ${Math.round(age / 60000)} min: la musica resta in pausa`); return; }
   log(back ? `↻ Ripartenza al ritorno in Basalto: iOS ha avvisato solo ora della fine dell'interruzione (iniziata ${Math.round(age / 1000)} s fa · ${source})`
            : `↻ Ripartenza automatica dopo l'interruzione di iOS (${Math.round(age / 1000)} s · ${source})`);
-  pausedLogged = false; actBy = 'ripartenza automatica'; doPlay(); lockPlayCheck();
+  pausedLogged = false; actBy = 'ripartenza automatica';
+  if (ac && ENG_INT && !airRecent()) { engAutoFix('ripartenza automatica', true); return; }   // v1.76
+  doPlay(); lockPlayCheck();
 }
 /* Sensore delle interruzioni (v1.45). Su iPhone Safari non dice alla pagina quando un'interruzione finisce (un vocale di
    WhatsApp, una chiamata, Siri): la musica riparte da sola solo se l'altra app lo chiede a iOS, e spesso non lo fa.
@@ -2799,6 +2801,7 @@ function bindAudio(el) {
     sysPause = 0; PZ = null; senStart();
     if (pausedLogged) { log(`▶ Riprende · ${actBy || 'iOS'}${isHidden() ? ' · schermo spento' : ''}`); pausedLogged = false; }
     actBy = null;
+    if (byIOS && curTrack() && ac && ENG_INT && !airRecent()) { setTimeout(() => engAutoFix('ripresa decisa da iOS', true), 0); return; }   // v1.76
     if (byIOS && curTrack()) { eqWake(); resumeCheck('la ripresa decisa da iOS'); }
   });
   on('timeupdate', () => {
@@ -3594,10 +3597,10 @@ function engineTeardown() {                // smonta contesto audio e catena (i 
   ctx.onstatechange = null; ctx.close().catch(() => {});
   ENG_INT = 0; ECK.t = 0;
 }
-function engineRebuild(why) {              // v1.73: motore nuovo (contesto audio e lettori nuovi), stesso brano, stesso punto
+function engineRebuild(why, play) {        // v1.73: motore nuovo (contesto audio e lettori nuovi), stesso brano, stesso punto
   if (!ac) return false;
   gapCancel('motore audio rinnovato'); silStop();
-  const src = audio.getAttribute('src'), at = absNow(), tail = { t: audio._tail, o: audio._off || 0, a: audio._approx }, playing = !audio.paused;
+  const src = audio.getAttribute('src'), at = absNow(), tail = { t: audio._tail, o: audio._off || 0, a: audio._approx }, playing = play != null ? play : !audio.paused;
   freshPlayers(); engineTeardown();
   const ok = ensureGraph();
   if (ok) { applyEq(); applyGain(false); applyHp(); setElGain(audio, curTrack()); }
@@ -3611,6 +3614,18 @@ function engineRebuild(why) {              // v1.73: motore nuovo (contesto audi
 /* Orologio del motore: con la musica che va, il motore audio deve andare avanti anche lui. Se dice «running» ma il suo
    orologio è fermo mentre il brano avanza, non sta suonando: lo riavvio; se resta fermo, motore nuovo (a schermo spento
    lettore normale). Quando invece l'orologio va ma il suono non esce, da qui non si vede: ci pensa il primo tocco. */
+/* v1.76 · Registro dell'11/12 (16:24–16:27) e del 4/12 (20:35–20:43): pausa, motore «interrupted», poi la musica riparte
+   da sola (iOS o la ripartenza automatica di Basalto) e dopo pochi secondi Basalto viene sospeso e chiuso da iOS: il brano
+   «andava» ma il motore era muto, quindi per iOS l'app non stava suonando. Quando la musica riparte da sola dopo
+   un'interruzione subita dal motore: a schermo spento lettore normale (suono sicuro, il motore torna al primo tocco a schermo
+   acceso), a schermo acceso motore nuovo. */
+function engAutoFix(why, play) {
+  if (!ac || !ENG_INT) return;
+  ENG_INT = 0;
+  if (isHidden()) engLockDrop(`${why} dopo un'interruzione: il motore audio di iOS può restare muto, suono con il lettore normale (correzione, equalizzatore e Remix tornano al primo tocco a schermo acceso)`);
+  else engineRebuild(why + ' dopo un\'interruzione', play);          // il lettore nuovo parte da sé (stesso punto)
+  if (play) setTimeout(() => resumeCheck(why), 0);
+}
 const ECK = { t: 0, e: 0, a: 0, kick: 0 };
 function engClockCheck() {
   if (!ac || audio.paused || audio.seeking || ac.state !== 'running' || audio.readyState < 3) { ECK.t = 0; return; }
