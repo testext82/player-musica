@@ -368,7 +368,7 @@ a.item{color:inherit;text-decoration:none}
 
 <script>
 'use strict';
-const VERSION = '1.76';
+const VERSION = '1.77';
 const AUTH_URL = 'https://www.dropbox.com/oauth2/authorize';
 const TOKEN_URL = 'https://api.dropboxapi.com/oauth2/token';
 const API = 'https://api.dropboxapi.com/2/';
@@ -5736,7 +5736,7 @@ function hpRow() {
     h('p', { class: 'small mut' }, (p.via ? `Misura di ${p.src} (B&K 5128), ${p.via}: AutoEQ non ha ancora queste cuffie` : `Misura di ${p.src} (tramite AutoEQ)`) + ` · ${p.f.length} filtri. Con l'intensità sotto il 100% la correzione si fa più leggera, in proporzione su tutte le frequenze.` +
       (id === 'fitpro' ? ' Le Fit Pro arrivano via Bluetooth e, con cancellazione del rumore e modalità trasparenza spente, si regolano da sole (equalizzazione adattiva): qui la correzione è più approssimativa.'
         : id === 'cmf-pro' ? ' La correzione parte dal suono di fabbrica: nell\'app Nothing X lascia l\'equalizzatore com\'è di serie, i cursori di bassi e acuti al centro, Personal Sound e audio spaziale spenti. Toglie 3–5 dB di bassi, riempie il buco intorno ai 4 kHz e rialza gli acuti più alti, che queste cuffie tagliano. La misura non dice se la cancellazione del rumore era accesa: se ti sembra troppo, abbassa l\'intensità.'
-        : ' Il DAC Fosi DS1 non cambia la risposta (20 Hz–20 kHz ±0,5 dB): non serve correggerlo.') + ' Vale per l\'ascolto: non entra nei remix salvati.'),
+        : dacHpNote()) + ' Vale per l\'ascolto: non entra nei remix salvati.'),
     h('div', { class: 'small mut', style: 'margin-top:10px' }, 'Crossfeed'),
     h('div', { class: 'eqp', 'data-xf': '' }, ...[['off', 'Spento'], ...Object.entries(XF).map(([k, v]) => [k, v[0]])].map(([k, l]) => chip((HP.xf || 'off') === k, l, () => setXf(k)))),
     h('p', { class: 'small mut' }, 'Porta a ogni orecchio un po\' del canale opposto, come succede con le casse: il suono si sposta davanti a te e stanca meno, soprattutto nei dischi con gli strumenti tutti da una parte (anni \'60 e \'70). Leggero cambia poco, Forte è il più simile alle casse. Le voci e gli strumenti al centro diventano appena più caldi (1–2 dB in meno sugli acuti).'));
@@ -5755,8 +5755,45 @@ function hpRow() {
   }
   return box;
 }
+/* v1.77 · Collegamento delle cuffie: oltre al Fosi DS1 (stereo Technics) c'è il Khadas Tea Pro (dicembre 2026), DAC e
+   amplificatore portatile da attaccare all'iPhone: chip ESS ES9039Q2M, USB fino a 768 kHz, Bluetooth con LDAC e aptX, uscite
+   3,5 mm e 4,4 mm bilanciata. Basalto non vede da solo cosa c'è dopo l'iPhone: lo scegli tu, e «Cosa arriva alle cuffie»
+   mostra anche l'ultimo passaggio. Dall'iPhone il Bluetooth arriva solo in AAC (iOS non usa LDAC né aptX). */
+const DACS = {
+  none: ['Diretto dall\'iPhone', 'Diretto'],
+  'tea-usb': ['Khadas Tea Pro · cavo USB-C', 'Tea Pro · cavo'],
+  'tea-bt': ['Khadas Tea Pro · Bluetooth', 'Tea Pro · Bluetooth'],
+  ds1: ['Fosi DS1', 'Fosi DS1'],
+};
+const DAC_TXT = {
+  none: 'Cuffie collegate direttamente all\'iPhone, con l\'adattatore o in Bluetooth.',
+  'tea-usb': 'Con il cavo USB-C il suono arriva al Tea Pro senza compressione. La frequenza la sceglie iOS (la vedi in «Cosa arriva alle cuffie»), anche se il Tea Pro accetta fino a 768 kHz. Il Tea Pro non va corretto: lascia il suo equalizzatore su «Normal», altrimenti si somma alla correzione di Basalto. Con le HiFiMAN Ananda Stealth usa l\'uscita bilanciata da 4,4 mm, se hai il cavo: dà più potenza (165 mW invece di 120 mW su 33 Ω).',
+  'tea-bt': 'In Bluetooth dall\'iPhone arriva solo AAC, cioè compresso: il Tea Pro supporta LDAC e aptX, ma l\'iPhone no. Per sentire i FLAC senza perdite usa il cavo USB-C. Lascia l\'equalizzatore del Tea Pro su «Normal».',
+  ds1: 'Il Fosi DS1 non cambia la risposta (20 Hz–20 kHz ±0,5 dB): non serve correggerlo.',
+};
+function dacHpNote() {
+  const d = HP.dac;
+  if (!d || d === 'ds1') return ' Il DAC Fosi DS1 non cambia la risposta (20 Hz–20 kHz ±0,5 dB): non serve correggerlo.';
+  if (d === 'tea-usb' || d === 'tea-bt') return ' Il Khadas Tea Pro non va corretto: lascia il suo equalizzatore su «Normal».';
+  return '';
+}
+function dacInfo(out) {                    // ultimo passaggio per «Cosa arriva alle cuffie»: [titolo, dettaglio] o null
+  const d = HP.dac; if (!d || d === 'none' || !DACS[d]) return null;
+  const fr = out ? kHz(out) : 'la frequenza scelta da iOS';
+  if (d === 'tea-usb') return [DACS[d][0], `Riceve ${fr} senza compressione · chip ESS ES9039Q2M, accetta fino a 768 kHz ma la frequenza la sceglie iOS`];
+  if (d === 'tea-bt') return [DACS[d][0], 'Dall\'iPhone arriva compresso in AAC: il Tea Pro supporta LDAC e aptX, l\'iPhone no. Con il cavo USB-C arriva senza compressione'];
+  return [DACS[d][0], `Riceve ${fr} senza compressione · risposta lineare (20 Hz–20 kHz ±0,5 dB)`];
+}
+function setDac(k) { if (!DACS[k]) return; HP.dac = k; saveJSON(K.hp, HP); log(`Collegamento delle cuffie: ${DACS[k][0]}`); refreshEqUI(); }
+function dacRow() {
+  const d = HP.dac || '';
+  return h('div', { class: 'srow', 'data-dac': '' }, h('strong', null, 'Collegamento delle cuffie'),
+    h('p', { class: 'small mut' }, 'Cosa c\'è tra l\'iPhone e le cuffie: Basalto non lo vede da solo. Serve a «Cosa arriva alle cuffie» (tocco sul formato nel lettore).'),
+    h('div', { class: 'eqp' }, ...Object.keys(DACS).map(k => h('button', { class: 'chip' + (d === k ? ' on' : ''), 'aria-pressed': d === k ? 'true' : 'false', onclick: () => setDac(k) }, DACS[k][1]))),
+    d && DAC_TXT[d] ? h('p', { class: 'small mut' }, DAC_TXT[d]) : null);
+}
 function eqPanel() {
-  const wrap = h('div', { class: 'eq' }, hpRow(),
+  const wrap = h('div', { class: 'eq' }, hpRow(), dacRow(),
     swRow('Equalizzatore', 'Se su iPhone la musica si ferma a schermo spento, spegnilo: il lettore torna subito normale.', EQ.on, setEq));
   if (EQ.on) {
     const chips = h('div', { class: 'eqp' }, ...Object.entries(PRESETS).map(([k, [name, g]]) =>
@@ -5961,11 +5998,12 @@ function openChainSheet() {
   if (out && g && g.sr) outTxt = out === g.sr ? 'Stessa frequenza del file: nessuna conversione' : `iOS converte da ${kHz(g.sr)} a ${kHz(out)}: la qualità resta alta, ma non è più identica al file`;
   else if (out) outTxt = 'Frequenza di lavoro dell\'iPhone';
   rows.push(row('headph', 'Uscita dell\'iPhone · ' + (out ? kHz(out) : '—'), outTxt, false));
+  const dI = dacInfo(out); if (dI) rows.push(row('headph', dI[0], dI[1], false));   // v1.77
   const notes = [];
   if (HP.id === 'fitpro') notes.push('Con le Beats Fit Pro (Bluetooth) il suono viene poi compresso in AAC per arrivare alle cuffie.');
   if (HP.id === 'cmf-pro') notes.push('Con le CMF Headphone Pro in Bluetooth il suono viene poi compresso in AAC (l\'iPhone non usa LDAC); con il cavo arriva senza compressione.');
   if (out && g && g.sr && out < g.sr) notes.push('L\'uscita dell\'iPhone la decide iOS: un\'app web non la può cambiare. Con un DAC esterno è la frequenza che riceve il DAC.');
-  log(`Cosa arriva alle cuffie: ${g && g.sr ? `${g.b}/${g.sr}` : '?'} → ${steps.length ? steps.map(x => x[1]).join(' → ') : 'nessuna elaborazione'} → uscita ${out || '?'} Hz`);
+  log(`Cosa arriva alle cuffie: ${g && g.sr ? `${g.b}/${g.sr}` : '?'} → ${steps.length ? steps.map(x => x[1]).join(' → ') : 'nessuna elaborazione'} → uscita ${out || '?'} Hz${dI ? ' → ' + dI[0] : ''}`);
   openSheet('Cosa arriva alle cuffie', [h('div', { class: 'chain' }, ...rows), ...notes.map(n => h('p', { class: 'small mut', style: 'padding:0 4px' }, n))]);
 }
 
