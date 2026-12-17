@@ -182,12 +182,16 @@ def chiave(s):
     return hashlib.sha1((s or '').encode('utf-8', 'replace')).hexdigest()[:10]
 
 
-ABBONATI = re.compile(r'(?i)\babbona(?:t[aeio]|rti|rsi|rvi)\b')
+# Puntata di prova di un podcast per abbonati: breve e con l'invito ad abbonarsi PER ASCOLTARE il resto
+# («Il link per abbonarti al Post e ascoltare la puntata per intero», «Se vuoi ascoltare Altre Indagini, abbonati al Post»).
+# Il semplice «abbonati per sostenerci» in fondo alle puntate gratuite (Internazionale, Sole 24 Ore) non conta.
+PROVA = re.compile(r"(?i)(per intero|versione (?:integrale|completa)|puntata completa|continua(?:re)? (?:ad|a) ascolt"
+                   r"|riservat[aoie] (?:a|agli|alle|ai) (?:persone )?abbonat|solo per (?:gli |le |i |chi |le persone )?abbonat"
+                   r"|vuoi ascoltar\w*[^.]{0,80}abbona|per ascoltar\w*[^.]{0,60}abbona|abbona\w*[^.]{0,60}per ascoltar)")
 
 
 def anteprima(desc, dur):
-    """Puntata di prova di un podcast per abbonati: breve e con l'invito ad abbonarsi."""
-    return bool(ABBONATI.search(desc or '')) and 0 < dur < 900
+    return 0 < dur < 900 and bool(PROVA.search(desc or ''))
 
 
 def norm(s):
@@ -214,7 +218,7 @@ def leggi_rss(data):
         img = t(ch, 'image/url')
     show = {'t': riga(t(ch, 'title'), 200), 'a': riga(t(ch, NS_IT + 'author'), 120),
             'desc': testo(t(ch, 'description') or t(ch, NS_IT + 'summary'), 1200), 'img': https(img), 'link': https(t(ch, 'link'))}
-    eps, prove = [], 0
+    eps, prove = [], []
     for it in ch.findall('item'):
         enc = it.find('enclosure')
         if enc is None:
@@ -231,7 +235,7 @@ def leggi_rss(data):
         if video and not audio:
             ep['v'] = 1
         if anteprima(ep['desc'], ep['dur']):
-            prove += 1
+            prove.append(f"{ep['t'][:80]} · {ep['dur']} s · {ep['desc'][:160]}")
             continue
         eps.append(ep)
     return show, eps, prove
@@ -249,7 +253,8 @@ def leggi_rai(slug):
     j = json.loads(data.decode('utf-8', 'replace'))
     pi = j.get('podcast_info') or {}
     show = {'t': riga(j.get('title') or '', 200), 'a': 'RaiPlay Sound', 'desc': testo(pi.get('description') or '', 1200),
-            'img': https(urllib.parse.urljoin(base, pi.get('image') or '')), 'link': base}
+            'img': https(urllib.parse.urljoin(base, pi.get('image') or '')), 'link': base,
+            'altro': [f"{(t.get('label') or t.get('title') or '')[:60]} → {t.get('weblink', '')}" for t in (j.get('tab_menu') or []) if t.get('content_type') == 'playlist'][:12]}
     eps = []
     for c in ((j.get('block') or {}).get('cards') or []):
         au = c.get('downloadable_audio') or {}
@@ -264,7 +269,7 @@ def leggi_rai(slug):
             pass
         eps.append({'k': chiave(c.get('uniquename') or url), 't': riga(c.get('toptitle') or c.get('title') or '', 300), 'd': d,
                     'dur': durata((c.get('audio') or {}).get('duration') or ''), 'u': u, 'desc': testo(c.get('description') or '', 700)})
-    return show, eps, 0
+    return show, eps, []
 
 
 # ---------------- Apple ----------------
@@ -304,7 +309,7 @@ def classifica():
 
 
 def scegli(p, results):
-    nome, aut = norm(p['nome']), norm(p.get('autore', ''))
+    nome, aut = norm(p.get('trova') or p['nome']), norm(p.get('autore', ''))
     cand = []
     for r in results:
         if not r.get('feedUrl'):
@@ -385,8 +390,10 @@ def main():
                     stato['ricerca'][pid] = vecchio['ricerca'][pid]
             else:
                 try:
-                    cand = scegli(p, itunes_cerca(p['cerca']))
-                    stato['ricerca'][pid] = [[str(r['collectionId']), r.get('collectionName'), r.get('artistName'), (r.get('releaseDate') or '')[:10], sc] for sc, _, r in cand[:5]]
+                    res = itunes_cerca(p['cerca'])
+                    cand = scegli(p, res)
+                    stato['ricerca'][pid] = [[str(r['collectionId']), r.get('collectionName'), r.get('artistName'), (r.get('releaseDate') or '')[:10], sc] for sc, _, r in cand[:5]] \
+                        or [[str(r.get('collectionId')), r.get('collectionName'), r.get('artistName'), (r.get('releaseDate') or '')[:10], 'non scelto'] for r in res[:8]]
                     if cand and cand[0][0] >= 3:
                         w['apple'] = str(cand[0][2]['collectionId'])
                 except Exception as e:
@@ -437,6 +444,14 @@ def main():
             old = vfeeds.get(pid) or {}
             w['feed'] = old.get('feed') or ''            # Apple non ha risposto: uso l'indirizzo del giro prima
 
+    # stesso feed di un podcast del catalogo (Apple a volte ha due schede per lo stesso podcast): resta quello del catalogo
+    per_feed = {w['feed']: pid for pid, w in lavori.items() if w.get('feed') and not pid.startswith('a')}
+    for pid in [k for k, w in lavori.items() if k.startswith('a') and w.get('feed') in per_feed]:
+        dove = lavori[per_feed[lavori[pid]['feed']]]
+        if lavori[pid].get('top') and not dove.get('top'):
+            dove['top'] = lavori[pid]['top']
+        del lavori[pid]
+
     # 4) feed
     def lavora(item):
         pid, w = item
@@ -459,7 +474,7 @@ def main():
                     prev = leggi(path, None)
                     if not prev:
                         raise ValueError('copia precedente mancante')
-                    r.update({k: old[k] for k in ('etag', 'lm', 'prove') if k in old})
+                    r.update({k: old[k] for k in ('etag', 'lm', 'prove', 'esempi', 'altro') if k in old})
                     r.update({'esito': 'ok', 'eps': len(prev.get('eps') or []), 'ultimo': old.get('ultimo', '')})
                     return pid, w, r, prev
                 show, eps, prove = leggi_rss(data)
@@ -473,12 +488,14 @@ def main():
                     seen.add(e['k']); uniq.append(e)
             eps = uniq[:MAX_EPS]
             if not eps:
-                raise ValueError('nessun episodio ascoltabile' + (f' ({prove} solo per abbonati)' if prove else ''))
+                raise ValueError('nessun episodio ascoltabile' + (f' ({len(prove)} solo per abbonati)' if prove else ''))
             s = {'id': pid, 't': show['t'] or w.get('an') or w.get('nome') or pid, 'a': show['a'] or w.get('aa') or '',
                  'img': w.get('img') or show['img'], 'desc': show['desc'], 'link': show['link'], 'eps': eps}
             r.update({'esito': 'ok', 'eps': len(eps), 'ultimo': dt.datetime.fromtimestamp(eps[0]['d'], dt.timezone.utc).strftime('%Y-%m-%d') if eps[0]['d'] else ''})
             if prove:
-                r['prove'] = prove
+                r['prove'], r['esempi'] = len(prove), prove[:3]
+            if show.get('altro'):
+                r['altro'] = show['altro']
             return pid, w, r, s
         except Exception as e:
             r['esito'] = f'errore: {type(e).__name__}: {e}'[:300]
