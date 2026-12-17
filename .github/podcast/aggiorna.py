@@ -516,7 +516,7 @@ def main():
         cambiati += scrivi(os.path.join(OUT, 's', pid + '.json'), s)
         e0 = s['eps'][0]
         ent = {'id': pid, 't': s['t'], 'a': s['a'], 'img': s['img'], 'n': len(s['eps']),
-               'u': {'k': e0['k'], 't': e0['t'], 'd': e0['d'], 'dur': e0['dur']}}
+               'ult': {'k': e0['k'], 't': e0['t'], 'd': e0['d'], 'dur': e0['dur'], 'u': e0['u']}}
         if w.get('cat'):
             ent['cat'] = w['cat']
         if w.get('top'):
