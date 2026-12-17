@@ -539,6 +539,8 @@ def main():
         if r.get('prove') and r['prove'] >= 3 and len(s['eps']) < r['prove']:
             ent['pv'] = 1                                # quasi solo puntate di prova: fuori dalla classifica
         shows.append(ent)
+    pos = {p['id']: i for i, p in enumerate(cat['podcast'])}      # ordine del catalogo (scelto a mano), poi la classifica
+    shows.sort(key=lambda e: (pos.get(e['id'], 10000 + (e.get('top') or 999)), e['id']))
     attivi = {e['id'] for e in shows}
     sdir = os.path.join(OUT, 's')
     if os.path.isdir(sdir):
