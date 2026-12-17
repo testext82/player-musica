@@ -1,5 +1,5 @@
 {
- "versione": 2,
+ "versione": 3,
  "feeds": {
   "a1200361736": {
    "fonte": "apple:1200361736",
@@ -12,16 +12,6 @@
    "eps": 73,
    "ultimo": "2026-12-17"
   },
-  "a1214715973": {
-   "fonte": "apple:1214715973",
-   "feed": "https://anchor.fm/s/13d94c8/podcast/rss",
-   "apple": "1214715973",
-   "visto": "2026-12-17",
-   "etag": "W/\"19ae74-UsLlSpF//SP0+IhUe5jkNslkE8k\"",
-   "esito": "ok",
-   "eps": 100,
-   "ultimo": "2026-12-15"
-  },
   "a1275152867": {
    "fonte": "apple:1275152867",
    "feed": "https://feeds.megaphone.fm/AMCS1442884114",
@@ -31,9 +21,8 @@
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-17",
-   "prove": 3,
+   "prove": 2,
    "esempi": [
-    "Perché la Generazione Z crede di \"Invecchiare come il latte\"? · 355 s · Tanto è l'inganno percettivo in atto che la Generazione Z crede di invecchiare più rapidamente delle altre. Sui social circola una teoria che sta spopolando: \"l",
     "Elon Musk lancia Grok l'avversario di ChatGPT · 355 s · In questa puntata esploriamo il lancio del nuovo modello di intelligenza artificiale di Elon Musk, Grok di xAi. Solo per gli abbonati Premium+, Grok promette di",
     "In arrivo gli abbonamenti di Instagram per i creator · 355 s · Instagram lancia anche in Italia l'abbonamento mensile per finanziare i creatori di contenuti. Come avviene su Patreon e altre piattaforme, gli utenti potranno "
    ]
@@ -78,16 +67,6 @@
    "lm": "Thu, 17 Dec 2026 10:07:50 GMT",
    "esito": "ok",
    "eps": 30,
-   "ultimo": "2026-12-17"
-  },
-  "a1435289295": {
-   "fonte": "apple:1435289295",
-   "feed": "https://feeds.megaphone.fm/dailycogito",
-   "apple": "1435289295",
-   "visto": "2026-12-17",
-   "lm": "Thu, 17 Dec 2026 09:13:18 GMT",
-   "esito": "ok",
-   "eps": 100,
    "ultimo": "2026-12-17"
   },
   "a1479855029": {
@@ -371,13 +350,7 @@
    "lm": "Wed, 16 Dec 2026 12:00:00 GMT",
    "esito": "ok",
    "eps": 100,
-   "ultimo": "2026-12-16",
-   "prove": 6,
-   "esempi": [
-    "ll mondo dei creator: opinione controversa · 181 s · Guarda la puntata completa con Mattia Stanga qui: https://open.spotify.com/episode/1hNClx72ULkSQN2vAFtkFO?si=Wzi_cL3SSe66_LGR1rVhCg\nLearn more about your ad cho",
-    "Essere stronzi e cazzuti · 158 s · Guarda la puntata completa con Mattia Stanga qui: https://open.spotify.com/episode/1hNClx72ULkSQN2vAFtkFO?si=Wzi_cL3SSe66_LGR1rVhCg\nLearn more about your ad cho",
-    "Su e giù dalla torre - Creator Edition · 190 s · Guarda la puntata completa con Mattia Stanga qui: https://open.spotify.com/episode/1hNClx72ULkSQN2vAFtkFO?si=Wzi_cL3SSe66_LGR1rVhCg\nLearn more about your ad cho"
-   ]
+   "ultimo": "2026-12-16"
   },
   "a1744877541": {
    "fonte": "apple:1744877541",
@@ -422,14 +395,13 @@
    "apple": "1781213268",
    "visto": "2026-12-17",
    "lm": "Mon, 14 Dec 2026 16:42:27 GMT",
-   "prove": 2,
-   "esempi": [
-    "Truffa con le nostre facce + Giorgia Meloni | Pulp Special #13 · 724 s · A poche ore dalla già chiacchieratissima puntata con Giorgia Meloni, Marra e Fedez in una nuova puntata per abbonati, disponibile in versione integrale su YouTu",
-    "Sabrina Marchetti traduce i dialetti abruzzesi | Pulp Special #04 · 689 s · In questo quarto special di Pulp Podcast, che potete trovare in versione integrale su Youtube, Marra e Fedez invitano l'acclamata Sabrina Marchetti. Dalla prima"
-   ],
    "esito": "ok",
    "eps": 100,
-   "ultimo": "2026-12-14"
+   "ultimo": "2026-12-14",
+   "prove": 1,
+   "esempi": [
+    "Truffa con le nostre facce + Giorgia Meloni | Pulp Special #13 · 724 s · A poche ore dalla già chiacchieratissima puntata con Giorgia Meloni, Marra e Fedez in una nuova puntata per abbonati, disponibile in versione integrale su YouTu"
+   ]
   },
   "a1790373644": {
    "fonte": "apple:1790373644",
@@ -614,16 +586,6 @@
    "eps": 7,
    "ultimo": "2026-12-09"
   },
-  "a716679011": {
-   "fonte": "apple:716679011",
-   "feed": "https://www.omnycontent.com/d/playlist/60311b15-274a-4e3f-8ba9-ac3000834f37/01821ba4-b896-495c-bd4f-ae3d00a7c45d/5e153015-3c8c-423b-8593-ae3d00a7c474/podcast.rss",
-   "apple": "716679011",
-   "visto": "2026-12-17",
-   "etag": "W/\"14a4701ccb0c8ef0d3e910e2b2c7b6074761f3e7\"",
-   "esito": "ok",
-   "eps": 100,
-   "ultimo": "2026-12-17"
-  },
   "adaltavoce": {
    "fonte": "rai:adaltavoce",
    "feed": "",
@@ -640,6 +602,25 @@
    "esito": "ok",
    "eps": 86,
    "ultimo": "2026-12-16"
+  },
+  "altriorienti": {
+   "fonte": "apple:1648645980",
+   "feed": "https://feeds.megaphone.fm/BCS4111321912",
+   "apple": "1648645980",
+   "lm": "Thu, 17 Dec 2026 13:52:48 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-14"
+  },
+  "astrosemplice": {
+   "fonte": "apple:1506717280",
+   "feed": "https://www.spreaker.com/show/4311540/episodes/feed",
+   "apple": "1506717280",
+   "etag": "W/\"1566b4b052ecc2035793166f8fc8e8cf\"",
+   "lm": "Tue, 15 Dec 2026 21:06:37 GMT",
+   "esito": "ok",
+   "eps": 73,
+   "ultimo": "2026-12-11"
   },
   "avvertimento": {
    "fonte": "apple:1863459408",
@@ -669,6 +650,15 @@
    "eps": 100,
    "ultimo": "2026-12-17"
   },
+  "bruttocattivo": {
+   "fonte": "apple:1574968951",
+   "feed": "https://anchor.fm/s/59767358/podcast/rss",
+   "apple": "1574968951",
+   "etag": "W/\"129f40-iPtpWdQG14Ntzw57ikIBSG4sUh8\"",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-14"
+  },
   "bsmt": {
    "fonte": "apple:1649904820",
    "feed": "https://feeds.megaphone.fm/BSMT6291075949",
@@ -676,13 +666,7 @@
    "lm": "Thu, 17 Dec 2026 12:10:24 GMT",
    "esito": "ok",
    "eps": 100,
-   "ultimo": "2026-12-17",
-   "prove": 33,
-   "esempi": [
-    "Valerio Rosso | NON MANGIAMO SOLO PER FAME | Passa dal BSMT _ S05E76 Highlights · 171 s · A volte mangiamo perché siamo stanchi, a volte perché siamo stressati e altre volte perché abbiamo bisogno di sentirci meglio.\nSecondo Valerio Rosso il cibo è d",
-    "Mauro Porcini | LO SPIRITO INNOVATORE DI RICHARD BRANSON | Passa dal BSMT _ 05E5 · 174 s · Al BSMT Mauro Porcini ha preso l’esempio di Richard Branson per raccontare cosa significa innovare davvero: visione, coraggio e capacità di rompere gli schemi q",
-    "Antonella Clerici | L'ADDIO A FABRIZIO FRIZZI | Passa dal BSMT _ S05E55 Highligh · 178 s · Tre grandi amici, prima ancora che colleghi.\nAntonella Clerici al BSMT è tornata su quel legame con Fabrizio Frizzi e Carlo Conti, raccontando cosa ha significa"
-   ]
+   "ultimo": "2026-12-17"
   },
   "calciostoria": {
    "fonte": "apple:1771308908",
@@ -693,11 +677,6 @@
    "esito": "ok",
    "eps": 46,
    "ultimo": "2026-07-10"
-  },
-  "caterpillar": {
-   "fonte": "rai:caterpillar",
-   "feed": "",
-   "esito": "errore: HTTPError: HTTP Error 404: Not Found"
   },
   "cennistorici": {
    "fonte": "apple:1756062803",
@@ -727,11 +706,30 @@
    "eps": 100,
    "ultimo": "2026-12-16"
   },
+  "dailycogito": {
+   "fonte": "apple:1435289295",
+   "feed": "https://feeds.megaphone.fm/dailycogito",
+   "apple": "1435289295",
+   "lm": "Thu, 17 Dec 2026 09:13:18 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-17"
+  },
+  "dataknightmare": {
+   "fonte": "apple:1163697417",
+   "feed": "https://www.spreaker.com/show/1977562/episodes/feed",
+   "apple": "1163697417",
+   "etag": "W/\"47fbbbdbc6abac2063b4805a931f2cd6\"",
+   "lm": "Mon, 14 Dec 2026 08:23:07 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-14"
+  },
   "decore": {
    "fonte": "apple:1694669718",
    "feed": "https://feeds.megaphone.fm/decorepodcast",
    "apple": "1694669718",
-   "lm": "Thu, 17 Dec 2026 14:47:49 GMT",
+   "lm": "Thu, 17 Dec 2026 14:49:33 GMT",
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-17"
@@ -781,6 +779,16 @@
    "eps": 65,
    "ultimo": "2026-12-15"
   },
+  "digitalia": {
+   "fonte": "apple:313971769",
+   "feed": "https://digitalia.fm/feeds/digitalia.xml",
+   "apple": "313971769",
+   "etag": "\"3c123-6629fc32dfbba\"",
+   "lm": "Mon, 14 Dec 2026 22:42:54 GMT",
+   "esito": "ok",
+   "eps": 27,
+   "ultimo": "2026-12-14"
+  },
   "disinformatico": {
    "fonte": "apple:203842628",
    "feed": "https://www.rsi.ch/web/podcast/il-disinformatico/?f=podcast-xml",
@@ -790,6 +798,16 @@
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-14"
+  },
+  "duedidenari": {
+   "fonte": "apple:1278866964",
+   "feed": "https://feeds.simplecast.com/BPedqIhd",
+   "apple": "1278866964",
+   "etag": "W/\"74219a6ecc090b42312b33002e4433da\"",
+   "lm": "Thu, 17 Dec 2026 11:42:18 GMT",
+   "esito": "ok",
+   "eps": 30,
+   "ultimo": "2026-12-17"
   },
   "elisa": {
    "fonte": "apple:1628126740",
@@ -854,11 +872,7 @@
    "lm": "Wed, 16 Dec 2026 06:00:00 GMT",
    "esito": "ok",
    "eps": 100,
-   "ultimo": "2026-12-16",
-   "prove": 1,
-   "esempi": [
-    "60 - Il missaggio audio · 707 s · Il missaggio audio è l'elemento chiave per la buona riuscita di un brano musicale. Ebbene sì, forse non tutti lo sanno ma oggi è sempre più raro che un musicist"
-   ]
+   "ultimo": "2026-12-16"
   },
   "giornoxgiorno": {
    "fonte": "apple:1522058082",
@@ -869,6 +883,16 @@
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-16"
+  },
+  "hardigor": {
+   "fonte": "apple:1771406845",
+   "feed": "https://www.spreaker.com/show/7079047/episodes/feed",
+   "apple": "1771406845",
+   "etag": "W/\"b649bfd7a20dd285945afebbb55a43d5\"",
+   "lm": "Tue, 15 Dec 2026 11:18:08 GMT",
+   "esito": "ok",
+   "eps": 96,
+   "ultimo": "2026-12-13"
   },
   "hollywoodparty": {
    "fonte": "rai:hollywoodparty",
@@ -895,15 +919,15 @@
    "feed": "https://feeds.megaphone.fm/IPS8860333488",
    "apple": "1616476688",
    "lm": "Fri, 04 Dec 2026 17:30:17 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-01",
    "prove": 10,
    "esempi": [
     "Milano, 14 maggio 1977 · 85 s · Altre Indagini è un podcast per le persone abbonate al Post , che racconta le grandi vicende che hanno cambiato l’Italia: per ascoltarlo ⁠⁠puoi abbonarti al Pos",
     "Milano, 12 dicembre 1969 · 629 s · Ogni due mesi c’è Altre Indagini: altre storie di Stefano Nazzi per le persone abbonate al Post. Per ascoltare Altre Indagini, abbonati al Post . Se hai già un ",
     "Giarre, 17 ottobre 1980 · 597 s · Ogni due mesi c’è Altre Indagini: altre storie di Stefano Nazzi per le persone abbonate al Post. Per ascoltare Altre Indagini, abbonati al Post .\nIl 17 ottobre "
-   ],
-   "esito": "ok",
-   "eps": 100,
-   "ultimo": "2026-12-01"
+   ]
   },
   "lezionimusica": {
    "fonte": "rai:lezionidimusica",
@@ -931,12 +955,7 @@
    "etag": "W/\"1443bd9a76d062bbb5e8bf061c5d9aadca53e3ca\"",
    "esito": "ok",
    "eps": 100,
-   "ultimo": "2026-12-17",
-   "prove": 2,
-   "esempi": [
-    "354 | Ma perché Trump convince la maggior parte degli americani? · 481 s · Nel 2017 la politologa Wendy Brown ha tenuto la quarta edizione di Democracy Lecture organizzata dalla rivista tedesca Blätter, la cui versione integrale è fini",
-    "321 | Ma perché Vaticano e Ucraina non si capiscono? · 490 s · \"Quando sei sconfitto, devi avere il coraggio di alzare bandiera bianca e negoziare\". Queste sono le parole pronunciate da Papa Francesco durante un’intervista "
-   ]
+   "ultimo": "2026-12-17"
   },
   "maradona": {
    "fonte": "apple:1795670148",
@@ -974,6 +993,15 @@
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-16"
+  },
+  "montemagno": {
+   "fonte": "apple:1214715973",
+   "feed": "https://anchor.fm/s/13d94c8/podcast/rss",
+   "apple": "1214715973",
+   "etag": "W/\"19ae74-UsLlSpF//SP0+IhUe5jkNslkE8k\"",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-15"
   },
   "nessunluogo": {
    "fonte": "apple:673961966",
@@ -1045,6 +1073,51 @@
     "Playlist → /programmi/lapennicanza/playlist"
    ]
   },
+  "pezzi": {
+   "fonte": "apple:1713365239",
+   "feed": "https://feeds.megaphone.fm/pezzidentrolamusica",
+   "apple": "1713365239",
+   "lm": "Tue, 15 Dec 2026 18:08:17 GMT",
+   "esito": "ok",
+   "eps": 98,
+   "ultimo": "2026-12-15"
+  },
+  "pillolebit": {
+   "fonte": "apple:993444130",
+   "feed": "https://www.pilloledib.it/feed/podcast/",
+   "apple": "993444130",
+   "etag": "\"dfe743aa3f34201ce406c8661b30f26e\"",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-07"
+  },
+  "pittalk": {
+   "fonte": "apple:975007302",
+   "feed": "https://www.spreaker.com/show/1364721/episodes/feed",
+   "apple": "975007302",
+   "etag": "W/\"6d7f23ac443003390fe07f20a04545bd\"",
+   "lm": "Mon, 07 Dec 2026 21:27:37 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-07"
+  },
+  "pjaz": {
+   "fonte": "apple:1653136859",
+   "feed": "https://anchor.fm/s/c440e8a8/podcast/rss",
+   "apple": "1653136859",
+   "etag": "W/\"12c6f-+o8/jtscSDFtGvYodopm3+FPHHI\"",
+   "esito": "errore: ValueError: nessun episodio ascoltabile (21 solo per abbonati)"
+  },
+  "pjazextra": {
+   "fonte": "apple:1808631288",
+   "feed": "https://www.spreaker.com/show/6589983/episodes/feed",
+   "apple": "1808631288",
+   "etag": "W/\"907c1589ac26bf0103160bd73a2db396\"",
+   "lm": "Thu, 03 Dec 2026 10:36:50 GMT",
+   "esito": "ok",
+   "eps": 37,
+   "ultimo": "2026-09-28"
+  },
   "poretcast": {
    "fonte": "apple:1661637004",
    "feed": "https://feeds.megaphone.fm/CSRL4651102462",
@@ -1060,6 +1133,15 @@
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-17"
+  },
+  "psinel": {
+   "fonte": "apple:788141885",
+   "feed": "https://anchor.fm/s/10305da44/podcast/rss",
+   "apple": "788141885",
+   "etag": "W/\"3adaee-ixDO/m7nd/NjeHnLU4sbhVHKnsI\"",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-13"
   },
   "r3scienza": {
    "fonte": "rai:radio3scienza",
@@ -1099,6 +1181,15 @@
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-14"
+  },
+  "rockordust": {
+   "fonte": "apple:1873791450",
+   "feed": "https://anchor.fm/s/10e979500/podcast/rss",
+   "apple": "1873791450",
+   "etag": "W/\"dabc-CCHFEdIPwuv7cnzCjIkMAfMv+os\"",
+   "esito": "ok",
+   "eps": 14,
+   "ultimo": "2026-11-09"
   },
   "ruggito": {
    "fonte": "rai:ilruggitodelconiglio",
@@ -1162,13 +1253,18 @@
    "feed": "https://feeds.megaphone.fm/ISOS3411468806",
    "apple": "1502634775",
    "lm": "Thu, 17 Dec 2026 01:23:03 GMT",
-   "prove": 1,
-   "esempi": [
-    "L'autunno caldo delle pensioni tra scalone, minime e carovita · 455 s · Cosa accadrà nei prossimi mesi alle pensioni degli italiani tra promesse elettorali, adeguamenti degli assegni e possibile ritorno alla Legge Fornero versione i"
-   ],
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-17"
+  },
+  "storiaditalia": {
+   "fonte": "apple:1439844570",
+   "feed": "https://feeds.megaphone.fm/SDI1612695765",
+   "apple": "1439844570",
+   "lm": "Mon, 14 Dec 2026 05:00:00 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-14"
   },
   "storiebrand": {
    "fonte": "apple:1483404084",
@@ -1193,6 +1289,15 @@
    "feed": "https://feeds.megaphone.fm/BCS5151209180",
    "apple": "1775666184",
    "lm": "Thu, 17 Dec 2026 06:00:00 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-17"
+  },
+  "teleradiostereo": {
+   "fonte": "apple:1559486979",
+   "feed": "https://feeds.megaphone.fm/CDF5161646300",
+   "apple": "1559486979",
+   "lm": "Thu, 17 Dec 2026 14:49:25 GMT",
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-17"
@@ -1242,6 +1347,24 @@
     "Playlist → /programmi/tuttoilcalciominutoperminuto/playlist"
    ]
   },
+  "viecce": {
+   "fonte": "apple:1739857114",
+   "feed": "https://feeds.megaphone.fm/viecce",
+   "apple": "1739857114",
+   "lm": "Mon, 21 Sep 2026 14:08:18 GMT",
+   "esito": "ok",
+   "eps": 18,
+   "ultimo": "2025-12-19"
+  },
+  "volomattino": {
+   "fonte": "apple:716679011",
+   "feed": "https://www.omnycontent.com/d/playlist/60311b15-274a-4e3f-8ba9-ac3000834f37/01821ba4-b896-495c-bd4f-ae3d00a7c45d/5e153015-3c8c-423b-8593-ae3d00a7c474/podcast.rss",
+   "apple": "716679011",
+   "etag": "W/\"14a4701ccb0c8ef0d3e910e2b2c7b6074761f3e7\"",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-17"
+  },
   "wikiradio": {
    "fonte": "rai:wikiradio",
    "feed": "",
@@ -1273,1949 +1396,5 @@
   }
  },
  "ricerca": {},
- "classifica": "ok (100)",
- "esplora": {
-  "Altri Orienti Pieranni": [
-   [
-    "1648645980",
-    "Altri Orienti",
-    "Simone Pieranni - Chora Media",
-    "2026-12-14",
-    294
-   ]
-  ],
-  "Corriere Daily": [
-   [
-    "1522058082",
-    "Giorno per giorno",
-    "Corriere della Sera – Francesco Giambertone",
-    "2026-12-15",
-    1000
-   ],
-   [
-    "1797003702",
-    "Ticinonews mattina",
-    "Gruppo Corriere del Ticino",
-    "2026-12-11",
-    402
-   ],
-   [
-    "1613307304",
-    "CdTalk - Weekly",
-    "Gruppo Corriere del Ticino",
-    "2022-10-28",
-    35
-   ],
-   [
-    "1896660935",
-    "Corriere dei Borghi™ - Prossimamente",
-    "Daily Umbria",
-    "2026-05-14",
-    1
-   ],
-   [
-    "1750247309",
-    "Arkiv C",
-    "Corren",
-    "2024-09-16",
-    4
-   ]
-  ],
-  "Mix24 Minoli": [
-   [
-    "1478514389",
-    "Brutto, un podcast bello",
-    "Brutto, un podcast bello",
-    "2025-06-16",
-    1389
-   ],
-   [
-    "1494168323",
-    "Non Stop News",
-    "RTL 102.5",
-    "2026-12-17",
-    51
-   ],
-   [
-    "1533786860",
-    "Radio Libertà",
-    "Radio Libertà",
-    "2026-12-17",
-    1996
-   ],
-   [
-    "1709351312",
-    "Run TMC Podcast (Run The Marin County)",
-    "Run TMC Podcast",
-    "2026-12-03",
-    105
-   ],
-   [
-    "1607281034",
-    "La sveglia di Bobo - Roberto Giachetti",
-    "Radio Leopolda",
-    "2026-12-15",
-    998
-   ],
-   [
-    "1498675785",
-    "Rubbin' Is Racing",
-    "Barstool Sports",
-    "2026-11-12",
-    160
-   ],
-   [
-    "567149631",
-    "Chassis",
-    "Radio Popolare",
-    "2026-12-05",
-    613
-   ],
-   [
-    "1524192396",
-    "Developer Dialogue",
-    "Jean Marciniak",
-    "2022-01-31",
-    25
-   ],
-   [
-    "1561160843",
-    "Bring On The Night",
-    "Matteo Strano",
-    "2026-12-14",
-    311
-   ],
-   [
-    "1705906394",
-    "Donut - Il podcast a tutto tondo",
-    "GoodMorning Genova",
-    "2024-06-24",
-    13
-   ]
-  ],
-  "Due di denari": [
-   [
-    "1278866964",
-    "Due di denari",
-    "Radio 24",
-    "2026-12-17",
-    32
-   ]
-  ],
-  "Lezioni di storia Laterza": [
-   [
-    "1501956064",
-    "Il podcast di Alessandro Barbero: Lezioni e Conferenze di Storia",
-    "A cura di: Fabrizio Mele",
-    "2026-05-31",
-    349
-   ]
-  ],
-  "Storia d'Italia podcast": [
-   [
-    "1439844570",
-    "Storia d'Italia",
-    "Marco Cappelli",
-    "2026-12-14",
-    264
-   ],
-   [
-    "1598304837",
-    "Storia d'Italia Extra",
-    "Marco Cappelli",
-    "2026-12-07",
-    61
-   ],
-   [
-    "1847367986",
-    "La storia d’Italia è nata qui",
-    "biblioteca6",
-    "2025-12-30",
-    6
-   ],
-   [
-    "1626330699",
-    "La Scienza, che Storia!",
-    "L'Accademia realizza questo podcast in collaborazione con Podcast Italia Network",
-    "2026-09-25",
-    58
-   ],
-   [
-    "1709782852",
-    "Il Casante, la storia di Don Giovanni Calabria",
-    "Podcast Italia Network",
-    "2023-09-09",
-    6
-   ],
-   [
-    "1872185276",
-    "RESIDENT EVIL: La Storia Completa | Narrazione Immersiva e Documenti con Interpretazione Attoriale",
-    "Games In Silence Italia",
-    "2026-12-06",
-    22
-   ],
-   [
-    "1560135586",
-    "Rock & Europe - Storia e passioni degli europei, raccontati in musica",
-    "HuffPost Italia",
-    "2021-03-21",
-    5
-   ],
-   [
-    "1628320768",
-    "Storia di Miro | Vanity Fair Italia",
-    "Vanity Fair Italia",
-    "2022-08-05",
-    10
-   ],
-   [
-    "1577977015",
-    "Storia della censura in cinque atti",
-    "HuffPost Italia",
-    "2021-08-11",
-    5
-   ]
-  ],
-  "Veleno Trincia": [
-   [
-    "1537557135",
-    "ONE MORE TIME  di Luca Casadei",
-    "OnePodcast - One More Time",
-    "2026-12-10",
-    217
-   ],
-   [
-    "1336253412",
-    "Come fare un podcast",
-    "Gianni Gozzoli & Co.",
-    "2026-04-29",
-    52
-   ],
-   [
-    "1311462232",
-    "Giornalisti al Microfono",
-    "Giornalisti al Microfono",
-    "2022-02-10",
-    74
-   ],
-   [
-    "1520358629",
-    "ESC - MustárFM",
-    "MustárFM",
-    "2026-05-26",
-    1428
-   ],
-   [
-    "1533786860",
-    "Radio Libertà",
-    "Radio Libertà",
-    "2026-12-17",
-    1996
-   ],
-   [
-    "1565315145",
-    "Mustacchi",
-    "Mustacchi",
-    "2026-12-16",
-    283
-   ],
-   [
-    "1714154281",
-    "Vertigini",
-    "Vertigini Podcast",
-    "2026-12-07",
-    143
-   ],
-   [
-    "1627015614",
-    "Veleno",
-    "OnePodcast",
-    "2018-12-12",
-    8
-   ],
-   [
-    "1461484983",
-    "Radio screenWEEK",
-    "screenWEEK",
-    "2026-12-02",
-    766
-   ],
-   [
-    "1649904820",
-    "The BSMT by Gianluca Gazzoli",
-    "Gianluca Gazzoli",
-    "2026-12-17",
-    769
-   ]
-  ],
-  "Polvere Chora": [
-   [
-    "1797866685",
-    "SEIETRENTA - La rassegna stampa di Chora Media",
-    "Chora Media",
-    "2026-12-17",
-    619
-   ],
-   [
-    "1625109236",
-    "Voce ai libri - Intesa Sanpaolo On Air",
-    "Silvia Nucini – Intesa Sanpaolo e Chora Media",
-    "2026-12-08",
-    229
-   ],
-   [
-    "1744882096",
-    "A-Z",
-    "RADIO IIII",
-    "2026-12-17",
-    100
-   ],
-   [
-    "805599732",
-    "Podcasteros - Gelo & Fogo",
-    "Podcasteros - Gelo & Fogo",
-    "2021-09-14",
-    68
-   ],
-   [
-    "1686660596",
-    "EmpiRa - Comlink",
-    "EmpiRa",
-    "2026-11-13",
-    101
-   ],
-   [
-    "1527599639",
-    "Stefano117 Warhammer lore in italiano",
-    "Stefano117",
-    "2026-12-04",
-    198
-   ],
-   [
-    "1627253957",
-    "Los Danko: Humor y anécdotas reales",
-    "Factoría Danko",
-    "2026-11-30",
-    432
-   ],
-   [
-    "1565636694",
-    "Arcan Soldier",
-    "Arcan Soldier",
-    "2025-10-30",
-    53
-   ],
-   [
-    "1537455952",
-    "Culto Renascer Taboão",
-    "Carlos Schuindt",
-    "2023-09-18",
-    180
-   ],
-   [
-    "1590743788",
-    "Cine Desencadenado",
-    "Cine Desencadenado",
-    "2026-12-02",
-    365
-   ]
-  ],
-  "Federico Buffa": [
-   [
-    "1692145393",
-    "Benvenuti a Bordo - Viaggi sportivi con Federico Buffa",
-    "Dr Podcast Audio Factory",
-    "2023-06-15",
-    6
-   ],
-   [
-    "1601412470",
-    "Federico Buffa racconta Coppa Davis '76 - Intesa Sanpaolo On Air",
-    "Intesa Sanpaolo",
-    "2021-12-21",
-    4
-   ],
-   [
-    "1615523400",
-    "Mercati Emergenti - In viaggio con Federico Buffa",
-    "Pictet AM Italia",
-    "2022-05-12",
-    9
-   ],
-   [
-    "1564507040",
-    "gattini",
-    "federico buffa",
-    "2021-04-22",
-    1
-   ],
-   [
-    "1682905404",
-    "InconsciaMente - Bias cognitivi: psicologia e finanza con Federico Buffa",
-    "Pictet AM Italia",
-    "2026-02-20",
-    11
-   ],
-   [
-    "1629466448",
-    "Megatrend - Alla scoperta del futuro con Federico Buffa",
-    "Pictet AM Italia",
-    "2022-08-04",
-    9
-   ]
-  ],
-  "Cronache di spogliatoio": [
-   [
-    "1678332223",
-    "Fontana di Trevi",
-    "Cronache di spogliatoio",
-    "2026-10-03",
-    75
-   ],
-   [
-    "1671462668",
-    "Rasoiate",
-    "Cronache di spogliatoio",
-    "2026-12-17",
-    565
-   ],
-   [
-    "1527783372",
-    "Cronache Stories",
-    "Cronache di spogliatoio",
-    "2024-10-31",
-    89
-   ],
-   [
-    "1896787901",
-    "Il Lato B del Calcio - Quello che il pallone non dice",
-    "Chora Media e Cronache di spogliatoio",
-    "2026-11-11",
-    9
-   ],
-   [
-    "1715298366",
-    "Lo stellato",
-    "Cronache di spogliatoio",
-    "2026-12-16",
-    374
-   ],
-   [
-    "1896896341",
-    "GOALPOLITIK - Non è solo calcio",
-    "Cronache di spogliatoio e Chora Media",
-    "2026-11-25",
-    7
-   ],
-   [
-    "1729850629",
-    "L'ascia raddoppia",
-    "Cronache di spogliatoio",
-    "2026-06-11",
-    55
-   ],
-   [
-    "1673935741",
-    "Le partite di Trevi",
-    "Cronache di spogliatoio",
-    "2023-10-11",
-    9
-   ],
-   [
-    "1715688248",
-    "Elastici",
-    "Cronache di spogliatoio",
-    "2026-06-11",
-    58
-   ],
-   [
-    "1675236249",
-    "La stanza dei bottoni",
-    "info@cronachedispogliatoio.it (Cronache di spogliatoio)",
-    "2025-02-26",
-    5
-   ]
-  ],
-  "Formula 1 podcast": [
-   [
-    "975007302",
-    "Pit Talk - Formula 1 - F1 Podcast",
-    "Antonio Granato",
-    "2026-12-07",
-    386
-   ],
-   [
-    "1097310026",
-    "Missed Apex Formula 1 Podcast",
-    "Missed Apex Formula1 podcast",
-    "2026-12-13",
-    877
-   ],
-   [
-    "1676075824",
-    "ZonaDRS - F1 Podcast",
-    "Ci piace parlare di Formula 1",
-    "2026-12-01",
-    81
-   ],
-   [
-    "1434128185",
-    "The Late Braking F1 Podcast",
-    "The Late Braking F1 Podcast",
-    "2026-12-13",
-    764
-   ],
-   [
-    "1091772717",
-    "Shift+F1: A Formula 1 Podcast",
-    "Shift+F1",
-    "2026-12-02",
-    376
-   ],
-   [
-    "1495557562",
-    "The Race F1 Podcast",
-    "The Race Media Ltd",
-    "2026-12-17",
-    1034
-   ],
-   [
-    "1515442965",
-    "Formula 1 raccontata dal Paddock | Analisi e approfondimenti F1 podcast",
-    "F1INGENERALE.COM",
-    "2026-12-15",
-    43
-   ],
-   [
-    "1361259666",
-    "WTF1 Podcast",
-    "WTF1 Podcast",
-    "2025-12-19",
-    500
-   ],
-   [
-    "1093934861",
-    "Scuderia F1: a Formula 1 podcast",
-    "AC Sports",
-    "2026-12-14",
-    660
-   ],
-   [
-    "276293870",
-    "The Autosport F1 Podcast",
-    "Motorsport Network",
-    "2026-12-17",
-    1137
-   ]
-  ],
-  "tennis podcast": [
-   [
-    "530971441",
-    "The Tennis Podcast",
-    "The Tennis Podcast",
-    "2026-12-07",
-    1594
-   ],
-   [
-    "1393881115",
-    "The Rennae Stubbs Tennis Podcast",
-    "iHeartPodcasts",
-    "2026-12-15",
-    249
-   ],
-   [
-    "1528267426",
-    "The GreatBase Tennis Podcast",
-    "Steve Smith and Associates",
-    "2026-12-16",
-    330
-   ],
-   [
-    "956625850",
-    "The Body Serve",
-    "The Body Serve Tennis Podcast",
-    "2026-12-13",
-    300
-   ],
-   [
-    "1455067534",
-    "The Mini-Break [Tennis Podcast]",
-    "Bleav, Cracked Racquets",
-    "2026-12-15",
-    600
-   ],
-   [
-    "583552127",
-    "No Challenges Remaining",
-    "No Challenges Remaining Tennis Podcast",
-    "2026-12-16",
-    630
-   ],
-   [
-    "1517818935",
-    "Game To Love Tennis Podcast",
-    "Ben & JG",
-    "2026-12-10",
-    1314
-   ],
-   [
-    "1552673209",
-    "Cross Court - Der Tennis Podcast",
-    "Stefan Schnürle, Dennis Heinemann, Sophie Affeldt",
-    "2026-11-24",
-    131
-   ],
-   [
-    "1469714268",
-    "The Functional Tennis Podcast",
-    "Fabio Molle",
-    "2026-11-04",
-    200
-   ],
-   [
-    "1710325346",
-    "Ground Pass: A Tennis Podcast",
-    "Anastasia Folorunso, Nick Carter",
-    "2026-12-01",
-    214
-   ]
-  ],
-  "VIECCE Roma": [
-   [
-    "1739857114",
-    "VIECCE! La vita nei quartieri di Roma",
-    "Roma Capitale",
-    "2025-12-19",
-    18
-   ]
-  ],
-  "Roma Felix Avvenire": [
-   [
-    "1816669564",
-    "Roma felix",
-    "Stefania Falasca con Giuseppe Matarazzo per Avvenire",
-    "2025-06-24",
-    6
-   ]
-  ],
-  "Forza Roma": [
-   [
-    "1441077556",
-    "Planeta Roma - AS Roma Podcast en Español",
-    "Planeta Roma",
-    "2026-11-30",
-    100
-   ],
-   [
-    "1628116004",
-    "AS Roma Podcast",
-    "AS Roma",
-    "2026-05-28",
-    989
-   ],
-   [
-    "91514977",
-    "OTB Football",
-    "OTB Sports",
-    "2026-12-17",
-    4286
-   ],
-   [
-    "1545096641",
-    "Futbol Dads",
-    "Mateo John Alan Abdul Liam",
-    "2022-05-18",
-    43
-   ],
-   [
-    "1628135474",
-    "La Magicast – The AS Roma podcast",
-    "La Magicast",
-    "2026-11-30",
-    276
-   ],
-   [
-    "1633916549",
-    "Zirkus Zeder",
-    "Mounir und Nico",
-    "2026-10-07",
-    201
-   ],
-   [
-    "1449817635",
-    "Fratelli Flagelli il Podcast",
-    "Orange Communication",
-    "2024-04-27",
-    1000
-   ],
-   [
-    "1676442211",
-    "Il Mio Canto Libero On Air",
-    "Radio Roma Sound 90 FM",
-    "2026-12-15",
-    805
-   ],
-   [
-    "1552865911",
-    "Il Mezzogiornale",
-    "Radio Capital",
-    "2026-12-15",
-    101
-   ],
-   [
-    "1559486979",
-    "TeleRadioStereo 92.7",
-    "Tele Radio Stereo 92.7",
-    "2026-12-17",
-    2001
-   ]
-  ],
-  "TeleRadioStereo": [
-   [
-    "1559486979",
-    "TeleRadioStereo 92.7",
-    "Tele Radio Stereo 92.7",
-    "2026-12-17",
-    2001
-   ]
-  ],
-  "Rock Bazar Cotto": [
-   [
-    "1561149630",
-    "Back Home",
-    "Radio Rock",
-    "2021-09-14",
-    211
-   ],
-   [
-    "1554046325",
-    "The Measure of a Fan",
-    "PJ Montgomery",
-    "2025-12-24",
-    134
-   ],
-   [
-    "1609560139",
-    "2 Passionate Blue Baggers",
-    "2 Passionate Blue Baggers",
-    "2026-05-31",
-    105
-   ],
-   [
-    "1713365239",
-    "Pezzi: dentro la musica",
-    "Luca Dondoni, Andrea Laffranchi e Paolo Giordano",
-    "2026-12-15",
-    98
-   ],
-   [
-    "1719539861",
-    "The Music Persuaders",
-    "Bruno De Rivo, Francesco De Nicola",
-    "2026-12-09",
-    109
-   ],
-   [
-    "936525534",
-    "Wrong Reel",
-    "Wrong Reel",
-    "2023-10-23",
-    667
-   ],
-   [
-    "1290847550",
-    "Force Material: A Star Wars Podcast",
-    "Force Material: A Star Wars Podcast",
-    "2023-04-22",
-    138
-   ],
-   [
-    "1543965517",
-    "Armageddon Podcast",
-    "Strange Bazaar",
-    "2025-12-20",
-    39
-   ],
-   [
-    "1609234480",
-    "Armageddon Podcast",
-    "Strange Bazaar",
-    "2025-12-20",
-    35
-   ],
-   [
-    "1016954414",
-    "Holmes Movies Podcast",
-    "Anders Holmes",
-    "2026-12-11",
-    237
-   ]
-  ],
-  "Hardigor": [
-   [
-    "1771406845",
-    "Hardigor | Hard Rock, Heavy Metal e Music Business",
-    "Igor Pedrazzini",
-    "2026-12-13",
-    96
-   ]
-  ],
-  "Pink Floyd": [
-   [
-    "1563122727",
-    "Pink Floyd",
-    "Salia Seiss",
-    "2021-03-14",
-    1
-   ],
-   [
-    "1488662896",
-    "The Lost Art Of Conversation - A Pink Floyd Podcast",
-    "Pink Floyd",
-    "2019-12-16",
-    5
-   ],
-   [
-    "1570560557",
-    "Pink Floyd es un invento de la CIA",
-    "PFEUIDLC",
-    "2026-12-10",
-    322
-   ],
-   [
-    "1686352696",
-    "Fingal's Cave - A Podcast for all dedicated Pink Floyd Fans",
-    "Nils Zehnpfennig / Ian Priston / Phil Salathé / Kyle V",
-    "2026-11-04",
-    40
-   ],
-   [
-    "1447525556",
-    "This is me.",
-    "AnotherPinkFloyd",
-    "2019-06-14",
-    3
-   ],
-   [
-    "1413930745",
-    "EN EL PRINCIPIO ERA PINK FLOYD",
-    "Onda Ecléctica",
-    "2018-07-18",
-    9
-   ],
-   [
-    "1664079738",
-    "Pink Floyd in de Polder",
-    "PINK FLOYD IN DE POLDER",
-    "2023-10-04",
-    11
-   ],
-   [
-    "1707896537",
-    "APWSTR's Pink Floyd's The Nostalgia Critic's The Wall The Album The Review The Podcast",
-    "APWSTR Productions",
-    "2023-09-18",
-    1
-   ],
-   [
-    "1376070636",
-    "The Aussie Floyd Podcast",
-    "The Australian Pink Floyd Show",
-    "2021-09-09",
-    19
-   ],
-   [
-    "1536888070",
-    "O que o livro \"A revolução dos bichos \" tem haver com Pink Floyd",
-    "Maria Eduarda Moreira Amaral Pinto",
-    "2023-10-09",
-    1
-   ]
-  ],
-  "grunge": [
-   [
-    "1386155203",
-    "Dead Rock Stars",
-    "Mick Wall, Joel McIver and 7digital.",
-    "2020-10-20",
-    25
-   ],
-   [
-    "1764653847",
-    "Western Grunge Tapedeck",
-    "Western Grunge Tapedeck",
-    "2026-12-15",
-    185
-   ],
-   [
-    "1528030277",
-    "Grunge Smoke",
-    "Grunge Smoke",
-    "2020-08-15",
-    1
-   ],
-   [
-    "1577783224",
-    "Gazino Grunge",
-    "Gazino Grunge",
-    "2021-07-24",
-    6
-   ],
-   [
-    "1496055654",
-    "Grunge vs. All of Reality",
-    "Major Grunge",
-    "2020-10-20",
-    13
-   ],
-   [
-    "1557586019",
-    "The Grunge Bible Podcast",
-    "Grunge Bible",
-    "2026-12-07",
-    304
-   ],
-   [
-    "1499041047",
-    "Fashion Grunge Podcast",
-    "Fashion Grunge",
-    "2026-12-16",
-    419
-   ],
-   [
-    "1514867685",
-    "Disabled",
-    "Grunge",
-    "2020-05-24",
-    1
-   ],
-   [
-    "1505782040",
-    "GRUNGE1994",
-    "Garden Vevo",
-    "2020-03-29",
-    1
-   ],
-   [
-    "1868767418",
-    "Fashion Grunge Library",
-    "Lauren B.",
-    "2026-01-09",
-    7
-   ]
-  ],
-  "Guaitamacchi": [
-   [
-    "1794968193",
-    "Queer Talker",
-    "Ben Cicchetti",
-    "2026-12-15",
-    57
-   ],
-   [
-    "1539883749",
-    "All'Ora di Amadeus Podcast",
-    "Alloradiamadeus",
-    "2025-05-18",
-    494
-   ],
-   [
-    "1742498414",
-    "Pause. And Rewind...",
-    "Neil Hudson-Basing",
-    "2026-11-24",
-    95
-   ],
-   [
-    "1551859377",
-    "PA74 Music PODCAST",
-    "pa74music",
-    "2022-10-04",
-    86
-   ],
-   [
-    "1126301158",
-    "QueerAF | Inspiring LGBTQIA+ stories told by emerging queer creatives",
-    "QueerAF",
-    "2026-11-16",
-    85
-   ],
-   [
-    "1479860302",
-    "IN RADIO CON ME...",
-    "RADIOGRAFIA SCIO'",
-    "2025-07-19",
-    43
-   ],
-   [
-    "1611819648",
-    "CONNESSIONI Quando le parole uniscono",
-    "Filippo Gigante | GIGANTE STUDIOS",
-    "2026-12-13",
-    552
-   ],
-   [
-    "1774259005",
-    "The Pieces with Bimini",
-    "Bimini/W!ZARD Studios",
-    "2026-12-15",
-    98
-   ],
-   [
-    "1505466130",
-    "Attitude Presents: Out with Suzi Ruffell",
-    "Off The Kerb Productions",
-    "2026-09-03",
-    133
-   ],
-   [
-    "1596269060",
-    "RadioUtopia",
-    "RadioUtopia",
-    "2026-12-10",
-    98
-   ]
-  ],
-  "Rolling Stone Italia": [
-   [
-    "1457026625",
-    "RS Magazine",
-    "Rolling Stone Italia",
-    "2019-06-27",
-    6
-   ],
-   [
-    "1457026420",
-    "Lo dico solo a voi",
-    "Rolling Stone Italia",
-    "2019-07-15",
-    1
-   ]
-  ],
-  "Virgin Radio": [
-   [
-    "1450381159",
-    "Classic Albums Podcast from Virgin Radio UK",
-    "Virgin Radio UK",
-    "2019-01-22",
-    1
-   ],
-   [
-    "1829722111",
-    "Virgin Radio Specials",
-    "Virgin Radio UK",
-    "2025-07-03",
-    62
-   ],
-   [
-    "1450381279",
-    "Album Special Podcast from Virgin Radio UK",
-    "Virgin Radio UK",
-    "2024-08-30",
-    3
-   ],
-   [
-    "1467836582",
-    "Virgin Radio",
-    "Jaevin Judge",
-    "2019-06-07",
-    1
-   ],
-   [
-    "1450650136",
-    "The Chris Evans Show with Moneybox",
-    "Virgin Radio UK",
-    "2026-12-11",
-    1033
-   ],
-   [
-    "1083732136",
-    "94.5 Virgin Radio: Jonny, Holly & Nira",
-    "94.5 Virgin Radio",
-    "2016-09-30",
-    5
-   ],
-   [
-    "1781282347",
-    "UnBeatled",
-    "Virgin Radio",
-    "2026-05-12",
-    27
-   ],
-   [
-    "1813382901",
-    "I’m Not Your Dad with Brent Black & Adam Eddine",
-    "Virgin Radio Dubai",
-    "2026-12-17",
-    89
-   ],
-   [
-    "1573786067",
-    "Virgin Radio Pridecast",
-    "Virgin Radio",
-    "2025-09-10",
-    238
-   ],
-   [
-    "1547229368",
-    "The Graham Norton Radio Show Podcast with Waitrose",
-    "Virgin Radio UK",
-    "2024-03-17",
-    201
-   ]
-  ],
-  "storie del rock": [
-   [
-    "1554004921",
-    "La Storia del Rock - Subterranean Homesick Stories",
-    "Giuseppe",
-    "2021-03-02",
-    2
-   ],
-   [
-    "1589602593",
-    "STORIE DI ROCK",
-    "radio/altriSuoni",
-    "2023-01-30",
-    9
-   ],
-   [
-    "1561168326",
-    "Storie Dalla Storia",
-    "Radio Rock",
-    "2021-05-27",
-    21
-   ],
-   [
-    "1518609919",
-    "Vere Storie di Rock",
-    "GorgoRadio",
-    "2020-10-15",
-    9
-   ],
-   [
-    "1873791450",
-    "Rock or Dust – Storie di musica per capire il presente",
-    "Corrado Parlati",
-    "2026-11-09",
-    14
-   ],
-   [
-    "1545995402",
-    "Rock & Pop Stories",
-    "Dominique Duforest",
-    "2026-12-16",
-    1000
-   ],
-   [
-    "1856967418",
-    "RockStories",
-    "dave manack",
-    "2026-12-09",
-    5
-   ],
-   [
-    "1503297710",
-    "Storie dal K-Rock Chelsea Hotel",
-    "Alfredo Miti",
-    "2020-03-17",
-    2
-   ],
-   [
-    "1478519444",
-    "Junkyard Rock Stories Podcast",
-    "Junkyard Rock Stories",
-    "2025-09-23",
-    36
-   ],
-   [
-    "6794397689",
-    "The Stories Behind the Songs: Conversations with the Folk Rock Rabbi",
-    "Original songs, stories, and reflections from Gedalya, the Folk Rock Rabbi",
-    "2026-09-16",
-    3
-   ]
-  ],
-  "Digitalia": [
-   [
-    "313971769",
-    "Digitalia",
-    "Franco Solerio",
-    "2026-12-14",
-    27
-   ],
-   [
-    "1638000303",
-    "ديچيتاليا - Digitalia",
-    "Digitalia",
-    "2024-04-29",
-    3
-   ],
-   [
-    "634587770",
-    "Digitalia Fuorionda",
-    "Digitalia.fm Podcast Network",
-    "2016-02-17",
-    6
-   ],
-   [
-    "640487434",
-    "Debug by Digitalia",
-    "Digitalia.fm Podcast Network",
-    "2014-03-14",
-    7
-   ],
-   [
-    "1681660159",
-    "Projet 2.0",
-    "The Digitalia",
-    "2023-04-24",
-    4
-   ]
-  ],
-  "DataKnightmare": [
-   [
-    "1163697417",
-    "DataKnightmare: L'algoritmico è politico",
-    "Walter Vannini",
-    "2026-12-03",
-    575
-   ],
-   [
-    "1284398219",
-    "DataKnightmare (English Version)",
-    "Walter Vannini",
-    "2025-07-11",
-    25
-   ]
-  ],
-  "Barbascura": [
-   [
-    "1500738236",
-    "Audible Original",
-    "Audible Original",
-    "2021-12-16",
-    204
-   ],
-   [
-    "1747096880",
-    "Generazione Europa",
-    "20e30",
-    "2024-06-04",
-    5
-   ],
-   [
-    "1552626436",
-    "Antropologia Solarpunk",
-    "Antropologia Solarpunk",
-    "2025-12-14",
-    14
-   ],
-   [
-    "1542182484",
-    "IIIO - Si legge Trio (il podcast)",
-    "IIIO - si legge Trio",
-    "2022-04-30",
-    38
-   ],
-   [
-    "1624920653",
-    "Piacere mio - La storia del sesso",
-    "OnePodcast",
-    "2026-06-25",
-    38
-   ],
-   [
-    "1214715973",
-    "Marco Montemagno - Il Podcast",
-    "Marco Montemagno",
-    "2026-12-15",
-    1474
-   ],
-   [
-    "1649904820",
-    "The BSMT by Gianluca Gazzoli",
-    "Gianluca Gazzoli",
-    "2026-12-17",
-    769
-   ],
-   [
-    "1661637004",
-    "PoretCast di Giacomo Poretti",
-    "Corax",
-    "2026-12-14",
-    215
-   ],
-   [
-    "1694669718",
-    "De Core - Podcast",
-    "Alessandro Pieravanti & Danilo da Fiumicino - Dopcast",
-    "2026-12-17",
-    180
-   ],
-   [
-    "1680441411",
-    "Shelf. Il posto dei libri",
-    "Alessandro Barbaglia",
-    "2026-12-15",
-    108
-   ]
-  ],
-  "astronomia": [
-   [
-    "1506941446",
-    "Astronomia Semplice",
-    "dino porello",
-    "2020-07-24",
-    18
-   ],
-   [
-    "1459753311",
-    "AstroCast - L'Astronomia Per Tutti",
-    "Alez4422",
-    "2019-04-21",
-    2
-   ],
-   [
-    "1896859025",
-    "Corso Base di Astronomia per Astrofili 2024",
-    "Angelo Zibra",
-    "2026-05-03",
-    9
-   ],
-   [
-    "1565100478",
-    "Astronomía",
-    "Martin Ostios Arias",
-    "2021-04-25",
-    1
-   ],
-   [
-    "1559028653",
-    "Astronomia al Planetario",
-    "Planetario Di Modena",
-    "2024-06-10",
-    96
-   ],
-   [
-    "1506717280",
-    "Astronomia Semplice",
-    "Dino Porello",
-    "2026-12-11",
-    73
-   ],
-   [
-    "1531381221",
-    "Astronomia e Astronáutica",
-    "Florisberto",
-    "2026-12-12",
-    326
-   ],
-   [
-    "1604518583",
-    "Astronomia & Astrofísica",
-    "AstroAulas",
-    "2024-03-07",
-    70
-   ],
-   [
-    "1565952059",
-    "Astronomia alla radio",
-    "maria letizia la noce",
-    "2026-11-30",
-    111
-   ],
-   [
-    "1526008678",
-    "Mitiche Stelle: tra mitologia e astronomia",
-    "Piter Cardone",
-    "2021-07-16",
-    20
-   ]
-  ],
-  "Pillole di Bit": [
-   [
-    "993444130",
-    "Pillole di Bit",
-    "Francesco Tucci",
-    "2026-12-07",
-    453
-   ]
-  ],
-  "Daily Cogito": [
-   [
-    "1435289295",
-    "Daily Cogito",
-    "Rick DuFer",
-    "2026-12-16",
-    2000
-   ]
-  ],
-  "PsiNel": [
-   [
-    "788141885",
-    "Il Podcast di PsiNel",
-    "Gennaro Romagnoli",
-    "2026-12-06",
-    1039
-   ]
-  ],
-  "Galimberti": [
-   [
-    "1812734685",
-    "Conclave e Cristianesimo",
-    "Umberto Galimberti - Feltrinelli",
-    "2025-05-07",
-    4
-   ],
-   [
-    "1661285258",
-    "33 'PICCOLE' STORIE DI DESIGN",
-    "Luciano Galimberti",
-    "2021-05-14",
-    33
-   ],
-   [
-    "1758013678",
-    "Prìncìpi - Dialogo di realpolitik",
-    "Gianluca Galimberti",
-    "2024-09-18",
-    10
-   ],
-   [
-    "1532912012",
-    "33 'PICCOLE' STORIE DI DESIGN",
-    "Luciano Galimberti",
-    "2021-05-14",
-    33
-   ],
-   [
-    "1546172053",
-    "solo i fatti con j jonah jameson spider-man miles morales ita",
-    "samuele galimberti",
-    "2020-12-23",
-    4
-   ],
-   [
-    "1539330921",
-    "AntoCast",
-    "Antonio Galimberti",
-    "2020-10-28",
-    2
-   ],
-   [
-    "1470006669",
-    "Straniero a Chilometro Zero",
-    "Giulia Galimberti",
-    "2019-07-01",
-    5
-   ],
-   [
-    "1671457067",
-    "Las Reglas de Oro del Diseño Interior",
-    "Ileana Galimberti",
-    "2023-12-30",
-    17
-   ],
-   [
-    "1546194731",
-    "Samuthecast",
-    "Samuele Galimberti",
-    "2020-12-23",
-    1
-   ],
-   [
-    "6826573879",
-    "Peak-OK Radio  Podcast",
-    "Ferrara-Galimberti-Saporiti",
-    "2026-10-29",
-    7
-   ]
-  ],
-  "Saudino": [
-   [
-    "716679011",
-    "Il Volo del Mattino",
-    "Radio Deejay",
-    "2026-12-17",
-    2000
-   ],
-   [
-    "1439844570",
-    "Storia d'Italia",
-    "Marco Cappelli",
-    "2026-12-14",
-    264
-   ],
-   [
-    "1661637004",
-    "PoretCast di Giacomo Poretti",
-    "Corax",
-    "2026-12-14",
-    215
-   ],
-   [
-    "1575895459",
-    "pordenonelegge.it - festa del libro e della libertà",
-    "Fondazione Pordenonelegge.it",
-    "2026-02-12",
-    1115
-   ],
-   [
-    "1776183987",
-    "dibattitini",
-    "Muschio Selvaggio",
-    "2026-12-07",
-    42
-   ],
-   [
-    "1505855917",
-    "Rinascimento Culturale Podcast",
-    "Rinascimento Culturale",
-    "2026-09-25",
-    41
-   ],
-   [
-    "1778705091",
-    "Sentire le Voci - La Festa del Podcast",
-    "usmaradio",
-    "2026-11-30",
-    37
-   ],
-   [
-    "1711012571",
-    "Miti da sfatare",
-    "OnePodcast",
-    "2026-12-16",
-    954
-   ],
-   [
-    "6832985510",
-    "INperfetti Podcast",
-    "Matteo Testagrossa",
-    "2026-12-09",
-    14
-   ],
-   [
-    "6799738075",
-    "Audiobooks Create Emotional Storytelling Experiences Listeners Genuinely Connect With and Remember",
-    "Sound Stories",
-    "2026-03-26",
-    1372
-   ]
-  ],
-  "Tlon": [
-   [
-    "1545443021",
-    "Tlon - Il podcast",
-    "Tlon",
-    "2025-06-24",
-    264
-   ],
-   [
-    "1562434196",
-    "Tlön",
-    "roro",
-    "2021-04-22",
-    2
-   ],
-   [
-    "1800550380",
-    "Altruismo Eficaz",
-    "Tlön",
-    "2026-12-09",
-    198
-   ],
-   [
-    "1800580128",
-    "Altruismo Eficaz",
-    "Tlön",
-    "2026-12-08",
-    198
-   ]
-  ],
-  "cinema serie tv": [
-   [
-    "1696444430",
-    "Super Otto - Cinema, serie tv e cultura pop",
-    "CiakClub",
-    "2026-10-14",
-    43
-   ],
-   [
-    "1541400494",
-    "Yugen (cinema, serie tv, libri, fumetti, musica, giochi, film)",
-    "Claudio Garioni",
-    "2026-11-19",
-    145
-   ],
-   [
-    "1574968951",
-    "Il Brutto Il Cattivo - Cinema e serie tv: il meglio ma soprattutto il peggio",
-    "Il Brutto Il Cattivo",
-    "2026-12-07",
-    284
-   ],
-   [
-    "1565727495",
-    "Il Brutto Il Cattivo - Cinema e serie tv: il meglio ma soprattutto il peggio",
-    "Il Brutto Il Cattivo",
-    "2026-12-07",
-    284
-   ],
-   [
-    "1722071746",
-    "Retro '90 - videogames, cinema e serie tv per i nostalgici degli anni 90",
-    "4News.it",
-    "2024-02-24",
-    10
-   ],
-   [
-    "1620797283",
-    "Alfred - Cinema e Serie Tv",
-    "Alfred - Cinema e Serie Tv",
-    "2022-05-12",
-    33
-   ],
-   [
-    "1559701168",
-    "Alfred - Cinema e Serie Tv",
-    "Alfred - Cinema e Serie Tv",
-    "2022-05-12",
-    33
-   ],
-   [
-    "1481767293",
-    "CHIWI - Cinema e Serie TV",
-    "CHIWI",
-    "2023-06-05",
-    217
-   ],
-   [
-    "1570825148",
-    "Picture in Picture: come svoltare la serata parlando di cinema e serie tv con cognizione di causa",
-    "Cristian Micheletti",
-    "2021-11-04",
-    15
-   ],
-   [
-    "1435481214",
-    "Pilot TV",
-    "Empire Magazine",
-    "2026-12-14",
-    578
-   ]
-  ],
-  "Cachemire podcast": [
-   [
-    "1434243021",
-    "Tintoria",
-    "OnePodcast - The Comedy Club",
-    "2026-12-11",
-    483
-   ],
-   [
-    "1495854773",
-    "Muschio Selvaggio",
-    "Unknown",
-    "2024-12-02",
-    174
-   ],
-   [
-    "1660897803",
-    "Escuela de Shivaismo de Cachemira. Tantra No Dual.",
-    "Mar Delgado y Jota Jota Quesada",
-    "2026-11-26",
-    202
-   ],
-   [
-    "1572626928",
-    "Escuela de Shivaismo de Cachemira. Tantra No Dual.",
-    "Mar Delgado y Jota Jota Quesada",
-    "2026-11-26",
-    202
-   ],
-   [
-    "1612477168",
-    "Appunti - il mondo di Domani",
-    "Stefano Feltri - Editoriale Domani",
-    "2022-12-22",
-    108
-   ],
-   [
-    "1544521916",
-    "Cose Molto Umane di Gianpiero Kesten",
-    "Gianpiero Kesten - Vois",
-    "2026-12-16",
-    2001
-   ],
-   [
-    "1617960393",
-    "Altrimenti ci streammiamo",
-    "Cosmo e Vink | Un podcast (diverso) sul cinema",
-    "2022-03-17",
-    13
-   ],
-   [
-    "1720157369",
-    "Podcast Radio Châtel RTL2 / La Yaute en scène",
-    "Radio Châtel",
-    "2026-03-31",
-    25
-   ]
-  ],
-  "Foo Fighters": [
-   [
-    "1896749271",
-    "Foo Fighters - Biografia Relâmpago",
-    "Inception Point AI",
-    "2026-05-07",
-    2
-   ],
-   [
-    "1896749465",
-    "Foo Fighters - Flash Biográfico",
-    "Inception Point AI",
-    "2026-05-09",
-    1
-   ],
-   [
-    "1505097928",
-    "Best of Foo: A Foo Fighters Odyssey",
-    "Total Immersion",
-    "2023-06-24",
-    38
-   ],
-   [
-    "1553209625",
-    "Foo Fighters podcast",
-    "Joshuah Barlow",
-    "2021-01-14",
-    2
-   ],
-   [
-    "1808897110",
-    "Foos Files: A Foo Fighters Podcast",
-    "Harrison Media",
-    "2026-12-09",
-    90
-   ]
-  ],
-  "Pearl Jam": [
-   [
-    "1653136859",
-    "Pearl Jam dalla A alla Z",
-    "pearljamonline.it",
-    "2023-02-03",
-    21
-   ],
-   [
-    "1386155203",
-    "Dead Rock Stars",
-    "Mick Wall, Joel McIver and 7digital.",
-    "2020-10-20",
-    25
-   ],
-   [
-    "1808631288",
-    "Pearl Jam dalla A alla Z: Episodi Extra",
-    "pearljamonline.it",
-    "2026-09-28",
-    37
-   ],
-   [
-    "1527615779",
-    "The Pearl Jam Stories",
-    "The Pearl Jam Stories",
-    "2020-08-13",
-    1
-   ],
-   [
-    "1550695378",
-    "PJ Black Circle : A Pearl Jam Fan Podcast",
-    "Nino & Wes",
-    "2023-03-25",
-    26
-   ],
-   [
-    "1278014040",
-    "Single Podcast Theory - A Pearl Jam Podcast",
-    "Brad Lyons and Brad Blazek",
-    "2022-02-02",
-    165
-   ],
-   [
-    "1435677788",
-    "Live On 4 Legs: Pearl Jam Podcast",
-    "Randy Sobel & Javier Hervas",
-    "2026-12-16",
-    476
-   ],
-   [
-    "1634891342",
-    "GT’S PEARL JAM PODCAST",
-    "Grant Troutman",
-    "2023-11-23",
-    20
-   ],
-   [
-    "1446247896",
-    "Broadly Specific",
-    "GodOfPearlJam",
-    "2018-12-23",
-    2
-   ],
-   [
-    "1560534859",
-    "PJ TO FLY PODCAST",
-    "Pearl Jam To Fly",
-    "2021-11-02",
-    4
-   ]
-  ],
-  "Nirvana": [
-   [
-    "1017103666",
-    "Insight Hour with Joseph Goldstein",
-    "Be Here Now Network",
-    "2026-10-29",
-    270
-   ],
-   [
-    "1813346191",
-    "MATE e NIRVANA LOW COST",
-    "Tiziano Sorbellini",
-    "2026-12-14",
-    52
-   ],
-   [
-    "1804234810",
-    "Nirvana - Live On Air (1987)",
-    "Nirvana - Live On Air",
-    "2025-03-25",
-    1
-   ],
-   [
-    "1533203742",
-    "Nirvana Vibes",
-    "Nirvana",
-    "2022-06-16",
-    2
-   ],
-   [
-    "1639234379",
-    "An Evening with Nirvana",
-    "Nirvana",
-    "2023-04-07",
-    41
-   ],
-   [
-    "1487170617",
-    "Data Driven Nirvana",
-    "Data Driven Nirvana Podcast",
-    "2020-09-09",
-    8
-   ],
-   [
-    "1623905234",
-    "Phantom Nirvana: A Dungeons & Dragons Podcast",
-    "Phantom Nirvana",
-    "2025-10-02",
-    31
-   ],
-   [
-    "1561736729",
-    "Nirvana Chaudhary: Making It Bigger & Araaya’s Fables",
-    "Nirvana Chaudhary",
-    "2023-07-21",
-    56
-   ],
-   [
-    "1714757373",
-    "Nature Nirvana Pod",
-    "Nature Nirvana Pod",
-    "2025-10-25",
-    13
-   ],
-   [
-    "418761175",
-    "Nirvana Recordings Podcast with Rob Mirage",
-    "Nirvana Recordings Podcast with Rob Mirage",
-    "2012-10-02",
-    2
-   ]
-  ],
-  "Lazio Roma derby storia": [
-   [
-    "1676442211",
-    "Il Mio Canto Libero On Air",
-    "Radio Roma Sound 90 FM",
-    "2026-12-15",
-    805
-   ],
-   [
-    "1533663158",
-    "Dax Project - I miei podcast",
-    "Dax Project",
-    "2026-10-10",
-    233
-   ],
-   [
-    "1462637180",
-    "Passione Inter",
-    "Passione Inter",
-    "2026-12-16",
-    1042
-   ],
-   [
-    "1681371431",
-    "Roma è Biancoceleste",
-    "Redazione Lazio Live TV",
-    "2024-03-29",
-    31
-   ],
-   [
-    "1659437752",
-    "Ieri&Oggi - Radio Bianconera",
-    "Radio Bianconera",
-    "2026-12-16",
-    20
-   ],
-   [
-    "1642995670",
-    "Back To Rock",
-    "Back to Rock",
-    "2022-12-01",
-    8
-   ],
-   [
-    "1559065671",
-    "Salvatore racconta",
-    "Salvatore Greco",
-    "2026-12-05",
-    288
-   ],
-   [
-    "1628116004",
-    "AS Roma Podcast",
-    "AS Roma",
-    "2026-05-28",
-    989
-   ],
-   [
-    "1676613819",
-    "Gli Inascoltabili",
-    "Radio Roma Sound 90 FM",
-    "2026-12-16",
-    881
-   ],
-   [
-    "1790322149",
-    "La Voce di Ale & Sandro",
-    "Ale e Sandro",
-    "2026-03-11",
-    61
-   ]
-  ]
- }
+ "classifica": "ok (100)"
 }
