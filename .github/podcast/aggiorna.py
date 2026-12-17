@@ -48,7 +48,7 @@ TIENI_GIORNI = 60          # usciti dalla classifica: li aggiorno ancora per 60 
 NS_IT = '{http://www.itunes.com/dtds/podcast-1.0.dtd}'
 NS_CONTENT = '{http://purl.org/rss/1.0/modules/content/}'
 ID_OK = re.compile(r'^[a-z0-9]{1,40}$')
-VERSIONE = 2                # cambia quando cambia il modo di leggere i feed: al giro dopo li rilegge tutti per intero
+VERSIONE = 3                # cambia quando cambia il modo di leggere i feed: al giro dopo li rilegge tutti per intero
 
 
 def log(*a):
@@ -191,8 +191,11 @@ PROVA = re.compile(r"(?i)(per intero|versione (?:integrale|completa)|puntata com
                    r"|vuoi ascoltar\w*[^.]{0,80}abbona|per ascoltar\w*[^.]{0,60}abbona|abbona\w*[^.]{0,60}per ascoltar)")
 
 
+ABBONA = re.compile(r'(?i)abbona')
+
+
 def anteprima(desc, dur):
-    return 0 < dur < 900 and bool(PROVA.search(desc or ''))
+    return 0 < dur < 900 and bool(PROVA.search(desc or '')) and bool(ABBONA.search(desc or ''))
 
 
 def norm(s):

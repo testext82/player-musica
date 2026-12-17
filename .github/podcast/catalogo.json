@@ -27,12 +27,15 @@
     { "id": "primapagina", "nome": "Prima Pagina", "cat": "att", "rai": "primapagina" },
     { "id": "radio3mondo", "nome": "Radio3 Mondo", "cat": "att", "rai": "radio3mondo" },
     { "id": "radioanchio", "nome": "Radio anch'io", "cat": "att", "rai": "radioanchio" },
+    { "id": "altriorienti", "nome": "Altri Orienti", "cat": "att", "apple": "1648645980" },
 
     { "id": "focuseco", "nome": "Focus economia", "cat": "eco", "apple": "291685321" },
     { "id": "marketmover", "nome": "Market Mover", "cat": "eco", "apple": "1540796758" },
     { "id": "thebull", "nome": "The Bull", "cat": "eco", "apple": "1692088632" },
     { "id": "blackbox", "nome": "Black Box", "cat": "eco", "apple": "1648334875" },
     { "id": "storiebrand", "nome": "Storie di Brand", "cat": "eco", "apple": "1483404084" },
+    { "id": "duedidenari", "nome": "Due di denari", "cat": "eco", "apple": "1278866964" },
+    { "id": "montemagno", "nome": "Marco Montemagno · Il Podcast", "cat": "eco", "apple": "1214715973" },
 
     { "id": "barbero", "nome": "Il podcast di Alessandro Barbero", "cat": "sto", "apple": "1501956064" },
     { "id": "wikiradio", "nome": "Wikiradio", "cat": "sto", "rai": "wikiradio" },
@@ -41,6 +44,7 @@
     { "id": "calciostoria", "nome": "Il Calcio e la Storia", "cat": "sto", "apple": "1771308908" },
     { "id": "cennistorici", "nome": "Cenni storici per fare lo splendido", "cat": "sto", "apple": "1756062803" },
     { "id": "maradona", "nome": "Maradona, una storia politica", "cat": "sto", "apple": "1795670148" },
+    { "id": "storiaditalia", "nome": "Storia d'Italia", "cat": "sto", "apple": "1439844570" },
 
     { "id": "indagini", "nome": "Indagini", "cat": "cro", "apple": "1616476688" },
     { "id": "elisa", "nome": "Elisa True Crime", "cat": "cro", "apple": "1628126740" },
@@ -55,13 +59,21 @@
     { "id": "sportiva", "nome": "Radio Sportiva", "cat": "spo", "apple": "6785390300" },
     { "id": "tutticonv", "nome": "Tutti convocati", "cat": "spo", "apple": "560454583" },
     { "id": "tuttoilcalcio", "nome": "Tutto il calcio minuto per minuto", "cat": "spo", "rai": "tuttoilcalciominutoperminuto" },
+    { "id": "pittalk", "nome": "Pit Talk · Formula 1", "cat": "spo", "apple": "975007302" },
 
     { "id": "salida", "nome": "Salida Lavolpiana", "cat": "roma", "apple": "1546578421" },
     { "id": "manamana", "nome": "Manà Manà Sport Roma", "cat": "roma", "apple": "1760775015" },
     { "id": "decore", "nome": "De Core", "cat": "roma", "apple": "1694669718" },
+    { "id": "teleradiostereo", "nome": "TeleRadioStereo 92.7", "cat": "roma", "apple": "1559486979" },
+    { "id": "viecce", "nome": "VIECCE! La vita nei quartieri di Roma", "cat": "roma", "apple": "1739857114" },
 
     { "id": "alfabetorock", "nome": "L'Alfabeto del Rock", "cat": "mus", "apple": "1506279896" },
     { "id": "lezionimusica", "nome": "Lezioni di musica", "cat": "mus", "rai": "lezionidimusica" },
+    { "id": "hardigor", "nome": "Hardigor", "cat": "mus", "apple": "1771406845" },
+    { "id": "pjaz", "nome": "Pearl Jam dalla A alla Z", "cat": "mus", "apple": "1653136859" },
+    { "id": "pjazextra", "nome": "Pearl Jam dalla A alla Z · Episodi extra", "cat": "mus", "apple": "1808631288" },
+    { "id": "pezzi", "nome": "Pezzi: dentro la musica", "cat": "mus", "apple": "1713365239" },
+    { "id": "rockordust", "nome": "Rock or Dust", "cat": "mus", "apple": "1873791450" },
 
     { "id": "r3scienza", "nome": "Radio3 Scienza", "cat": "sci", "rai": "radio3scienza" },
     { "id": "scientificast", "nome": "Scientificast", "cat": "sci", "apple": "465501415" },
@@ -69,8 +81,14 @@
     { "id": "geopop", "nome": "Geopop", "cat": "sci", "apple": "1695901195" },
     { "id": "maperche", "nome": "Ma perché?", "cat": "sci", "apple": "1666594164" },
     { "id": "mitidasfatare", "nome": "Miti da sfatare", "cat": "sci", "apple": "1711012571" },
+    { "id": "digitalia", "nome": "Digitalia", "cat": "sci", "apple": "313971769" },
+    { "id": "dataknightmare", "nome": "DataKnightmare", "cat": "sci", "apple": "1163697417" },
+    { "id": "pillolebit", "nome": "Pillole di Bit", "cat": "sci", "apple": "993444130" },
+    { "id": "astrosemplice", "nome": "Astronomia Semplice", "cat": "sci", "apple": "1506717280" },
 
     { "id": "cosemoltoumane", "nome": "Cose Molto Umane", "cat": "idee", "apple": "1544521916" },
+    { "id": "dailycogito", "nome": "Daily Cogito", "cat": "idee", "apple": "1435289295" },
+    { "id": "psinel", "nome": "Il Podcast di PsiNel", "cat": "idee", "apple": "788141885" },
 
     { "id": "adaltavoce", "nome": "Ad alta voce", "cat": "cul", "rai": "adaltavoce" },
     { "id": "fahrenheit", "nome": "Fahrenheit", "cat": "cul", "rai": "fahrenheit" },
@@ -78,6 +96,7 @@
     { "id": "tuttalacitta", "nome": "Tutta la città ne parla", "cat": "cul", "rai": "tuttalacittaneparla" },
     { "id": "hollywoodparty", "nome": "Hollywood Party", "cat": "cul", "rai": "hollywoodparty" },
     { "id": "parlarneamici", "nome": "Parlarne tra amici", "cat": "cul", "apple": "1800430064" },
+    { "id": "bruttocattivo", "nome": "Il Brutto Il Cattivo", "cat": "cul", "apple": "1574968951" },
 
     { "id": "nonhanno", "nome": "Non hanno un amico", "cat": "int", "apple": "1642167995" },
     { "id": "zoo105", "nome": "Lo Zoo di 105", "cat": "int", "apple": "1591647170" },
@@ -90,8 +109,7 @@
     { "id": "onemoretime", "nome": "ONE MORE TIME", "cat": "int", "apple": "1537557135" },
     { "id": "pecora", "nome": "Un giorno da pecora", "cat": "int", "rai": "ungiornodapecora" },
     { "id": "ruggito", "nome": "Il ruggito del coniglio", "cat": "int", "rai": "ilruggitodelconiglio" },
-    { "id": "caterpillar", "nome": "Caterpillar", "cat": "int", "rai": "caterpillar" },
-    { "id": "pennicanza", "nome": "La Pennicanza", "cat": "int", "rai": "lapennicanza" }
-  ],
-  "esplora": ["Altri Orienti Pieranni", "Corriere Daily", "Mix24 Minoli", "Due di denari", "Lezioni di storia Laterza", "Storia d'Italia podcast", "Veleno Trincia", "Polvere Chora", "Federico Buffa", "Cronache di spogliatoio", "Formula 1 podcast", "tennis podcast", "VIECCE Roma", "Roma Felix Avvenire", "Forza Roma", "TeleRadioStereo", "Rock Bazar Cotto", "Hardigor", "Pink Floyd", "grunge", "Guaitamacchi", "Rolling Stone Italia", "Virgin Radio", "storie del rock", "Digitalia", "DataKnightmare", "Barbascura", "astronomia", "Pillole di Bit", "Daily Cogito", "PsiNel", "Galimberti", "Saudino", "Tlon", "cinema serie tv", "Cachemire podcast", "Foo Fighters", "Pearl Jam", "Nirvana", "Lazio Roma derby storia"]
+    { "id": "pennicanza", "nome": "La Pennicanza", "cat": "int", "rai": "lapennicanza" },
+    { "id": "volomattino", "nome": "Il Volo del Mattino", "cat": "int", "apple": "716679011" }
+  ]
 }
