@@ -1,0 +1,51 @@
+{
+  "nota": "Elenco dei podcast scelti per Basalto. Per ognuno: apple (numero su Apple Podcasts, da cui si ricava il feed), oppure rai (nome del programma su RaiPlay Sound), oppure feed (indirizzo del feed). Senza nessuno dei tre lo script lo cerca su Apple con «cerca» e «autore» e scrive i candidati in podcast/stato.json.",
+  "categorie": [
+    ["att", "Attualità"],
+    ["sto", "Storia"],
+    ["cro", "Cronaca nera"],
+    ["spo", "Sport"],
+    ["roma", "Roma"],
+    ["mus", "Musica rock"],
+    ["sci", "Scienza e tecnologia"],
+    ["cul", "Libri e cultura"],
+    ["int", "Intrattenimento"]
+  ],
+  "podcast": [
+    { "id": "start", "nome": "Start", "cat": "att", "cerca": "Start Sole 24 Ore", "autore": "24 Ore" },
+    { "id": "ilmondo", "nome": "Il Mondo", "cat": "att", "cerca": "Il Mondo Internazionale", "autore": "Internazionale" },
+    { "id": "stories", "nome": "Stories", "cat": "att", "cerca": "Stories Cecilia Sala", "autore": "Chora" },
+    { "id": "fuoridaqui", "nome": "Fuori da qui", "cat": "att", "cerca": "Fuori da qui Pieranni", "autore": "Chora" },
+    { "id": "zanzara", "nome": "La Zanzara", "cat": "att", "cerca": "La Zanzara Radio 24", "autore": "24" },
+
+    { "id": "barbero", "nome": "Il podcast di Alessandro Barbero", "cat": "sto", "cerca": "Alessandro Barbero lezioni conferenze", "autore": "" },
+    { "id": "wikiradio", "nome": "Wikiradio", "cat": "sto", "rai": "wikiradio" },
+    { "id": "chiedilo", "nome": "Chiedilo alla Storia", "cat": "sto", "cerca": "Chiedilo alla Storia", "autore": "Intesa" },
+    { "id": "exvoto", "nome": "Ex Voto", "cat": "sto", "cerca": "Ex Voto Damilano", "autore": "Chora" },
+    { "id": "calciostoria", "nome": "Il Calcio e la Storia", "cat": "sto", "cerca": "Il Calcio e la Storia", "autore": "" },
+
+    { "id": "indagini", "nome": "Indagini", "cat": "cro", "cerca": "Indagini Stefano Nazzi", "autore": "Post" },
+    { "id": "elisa", "nome": "Elisa True Crime", "cat": "cro", "cerca": "Elisa True Crime", "autore": "" },
+    { "id": "demoni", "nome": "Demoni urbani", "cat": "cro", "cerca": "Demoni Urbani Migliaccio", "autore": "" },
+
+    { "id": "riserva", "nome": "La Riserva", "cat": "spo", "cerca": "La Riserva Fenomeno", "autore": "Fenomeno" },
+    { "id": "sportiva", "nome": "Radio Sportiva", "cat": "spo", "cerca": "Radio Sportiva", "autore": "Sportiva" },
+
+    { "id": "asroma", "nome": "Podcast ufficiale dell'AS Roma", "cat": "roma", "cerca": "AS Roma podcast ufficiale", "autore": "AS Roma" },
+    { "id": "salida", "nome": "Salida Lavolpiana", "cat": "roma", "cerca": "Salida Lavolpiana", "autore": "" },
+    { "id": "romatel", "nome": "La Roma al telefono", "cat": "roma", "cerca": "La Roma al telefono", "autore": "" },
+
+    { "id": "alfabetorock", "nome": "L'Alfabeto del Rock", "cat": "mus", "cerca": "Alfabeto del Rock", "autore": "" },
+    { "id": "parolesuoni", "nome": "Parole e suoni", "cat": "mus", "cerca": "Parole e suoni podcast rock", "autore": "" },
+
+    { "id": "r3scienza", "nome": "Radio3 Scienza", "cat": "sci", "rai": "radio3scienza" },
+    { "id": "scientificast", "nome": "Scientificast", "cat": "sci", "cerca": "Scientificast", "autore": "" },
+    { "id": "disinformatico", "nome": "Il Disinformatico", "cat": "sci", "cerca": "Il Disinformatico Attivissimo", "autore": "" },
+
+    { "id": "adaltavoce", "nome": "Ad alta voce", "cat": "cul", "rai": "adaltavoce" },
+    { "id": "fahrenheit", "nome": "Fahrenheit", "cat": "cul", "rai": "fahrenheit" },
+
+    { "id": "nonhanno", "nome": "Non hanno un amico", "cat": "int", "cerca": "Non hanno un amico Bizzarri", "autore": "Chora" },
+    { "id": "muschio", "nome": "Muschio Selvaggio", "cat": "int", "cerca": "Muschio Selvaggio", "autore": "" }
+  ]
+}
