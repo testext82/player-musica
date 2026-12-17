@@ -1,0 +1,886 @@
+{
+ "feeds": {
+  "a127782776": {
+   "fonte": "apple:127782776",
+   "feed": "https://www.omnycontent.com/d/playlist/60311b15-274a-4e3f-8ba9-ac3000834f37/00f0707e-6a46-450e-9c24-ae3d00a6db96/7547296f-de34-47c8-817f-ae3d00a6db9f/podcast.rss",
+   "apple": "127782776",
+   "visto": "2026-12-17",
+   "etag": "W/\"230acd503da582dd284548c50a4cf9c2d1d8fd9b\"",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-17"
+  },
+  "a135067274": {
+   "fonte": "apple:135067274",
+   "feed": "https://podcasts.files.bbci.co.uk/p02nq0gn.rss",
+   "apple": "135067274",
+   "visto": "2026-12-17",
+   "etag": "\"2c68e17a69e5484db6e389d917813e95\"",
+   "lm": "Thu, 17 Dec 2026 05:54:20 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-17"
+  },
+  "a1434243021": {
+   "fonte": "apple:1434243021",
+   "feed": "https://feeds.megaphone.fm/AMCS7780999547",
+   "apple": "1434243021",
+   "visto": "2026-12-17",
+   "lm": "Fri, 11 Dec 2026 04:00:00 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-11"
+  },
+  "a1483404084": {
+   "fonte": "apple:1483404084",
+   "feed": "https://feeds.megaphone.fm/storiedibrand",
+   "apple": "1483404084",
+   "visto": "2026-12-17",
+   "lm": "Wed, 18 Nov 2026 21:46:28 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-11-18"
+  },
+  "a1501956064": {
+   "fonte": "apple:1501956064",
+   "feed": "https://www.spreaker.com/show/4255213/episodes/feed",
+   "apple": "1501956064",
+   "visto": "2026-12-17",
+   "etag": "W/\"22cb7d0c96b639bad33d30f1402f82d7\"",
+   "lm": "Thu, 03 Dec 2026 10:01:00 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-07-19"
+  },
+  "a1511482217": {
+   "fonte": "apple:1511482217",
+   "feed": "https://feeds.megaphone.fm/RCS3221705137",
+   "apple": "1511482217",
+   "visto": "2026-12-17",
+   "lm": "Wed, 16 Dec 2026 21:46:15 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-16"
+  },
+  "a1522058082": {
+   "fonte": "apple:1522058082",
+   "feed": "https://www.spreaker.com/show/4487282/episodes/feed",
+   "apple": "1522058082",
+   "visto": "2026-12-17",
+   "etag": "W/\"a31481b2c8814fe85115e92e44e42223\"",
+   "lm": "Thu, 17 Dec 2026 07:01:11 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-16"
+  },
+  "a1523673044": {
+   "fonte": "apple:1523673044",
+   "feed": "https://feeds.megaphone.fm/CSRL6075351570",
+   "apple": "1523673044",
+   "visto": "2026-12-17",
+   "lm": "Sun, 13 Dec 2026 16:00:00 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-13"
+  },
+  "a1537557135": {
+   "fonte": "apple:1537557135",
+   "feed": "https://www.omnycontent.com/d/playlist/60311b15-274a-4e3f-8ba9-ac3000834f37/343b8072-a5b0-41bf-b035-af1c0103f5f9/92cb2f9a-c2cd-42dc-990a-af1c0103f610/podcast.rss",
+   "apple": "1537557135",
+   "visto": "2026-12-17",
+   "etag": "W/\"41f8e6d9df5c1a1fda6149cfb564afedc35d8e28\"",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-10"
+  },
+  "a1540796758": {
+   "fonte": "apple:1540796758",
+   "feed": "https://feeds.megaphone.fm/ISOS1907906070",
+   "apple": "1540796758",
+   "visto": "2026-12-17",
+   "lm": "Thu, 17 Dec 2026 00:43:03 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-17",
+   "prove": 3
+  },
+  "a1544521916": {
+   "fonte": "apple:1544521916",
+   "feed": "https://feeds.megaphone.fm/cosemoltoumane",
+   "apple": "1544521916",
+   "visto": "2026-12-17",
+   "lm": "Wed, 16 Dec 2026 23:00:00 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-16"
+  },
+  "a1546749645": {
+   "fonte": "apple:1546749645",
+   "feed": "https://feeds.megaphone.fm/ISM3660516866",
+   "apple": "1546749645",
+   "visto": "2026-12-17",
+   "lm": "Tue, 15 Dec 2026 15:00:00 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-15"
+  },
+  "a1568493219": {
+   "fonte": "apple:1568493219",
+   "feed": "https://feeds.megaphone.fm/FRANCD9181985431",
+   "apple": "1568493219",
+   "visto": "2026-12-17",
+   "lm": "Sun, 13 Dec 2026 12:45:00 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-13"
+  },
+  "a1590831722": {
+   "fonte": "apple:1590831722",
+   "feed": "https://feeds.megaphone.fm/brandy",
+   "apple": "1590831722",
+   "visto": "2026-12-17",
+   "lm": "Thu, 17 Dec 2026 11:40:38 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-17",
+   "prove": 1
+  },
+  "a1591647170": {
+   "fonte": "apple:1591647170",
+   "feed": "https://feeds.megaphone.fm/lozoodi105",
+   "apple": "1591647170",
+   "visto": "2026-12-17",
+   "lm": "Wed, 16 Dec 2026 16:19:54 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-16"
+  },
+  "a1605369639": {
+   "fonte": "apple:1605369639",
+   "feed": "https://www.omnycontent.com/d/playlist/60311b15-274a-4e3f-8ba9-ac3000834f37/2a18ba1c-489d-4aa0-ba47-ae3d009f0571/d040552e-a61e-4085-abe5-ae3d009f0589/podcast.rss",
+   "apple": "1605369639",
+   "visto": "2026-12-17",
+   "etag": "W/\"fd6adf7b4ef1ac7837aedf859e320a1246f7e416\"",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-17"
+  },
+  "a1626183517": {
+   "fonte": "apple:1626183517",
+   "feed": "https://feeds.megaphone.fm/crimeinvestigation",
+   "apple": "1626183517",
+   "visto": "2026-12-17",
+   "lm": "Thu, 17 Dec 2026 03:00:00 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-17"
+  },
+  "a1648334875": {
+   "fonte": "apple:1648334875",
+   "feed": "https://feeds.megaphone.fm/BCS7148028594",
+   "apple": "1648334875",
+   "visto": "2026-12-17",
+   "lm": "Thu, 17 Dec 2026 07:12:42 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-17"
+  },
+  "a1649904820": {
+   "fonte": "apple:1649904820",
+   "feed": "https://feeds.megaphone.fm/BSMT6291075949",
+   "apple": "1649904820",
+   "visto": "2026-12-17",
+   "lm": "Thu, 17 Dec 2026 12:10:24 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-17"
+  },
+  "a1661637004": {
+   "fonte": "apple:1661637004",
+   "feed": "https://feeds.megaphone.fm/CSRL4651102462",
+   "apple": "1661637004",
+   "visto": "2026-12-17",
+   "lm": "Wed, 16 Dec 2026 17:00:00 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-16"
+  },
+  "a1666594164": {
+   "fonte": "apple:1666594164",
+   "feed": "https://www.omnycontent.com/d/playlist/60311b15-274a-4e3f-8ba9-ac3000834f37/3fbddd6a-ef2f-494d-bdc7-af8f00f3c16f/73175d2f-b9a3-4deb-ba0d-af8f00f3c178/podcast.rss",
+   "apple": "1666594164",
+   "visto": "2026-12-17",
+   "etag": "W/\"1443bd9a76d062bbb5e8bf061c5d9aadca53e3ca\"",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-17"
+  },
+  "a1667941272": {
+   "fonte": "apple:1667941272",
+   "feed": "https://www.spreaker.com/show/5773405/episodes/feed",
+   "apple": "1667941272",
+   "visto": "2026-12-17",
+   "etag": "W/\"9bbcc32dc0d6815e8ec174baef64ac9c\"",
+   "lm": "Thu, 17 Dec 2026 04:55:47 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-17",
+   "prove": 71
+  },
+  "a1692088632": {
+   "fonte": "apple:1692088632",
+   "feed": "https://feeds.megaphone.fm/RICCARDOSPADA2271908995",
+   "apple": "1692088632",
+   "visto": "2026-12-17",
+   "lm": "Thu, 17 Dec 2026 05:30:00 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-17"
+  },
+  "a1694669718": {
+   "fonte": "apple:1694669718",
+   "feed": "https://feeds.megaphone.fm/decorepodcast",
+   "apple": "1694669718",
+   "visto": "2026-12-17",
+   "lm": "Thu, 17 Dec 2026 05:30:00 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-17"
+  },
+  "a1695901195": {
+   "fonte": "apple:1695901195",
+   "feed": "https://feeds.megaphone.fm/CPS2408869581",
+   "apple": "1695901195",
+   "visto": "2026-12-17",
+   "lm": "Wed, 16 Dec 2026 06:00:00 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-16",
+   "prove": 5
+  },
+  "a1705847056": {
+   "fonte": "apple:1705847056",
+   "feed": "https://feeds.megaphone.fm/GLT8247080596",
+   "apple": "1705847056",
+   "visto": "2026-12-17",
+   "lm": "Thu, 17 Dec 2026 00:15:00 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-17",
+   "prove": 104
+  },
+  "a1708281258": {
+   "fonte": "apple:1708281258",
+   "feed": "https://feeds.megaphone.fm/naqp",
+   "apple": "1708281258",
+   "visto": "2026-12-17",
+   "lm": "Wed, 16 Dec 2026 23:00:00 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-16"
+  },
+  "a1711012571": {
+   "fonte": "apple:1711012571",
+   "feed": "https://www.omnycontent.com/d/playlist/60311b15-274a-4e3f-8ba9-ac3000834f37/79898bd7-e2b3-461d-ac48-b08c00647ce3/b231fed3-1e9e-4280-b585-b08c00647d45/podcast.rss",
+   "apple": "1711012571",
+   "visto": "2026-12-17",
+   "etag": "W/\"2689d7a8fe4e57fb755cfc1cc1ddb78cae2c1c4a\"",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-16"
+  },
+  "a1722421308": {
+   "fonte": "apple:1722421308",
+   "feed": "https://feeds.megaphone.fm/AMCS8330722251",
+   "apple": "1722421308",
+   "visto": "2026-12-17",
+   "lm": "Thu, 10 Dec 2026 03:41:19 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-09"
+  },
+  "a1756062803": {
+   "fonte": "apple:1756062803",
+   "feed": "https://www.omnycontent.com/d/playlist/60311b15-274a-4e3f-8ba9-ac3000834f37/73cf63ba-3e89-4257-971e-b1a40105abd8/e1fed94e-ef28-48ef-bfbb-b1a40105ac11/podcast.rss",
+   "apple": "1756062803",
+   "visto": "2026-12-17",
+   "etag": "W/\"c20d4129cc3dc78ed6d49119273f76a38107cc25\"",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-17",
+   "prove": 2
+  },
+  "a1775666184": {
+   "fonte": "apple:1775666184",
+   "feed": "https://feeds.megaphone.fm/BCS5151209180",
+   "apple": "1775666184",
+   "visto": "2026-12-17",
+   "lm": "Thu, 17 Dec 2026 06:00:00 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-17"
+  },
+  "a1781213268": {
+   "fonte": "apple:1781213268",
+   "feed": "https://feeds.megaphone.fm/SONY4300078217",
+   "apple": "1781213268",
+   "visto": "2026-12-17",
+   "lm": "Mon, 14 Dec 2026 16:42:27 GMT",
+   "esito": "ok",
+   "eps": 99,
+   "ultimo": "2026-12-14",
+   "prove": 9
+  },
+  "a1795670148": {
+   "fonte": "apple:1795670148",
+   "feed": "https://feeds.megaphone.fm/BCS5917680046",
+   "apple": "1795670148",
+   "visto": "2026-12-17",
+   "lm": "Wed, 16 Dec 2026 00:00:00 GMT",
+   "esito": "ok",
+   "eps": 58,
+   "ultimo": "2026-12-16"
+  },
+  "a1797866685": {
+   "fonte": "apple:1797866685",
+   "feed": "https://feeds.megaphone.fm/BCS7205693947",
+   "apple": "1797866685",
+   "visto": "2026-12-17",
+   "lm": "Thu, 17 Dec 2026 09:22:53 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-17",
+   "prove": 3
+  },
+  "a1800430064": {
+   "fonte": "apple:1800430064",
+   "feed": "https://feeds.megaphone.fm/AMCS4081483768",
+   "apple": "1800430064",
+   "visto": "2026-12-17",
+   "lm": "Wed, 16 Dec 2026 23:15:00 GMT",
+   "esito": "ok",
+   "eps": 64,
+   "ultimo": "2026-12-16"
+  },
+  "a1816664859": {
+   "fonte": "apple:1816664859",
+   "feed": "https://feeds.megaphone.fm/AMCS3037670685",
+   "apple": "1816664859",
+   "visto": "2026-12-17",
+   "lm": "Tue, 15 Dec 2026 23:15:00 GMT",
+   "esito": "ok",
+   "eps": 65,
+   "ultimo": "2026-12-15"
+  },
+  "a1863459408": {
+   "fonte": "apple:1863459408",
+   "feed": "https://feeds.megaphone.fm/SIS8663705044",
+   "apple": "1863459408",
+   "visto": "2026-12-17",
+   "lm": "Tue, 15 Dec 2026 05:00:00 GMT",
+   "esito": "ok",
+   "eps": 28,
+   "ultimo": "2026-12-15"
+  },
+  "a1872105369": {
+   "fonte": "apple:1872105369",
+   "feed": "",
+   "apple": "1872105369",
+   "visto": "2026-12-17",
+   "esito": "errore: ValueError: feed non trovato"
+  },
+  "a1896716561": {
+   "fonte": "apple:1896716561",
+   "feed": "https://www.spreaker.com/show/6755193/episodes/feed",
+   "apple": "1896716561",
+   "visto": "2026-12-17",
+   "etag": "W/\"43005814441d5bc74330b907e32ffa07\"",
+   "lm": "Tue, 15 Dec 2026 13:02:27 GMT",
+   "esito": "ok",
+   "eps": 48,
+   "ultimo": "2026-12-15"
+  },
+  "a291685321": {
+   "fonte": "apple:291685321",
+   "feed": "https://feeds.simplecast.com/0_oLPK2a",
+   "apple": "291685321",
+   "visto": "2026-12-17",
+   "etag": "W/\"3e5bcd2d6615bb1fd5698fe8bd841cf6\"",
+   "lm": "Wed, 16 Dec 2026 17:33:56 GMT",
+   "esito": "ok",
+   "eps": 30,
+   "ultimo": "2026-12-16"
+  },
+  "a308039446": {
+   "fonte": "apple:308039446",
+   "feed": "https://feeds.simplecast.com/wevmTePy",
+   "apple": "308039446",
+   "visto": "2026-12-17",
+   "etag": "W/\"94984f4e3768edc812c24723e39821ac\"",
+   "lm": "Thu, 17 Dec 2026 06:06:48 GMT",
+   "esito": "ok",
+   "eps": 30,
+   "ultimo": "2026-12-17"
+  },
+  "a560454583": {
+   "fonte": "apple:560454583",
+   "feed": "https://feeds.simplecast.com/4RVB6OWe",
+   "apple": "560454583",
+   "visto": "2026-12-17",
+   "etag": "W/\"6cd66515d51ff6bf54a71110de482fee\"",
+   "lm": "Wed, 16 Dec 2026 15:45:02 GMT",
+   "esito": "ok",
+   "eps": 30,
+   "ultimo": "2026-12-16"
+  },
+  "a673961966": {
+   "fonte": "apple:673961966",
+   "feed": "https://feeds.simplecast.com/jpdGB8Qk",
+   "apple": "673961966",
+   "visto": "2026-12-17",
+   "etag": "W/\"136748c4ae782a79b7c322accdacd0b2\"",
+   "lm": "Wed, 16 Dec 2026 16:07:22 GMT",
+   "esito": "ok",
+   "eps": 30,
+   "ultimo": "2026-12-16"
+  },
+  "adaltavoce": {
+   "fonte": "rai:adaltavoce",
+   "feed": "",
+   "esito": "ok",
+   "eps": 8,
+   "ultimo": "2026-12-07"
+  },
+  "alfabetorock": {
+   "fonte": "feed",
+   "feed": "",
+   "cercato": "Alfabeto del Rock",
+   "esito": "errore: ValueError: feed non trovato"
+  },
+  "asroma": {
+   "fonte": "feed",
+   "feed": "",
+   "cercato": "AS Roma podcast ufficiale",
+   "esito": "errore: ValueError: feed non trovato"
+  },
+  "barbero": {
+   "fonte": "feed",
+   "feed": "",
+   "cercato": "Alessandro Barbero lezioni conferenze",
+   "esito": "errore: ValueError: feed non trovato"
+  },
+  "calciostoria": {
+   "fonte": "feed",
+   "feed": "",
+   "cercato": "Il Calcio e la Storia",
+   "esito": "errore: ValueError: feed non trovato"
+  },
+  "chiedilo": {
+   "fonte": "apple:1688392438",
+   "feed": "https://d172q3toj7w1md.cloudfront.net/rss-xml-files/8fb9b8f2-590b-48f9-a566-a95b7950af68.xml",
+   "apple": "1688392438",
+   "cercato": "Chiedilo alla Storia",
+   "etag": "\"b2714e7c97fecc1a83316ffa1ec57b8d\"",
+   "lm": "Wed, 16 Dec 2026 08:33:46 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-16"
+  },
+  "demoni": {
+   "fonte": "apple:1409782375",
+   "feed": "https://feeds.megaphone.fm/GLT3161191846",
+   "apple": "1409782375",
+   "cercato": "Demoni Urbani Migliaccio",
+   "lm": "Wed, 05 Aug 2026 23:47:57 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2024-02-05"
+  },
+  "disinformatico": {
+   "fonte": "apple:203842628",
+   "feed": "https://www.rsi.ch/web/podcast/il-disinformatico/?f=podcast-xml",
+   "apple": "203842628",
+   "cercato": "Il Disinformatico Attivissimo",
+   "etag": "W/\"aa2097fe\"",
+   "lm": "Mon, 14 Dec 2026 17:10:10 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-14"
+  },
+  "elisa": {
+   "fonte": "apple:1628126740",
+   "feed": "https://anchor.fm/s/113597d60/podcast/rss",
+   "apple": "1628126740",
+   "cercato": "Elisa True Crime",
+   "etag": "W/\"664f4-ZPChjEFXLg+AlXNMiJlZqlahq6k\"",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-16"
+  },
+  "exvoto": {
+   "fonte": "apple:1629644194",
+   "feed": "https://feeds.megaphone.fm/BCS3012347759",
+   "apple": "1629644194",
+   "cercato": "Ex Voto Damilano",
+   "lm": "Wed, 29 Jul 2026 14:13:56 GMT",
+   "esito": "ok",
+   "eps": 12,
+   "ultimo": "2022-09-23"
+  },
+  "fahrenheit": {
+   "fonte": "rai:fahrenheit",
+   "feed": "",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-16"
+  },
+  "fuoridaqui": {
+   "fonte": "apple:1691855830",
+   "feed": "https://feeds.megaphone.fm/BCS7597999447",
+   "apple": "1691855830",
+   "cercato": "Fuori da qui Pieranni",
+   "lm": "Sat, 12 Dec 2026 00:00:00 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-12"
+  },
+  "ilmondo": {
+   "fonte": "apple:1751255827",
+   "feed": "https://www.spreaker.com/show/5773405/episodes/feed",
+   "apple": "1751255827",
+   "cercato": "Il Mondo Internazionale",
+   "etag": "W/\"9bbcc32dc0d6815e8ec174baef64ac9c\"",
+   "lm": "Thu, 17 Dec 2026 04:55:47 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-17",
+   "prove": 71
+  },
+  "indagini": {
+   "fonte": "apple:1616476688",
+   "feed": "https://feeds.megaphone.fm/IPS8860333488",
+   "apple": "1616476688",
+   "cercato": "Indagini Stefano Nazzi",
+   "lm": "Fri, 04 Dec 2026 17:30:17 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-01",
+   "prove": 11
+  },
+  "muschio": {
+   "fonte": "apple:1495854773",
+   "feed": "https://feeds.megaphone.fm/SONY5453391992",
+   "apple": "1495854773",
+   "cercato": "Muschio Selvaggio",
+   "lm": "Wed, 05 Aug 2026 23:30:58 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2024-12-02"
+  },
+  "nonhanno": {
+   "fonte": "apple:1642167995",
+   "feed": "https://feeds.megaphone.fm/BCS3841029693",
+   "apple": "1642167995",
+   "cercato": "Non hanno un amico Bizzarri",
+   "lm": "Thu, 17 Dec 2026 09:31:17 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-17",
+   "prove": 1
+  },
+  "parolesuoni": {
+   "fonte": "feed",
+   "feed": "",
+   "cercato": "Parole e suoni podcast rock",
+   "esito": "errore: ValueError: feed non trovato"
+  },
+  "r3scienza": {
+   "fonte": "rai:radio3scienza",
+   "feed": "",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-17"
+  },
+  "riserva": {
+   "fonte": "apple:1459657258",
+   "feed": "https://feeds.megaphone.fm/LUU1910877392",
+   "apple": "1459657258",
+   "cercato": "La Riserva Fenomeno",
+   "lm": "Mon, 14 Dec 2026 11:03:44 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-14"
+  },
+  "romatel": {
+   "fonte": "feed",
+   "feed": "",
+   "cercato": "La Roma al telefono",
+   "esito": "errore: ValueError: feed non trovato"
+  },
+  "salida": {
+   "fonte": "apple:1546578421",
+   "feed": "https://media.rss.com/salida-lavolpiana/feed.xml",
+   "apple": "1546578421",
+   "cercato": "Salida Lavolpiana",
+   "etag": "W/\"36fef52057ba8964d54053a7431db19a\"",
+   "lm": "Wed, 02 Dec 2026 15:51:54 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-02"
+  },
+  "scientificast": {
+   "fonte": "feed",
+   "feed": "",
+   "cercato": "Scientificast",
+   "esito": "errore: ValueError: feed non trovato"
+  },
+  "sportiva": {
+   "fonte": "apple:6785390300",
+   "feed": "https://feed.podbean.com/radiosportiva/feed.xml",
+   "apple": "6785390300",
+   "cercato": "Radio Sportiva",
+   "etag": "W/\"d1e2fbbd7d0895d8f4027c830fbcdf01\"",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-17"
+  },
+  "start": {
+   "fonte": "apple:1502634775",
+   "feed": "https://feeds.megaphone.fm/ISOS3411468806",
+   "apple": "1502634775",
+   "cercato": "Start Sole 24 Ore",
+   "lm": "Thu, 17 Dec 2026 01:23:03 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-17",
+   "prove": 3
+  },
+  "stories": {
+   "fonte": "apple:1603848579",
+   "feed": "https://feeds.megaphone.fm/GLT7160542006",
+   "apple": "1603848579",
+   "cercato": "Stories Cecilia Sala",
+   "lm": "Wed, 16 Dec 2026 17:00:00 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-16",
+   "prove": 2
+  },
+  "wikiradio": {
+   "fonte": "rai:wikiradio",
+   "feed": "",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2024-01-12"
+  },
+  "zanzara": {
+   "fonte": "apple:291100561",
+   "feed": "https://feeds.simplecast.com/DcVelnba",
+   "apple": "291100561",
+   "cercato": "La Zanzara Radio 24",
+   "etag": "W/\"f1f7ca9fce79828d82ced94acec33434\"",
+   "lm": "Thu, 17 Dec 2026 08:25:31 GMT",
+   "esito": "ok",
+   "eps": 30,
+   "ultimo": "2026-12-16"
+  }
+ },
+ "ricerca": {
+  "start": [
+   [
+    "1502634775",
+    "Start",
+    "Il Sole 24 Ore",
+    "2026-12-16",
+    5
+   ]
+  ],
+  "ilmondo": [
+   [
+    "1751255827",
+    "Il Mondo",
+    "Internazionale",
+    "2026-12-17",
+    5
+   ],
+   [
+    "1667941272",
+    "Il Mondo",
+    "Internazionale",
+    "2026-12-16",
+    5
+   ],
+   [
+    "1807540859",
+    "Il Mondo extra",
+    "Internazionale",
+    "2026-10-07",
+    4
+   ]
+  ],
+  "stories": [
+   [
+    "1603848579",
+    "Stories",
+    "Cecilia Sala – Chora Media",
+    "2026-12-16",
+    5
+   ]
+  ],
+  "fuoridaqui": [
+   [
+    "1691855830",
+    "Fuori Da Qui",
+    "Simone Pieranni - Chora Media",
+    "2026-12-12",
+    5
+   ]
+  ],
+  "zanzara": [
+   [
+    "291100561",
+    "La Zanzara",
+    "Radio 24",
+    "2026-12-16",
+    5
+   ]
+  ],
+  "barbero": [
+   [
+    "1501956064",
+    "Il podcast di Alessandro Barbero: Lezioni e Conferenze di Storia",
+    "A cura di: Fabrizio Mele",
+    "2026-05-31",
+    2
+   ]
+  ],
+  "chiedilo": [
+   [
+    "1688392438",
+    "Chiedilo alla Storia - Intesa Sanpaolo On Air",
+    "Intesa Sanpaolo e Chora Media",
+    "2026-12-09",
+    4
+   ]
+  ],
+  "exvoto": [
+   [
+    "1629644194",
+    "Ex voto",
+    "Marco Damilano – Chora",
+    "2022-09-23",
+    5
+   ]
+  ],
+  "calciostoria": [],
+  "indagini": [
+   [
+    "1616476688",
+    "Indagini",
+    "Il Post",
+    "2026-12-01",
+    5
+   ]
+  ],
+  "elisa": [
+   [
+    "1628126740",
+    "Elisa True Crime",
+    "Twords",
+    "2026-12-16",
+    3
+   ]
+  ],
+  "demoni": [
+   [
+    "1409782375",
+    "Demoni Urbani",
+    "Gli Ascoltabili",
+    "2024-02-05",
+    3
+   ]
+  ],
+  "riserva": [
+   [
+    "1459657258",
+    "La Riserva",
+    "Fenomeno",
+    "2026-12-07",
+    5
+   ]
+  ],
+  "sportiva": [
+   [
+    "6785390300",
+    "Radio Sportiva",
+    "Radio Sportiva",
+    "2026-12-17",
+    5
+   ]
+  ],
+  "asroma": [],
+  "salida": [
+   [
+    "1546578421",
+    "Salida Lavolpiana",
+    "Magnesia Podcast",
+    "2026-12-02",
+    3
+   ],
+   [
+    "1668356293",
+    "Salida Lavolpiana",
+    "Magnesia Podcast",
+    "2026-12-02",
+    3
+   ]
+  ],
+  "romatel": [],
+  "alfabetorock": [],
+  "parolesuoni": [],
+  "scientificast": [
+   [
+    "1849643728",
+    "Scientificast reloaded - la scienza come non l'hai mai risentita",
+    "Scientificast",
+    "2026-12-17",
+    2
+   ],
+   [
+    "465501415",
+    "Scientificast, la scienza come non l'hai mai sentita",
+    "Scientificast",
+    "2026-12-07",
+    2
+   ]
+  ],
+  "disinformatico": [
+   [
+    "203842628",
+    "Il Disinformatico",
+    "RSI - Radiotelevisione svizzera",
+    "2026-12-14",
+    3
+   ]
+  ],
+  "nonhanno": [
+   [
+    "1642167995",
+    "Non hanno un amico",
+    "Luca Bizzarri - Chora Media",
+    "2026-12-16",
+    5
+   ]
+  ],
+  "muschio": [
+   [
+    "1495854773",
+    "Muschio Selvaggio",
+    "Unknown",
+    "2024-12-02",
+    3
+   ]
+  ]
+ },
+ "classifica": "ok (50)"
+}
