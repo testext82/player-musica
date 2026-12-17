@@ -18,14 +18,14 @@
    "apple": "1275152867",
    "visto": "2026-12-17",
    "lm": "Thu, 17 Dec 2026 04:50:00 GMT",
-   "esito": "ok",
-   "eps": 100,
-   "ultimo": "2026-12-17",
    "prove": 2,
    "esempi": [
     "Elon Musk lancia Grok l'avversario di ChatGPT · 355 s · In questa puntata esploriamo il lancio del nuovo modello di intelligenza artificiale di Elon Musk, Grok di xAi. Solo per gli abbonati Premium+, Grok promette di",
     "In arrivo gli abbonamenti di Instagram per i creator · 355 s · Instagram lancia anche in Italia l'abbonamento mensile per finanziare i creatori di contenuti. Come avviene su Patreon e altre piattaforme, gli utenti potranno "
-   ]
+   ],
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-17"
   },
   "a128515507": {
    "fonte": "apple:128515507",
@@ -395,13 +395,13 @@
    "apple": "1781213268",
    "visto": "2026-12-17",
    "lm": "Mon, 14 Dec 2026 16:42:27 GMT",
-   "esito": "ok",
-   "eps": 100,
-   "ultimo": "2026-12-14",
    "prove": 1,
    "esempi": [
     "Truffa con le nostre facce + Giorgia Meloni | Pulp Special #13 · 724 s · A poche ore dalla già chiacchieratissima puntata con Giorgia Meloni, Marra e Fedez in una nuova puntata per abbonati, disponibile in versione integrale su YouTu"
-   ]
+   ],
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-14"
   },
   "a1790373644": {
    "fonte": "apple:1790373644",
@@ -499,7 +499,7 @@
    "feed": "https://feeds.megaphone.fm/SIS8663705044",
    "apple": "1863459408",
    "visto": "2026-12-17",
-   "lm": "Tue, 15 Dec 2026 05:00:00 GMT",
+   "lm": "Thu, 17 Dec 2026 14:52:51 GMT",
    "esito": "ok",
    "eps": 28,
    "ultimo": "2026-12-15"
@@ -626,7 +626,7 @@
    "fonte": "apple:1863459408",
    "feed": "https://feeds.megaphone.fm/SIS8663705044",
    "apple": "1863459408",
-   "lm": "Tue, 15 Dec 2026 05:00:00 GMT",
+   "lm": "Thu, 17 Dec 2026 14:52:51 GMT",
    "esito": "ok",
    "eps": 28,
    "ultimo": "2026-12-15"
@@ -919,15 +919,15 @@
    "feed": "https://feeds.megaphone.fm/IPS8860333488",
    "apple": "1616476688",
    "lm": "Fri, 04 Dec 2026 17:30:17 GMT",
-   "esito": "ok",
-   "eps": 100,
-   "ultimo": "2026-12-01",
    "prove": 10,
    "esempi": [
     "Milano, 14 maggio 1977 · 85 s · Altre Indagini è un podcast per le persone abbonate al Post , che racconta le grandi vicende che hanno cambiato l’Italia: per ascoltarlo ⁠⁠puoi abbonarti al Pos",
     "Milano, 12 dicembre 1969 · 629 s · Ogni due mesi c’è Altre Indagini: altre storie di Stefano Nazzi per le persone abbonate al Post. Per ascoltare Altre Indagini, abbonati al Post . Se hai già un ",
     "Giarre, 17 ottobre 1980 · 597 s · Ogni due mesi c’è Altre Indagini: altre storie di Stefano Nazzi per le persone abbonate al Post. Per ascoltare Altre Indagini, abbonati al Post .\nIl 17 ottobre "
-   ]
+   ],
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-01"
   },
   "lezionimusica": {
    "fonte": "rai:lezionidimusica",
@@ -943,7 +943,7 @@
    "fonte": "apple:1760775015",
    "feed": "https://feeds.megaphone.fm/manasportroma",
    "apple": "1760775015",
-   "lm": "Thu, 17 Dec 2026 14:45:09 GMT",
+   "lm": "Thu, 17 Dec 2026 14:56:05 GMT",
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-17"
@@ -998,7 +998,7 @@
    "fonte": "apple:1214715973",
    "feed": "https://anchor.fm/s/13d94c8/podcast/rss",
    "apple": "1214715973",
-   "etag": "W/\"19ae74-UsLlSpF//SP0+IhUe5jkNslkE8k\"",
+   "etag": "W/\"19ae74-7k6j4BReuDtGJpKP3r7o6wxb4d8\"",
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-15"
@@ -1101,13 +1101,6 @@
    "eps": 100,
    "ultimo": "2026-12-07"
   },
-  "pjaz": {
-   "fonte": "apple:1653136859",
-   "feed": "https://anchor.fm/s/c440e8a8/podcast/rss",
-   "apple": "1653136859",
-   "etag": "W/\"12c6f-+o8/jtscSDFtGvYodopm3+FPHHI\"",
-   "esito": "errore: ValueError: nessun episodio ascoltabile (21 solo per abbonati)"
-  },
   "pjazextra": {
    "fonte": "apple:1808631288",
    "feed": "https://www.spreaker.com/show/6589983/episodes/feed",
@@ -1138,7 +1131,7 @@
    "fonte": "apple:788141885",
    "feed": "https://anchor.fm/s/10305da44/podcast/rss",
    "apple": "788141885",
-   "etag": "W/\"3adaee-ixDO/m7nd/NjeHnLU4sbhVHKnsI\"",
+   "etag": "W/\"3adaee-vEmsD/omCe3L4UCSQbA8zbHUocs\"",
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-13"
@@ -1297,7 +1290,7 @@
    "fonte": "apple:1559486979",
    "feed": "https://feeds.megaphone.fm/CDF5161646300",
    "apple": "1559486979",
-   "lm": "Thu, 17 Dec 2026 14:49:25 GMT",
+   "lm": "Thu, 17 Dec 2026 14:53:44 GMT",
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-17"
