@@ -1,4 +1,5 @@
 {
+ "versione": 2,
  "feeds": {
   "a127782776": {
    "fonte": "apple:127782776",
@@ -88,7 +89,6 @@
    "apple": "1540796758",
    "visto": "2026-12-17",
    "lm": "Thu, 17 Dec 2026 00:43:03 GMT",
-   "prove": 3,
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-17"
@@ -129,7 +129,6 @@
    "apple": "1590831722",
    "visto": "2026-12-17",
    "lm": "Thu, 17 Dec 2026 11:40:38 GMT",
-   "prove": 1,
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-17"
@@ -182,7 +181,13 @@
    "lm": "Thu, 17 Dec 2026 12:10:24 GMT",
    "esito": "ok",
    "eps": 100,
-   "ultimo": "2026-12-17"
+   "ultimo": "2026-12-17",
+   "prove": 33,
+   "esempi": [
+    "Valerio Rosso | NON MANGIAMO SOLO PER FAME | Passa dal BSMT _ S05E76 Highlights · 171 s · A volte mangiamo perché siamo stanchi, a volte perché siamo stressati e altre volte perché abbiamo bisogno di sentirci meglio.\nSecondo Valerio Rosso il cibo è d",
+    "Mauro Porcini | LO SPIRITO INNOVATORE DI RICHARD BRANSON | Passa dal BSMT _ 05E5 · 174 s · Al BSMT Mauro Porcini ha preso l’esempio di Richard Branson per raccontare cosa significa innovare davvero: visione, coraggio e capacità di rompere gli schemi q",
+    "Antonella Clerici | L'ADDIO A FABRIZIO FRIZZI | Passa dal BSMT _ S05E55 Highligh · 178 s · Tre grandi amici, prima ancora che colleghi.\nAntonella Clerici al BSMT è tornata su quel legame con Fabrizio Frizzi e Carlo Conti, raccontando cosa ha significa"
+   ]
   },
   "a1661637004": {
    "fonte": "apple:1661637004",
@@ -202,7 +207,12 @@
    "etag": "W/\"1443bd9a76d062bbb5e8bf061c5d9aadca53e3ca\"",
    "esito": "ok",
    "eps": 100,
-   "ultimo": "2026-12-17"
+   "ultimo": "2026-12-17",
+   "prove": 2,
+   "esempi": [
+    "354 | Ma perché Trump convince la maggior parte degli americani? · 481 s · Nel 2017 la politologa Wendy Brown ha tenuto la quarta edizione di Democracy Lecture organizzata dalla rivista tedesca Blätter, la cui versione integrale è fini",
+    "321 | Ma perché Vaticano e Ucraina non si capiscono? · 490 s · \"Quando sei sconfitto, devi avere il coraggio di alzare bandiera bianca e negoziare\". Queste sono le parole pronunciate da Papa Francesco durante un’intervista "
+   ]
   },
   "a1692088632": {
    "fonte": "apple:1692088632",
@@ -230,10 +240,13 @@
    "apple": "1695901195",
    "visto": "2026-12-17",
    "lm": "Wed, 16 Dec 2026 06:00:00 GMT",
-   "prove": 5,
    "esito": "ok",
    "eps": 100,
-   "ultimo": "2026-12-16"
+   "ultimo": "2026-12-16",
+   "prove": 1,
+   "esempi": [
+    "60 - Il missaggio audio · 707 s · Il missaggio audio è l'elemento chiave per la buona riuscita di un brano musicale. Ebbene sì, forse non tutti lo sanno ma oggi è sempre più raro che un musicist"
+   ]
   },
   "a1705847056": {
    "fonte": "apple:1705847056",
@@ -241,7 +254,6 @@
    "apple": "1705847056",
    "visto": "2026-12-17",
    "lm": "Thu, 17 Dec 2026 00:15:00 GMT",
-   "prove": 104,
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-17"
@@ -282,7 +294,6 @@
    "apple": "1756062803",
    "visto": "2026-12-17",
    "etag": "W/\"c20d4129cc3dc78ed6d49119273f76a38107cc25\"",
-   "prove": 2,
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-17"
@@ -303,10 +314,14 @@
    "apple": "1781213268",
    "visto": "2026-12-17",
    "lm": "Mon, 14 Dec 2026 16:42:27 GMT",
-   "prove": 9,
    "esito": "ok",
-   "eps": 99,
-   "ultimo": "2026-12-14"
+   "eps": 100,
+   "ultimo": "2026-12-14",
+   "prove": 2,
+   "esempi": [
+    "Truffa con le nostre facce + Giorgia Meloni | Pulp Special #13 · 724 s · A poche ore dalla già chiacchieratissima puntata con Giorgia Meloni, Marra e Fedez in una nuova puntata per abbonati, disponibile in versione integrale su YouTu",
+    "Sabrina Marchetti traduce i dialetti abruzzesi | Pulp Special #04 · 689 s · In questo quarto special di Pulp Podcast, che potete trovare in versione integrale su Youtube, Marra e Fedez invitano l'acclamata Sabrina Marchetti. Dalla prima"
+   ]
   },
   "a1795670148": {
    "fonte": "apple:1795670148",
@@ -324,7 +339,6 @@
    "apple": "1797866685",
    "visto": "2026-12-17",
    "lm": "Thu, 17 Dec 2026 09:22:53 GMT",
-   "prove": 3,
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-17"
@@ -432,22 +446,11 @@
    "fonte": "apple:1506279896",
    "feed": "https://www.spreaker.com/show/4250117/episodes/feed",
    "apple": "1506279896",
-   "cercato": "alfabeto del rock",
    "etag": "W/\"6c09e76616fb0a6c3a5d7dfffe7efcac\"",
    "lm": "Thu, 17 Dec 2026 11:31:21 GMT",
    "esito": "ok",
    "eps": 86,
    "ultimo": "2026-12-16"
-  },
-  "asroma": {
-   "fonte": "apple:1533825599",
-   "feed": "https://feeds.megaphone.fm/chiesa-di-totti",
-   "apple": "1533825599",
-   "cercato": "AS Roma",
-   "lm": "Tue, 01 Dec 2026 16:21:47 GMT",
-   "esito": "ok",
-   "eps": 100,
-   "ultimo": "2026-12-01"
   },
   "barbero": {
    "fonte": "apple:1501956064",
@@ -460,10 +463,14 @@
    "ultimo": "2026-07-19"
   },
   "calciostoria": {
-   "fonte": "feed",
-   "feed": "",
-   "cercato": "calcio e la storia",
-   "esito": "errore: ValueError: feed non trovato"
+   "fonte": "apple:1771308908",
+   "feed": "https://media.rss.com/paolo-ferrari/feed.xml",
+   "apple": "1771308908",
+   "etag": "W/\"0d4f8e27352ddec4bd96c6e71c2f5a36\"",
+   "lm": "Fri, 10 Jul 2026 08:28:36 GMT",
+   "esito": "ok",
+   "eps": 46,
+   "ultimo": "2026-07-10"
   },
   "chiedilo": {
    "fonte": "apple:1688392438",
@@ -537,7 +544,6 @@
    "apple": "1667941272",
    "etag": "W/\"9bbcc32dc0d6815e8ec174baef64ac9c\"",
    "lm": "Thu, 17 Dec 2026 04:55:47 GMT",
-   "prove": 71,
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-17"
@@ -547,26 +553,33 @@
    "feed": "https://feeds.megaphone.fm/IPS8860333488",
    "apple": "1616476688",
    "lm": "Fri, 04 Dec 2026 17:30:17 GMT",
-   "prove": 11,
    "esito": "ok",
    "eps": 100,
-   "ultimo": "2026-12-01"
+   "ultimo": "2026-12-01",
+   "prove": 10,
+   "esempi": [
+    "Milano, 14 maggio 1977 · 85 s · Altre Indagini è un podcast per le persone abbonate al Post , che racconta le grandi vicende che hanno cambiato l’Italia: per ascoltarlo ⁠⁠puoi abbonarti al Pos",
+    "Milano, 12 dicembre 1969 · 629 s · Ogni due mesi c’è Altre Indagini: altre storie di Stefano Nazzi per le persone abbonate al Post. Per ascoltare Altre Indagini, abbonati al Post . Se hai già un ",
+    "Giarre, 17 ottobre 1980 · 597 s · Ogni due mesi c’è Altre Indagini: altre storie di Stefano Nazzi per le persone abbonate al Post. Per ascoltare Altre Indagini, abbonati al Post .\nIl 17 ottobre "
+   ]
+  },
+  "manamana": {
+   "fonte": "apple:1760775015",
+   "feed": "https://feeds.megaphone.fm/manasportroma",
+   "apple": "1760775015",
+   "lm": "Thu, 17 Dec 2026 11:41:39 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-17"
   },
   "nonhanno": {
    "fonte": "apple:1642167995",
    "feed": "https://feeds.megaphone.fm/BCS3841029693",
    "apple": "1642167995",
    "lm": "Thu, 17 Dec 2026 09:31:17 GMT",
-   "prove": 1,
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-17"
-  },
-  "parolesuoni": {
-   "fonte": "feed",
-   "feed": "",
-   "cercato": "Parole e suoni",
-   "esito": "errore: ValueError: feed non trovato"
   },
   "r3scienza": {
    "fonte": "rai:radio3scienza",
@@ -586,12 +599,6 @@
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-14"
-  },
-  "romatel": {
-   "fonte": "feed",
-   "feed": "",
-   "cercato": "Roma al telefono",
-   "esito": "errore: ValueError: feed non trovato"
   },
   "salida": {
    "fonte": "apple:1546578421",
@@ -627,17 +634,19 @@
    "feed": "https://feeds.megaphone.fm/ISOS3411468806",
    "apple": "1502634775",
    "lm": "Thu, 17 Dec 2026 01:23:03 GMT",
-   "prove": 3,
    "esito": "ok",
    "eps": 100,
-   "ultimo": "2026-12-17"
+   "ultimo": "2026-12-17",
+   "prove": 1,
+   "esempi": [
+    "L'autunno caldo delle pensioni tra scalone, minime e carovita · 455 s · Cosa accadrà nei prossimi mesi alle pensioni degli italiani tra promesse elettorali, adeguamenti degli assegni e possibile ritorno alla Legge Fornero versione i"
+   ]
   },
   "stories": {
    "fonte": "apple:1603848579",
    "feed": "https://feeds.megaphone.fm/GLT7160542006",
    "apple": "1603848579",
    "lm": "Wed, 16 Dec 2026 17:00:00 GMT",
-   "prove": 2,
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-16"
@@ -663,171 +672,6 @@
    "ultimo": "2026-12-16"
   }
  },
- "ricerca": {
-  "calciostoria": [
-   [
-    "1771308908",
-    "Il Calcio & la Storia",
-    "Paolo\tFerrari",
-    "2026-07-10",
-    "non scelto"
-   ],
-   [
-    "1649885600",
-    "Storie Mondiali: Quando la Storia passa dai campi di calcio",
-    "SBS",
-    "2022-12-11",
-    "non scelto"
-   ],
-   [
-    "1649123482",
-    "SisalTipster presenta Vamos! Esultanze che hanno fatto la storia del calcio",
-    "SisalTipster www.instagram.com/sisaltipster",
-    "2022-12-30",
-    "non scelto"
-   ],
-   [
-    "1736506120",
-    "Storia sentimentale del calcio italiano",
-    "Goodmorning Genova",
-    "2024-03-02",
-    "non scelto"
-   ],
-   [
-    "1519015095",
-    "Storia del calcio inglese",
-    "Premier Station",
-    "2020-06-17",
-    "non scelto"
-   ],
-   [
-    "1569162368",
-    "Euromagie. Viaggio nella storia dei campionati europei di calcio",
-    "Furio Zara",
-    "2021-05-14",
-    "non scelto"
-   ]
-  ],
-  "asroma": [
-   [
-    "1533825599",
-    "Across the Romaverse: An AS Roma Podcast",
-    "FFSN",
-    "2026-12-01",
-    4
-   ],
-   [
-    "1896787532",
-    "Across the Romaverse: An AS Roma Podcast",
-    "FFSN",
-    "2026-12-01",
-    4
-   ],
-   [
-    "1628135474",
-    "La Magicast – The AS Roma podcast",
-    "La Magicast",
-    "2026-11-30",
-    4
-   ],
-   [
-    "1441077556",
-    "Planeta Roma - AS Roma Podcast en Español",
-    "Planeta Roma",
-    "2026-11-30",
-    4
-   ],
-   [
-    "1628116004",
-    "AS Roma Podcast",
-    "AS Roma",
-    "2026-05-28",
-    4
-   ]
-  ],
-  "romatel": [
-   [
-    "128515507",
-    "Chiamate Roma Triuno Triuno",
-    "Radio Deejay",
-    "2026-12-17",
-    "non scelto"
-   ],
-   [
-    "1683771307",
-    "L’Alba dei Pazzi Viventi su RDS",
-    "RDS 100% Grandi Successi",
-    "2026-12-16",
-    "non scelto"
-   ],
-   [
-    "1609266888",
-    "I Nottambuli",
-    "RTL 102.5 Hit Radio S.r.l.",
-    "2026-12-17",
-    "non scelto"
-   ],
-   [
-    "1539570215",
-    "Radio Faycán",
-    "Faycán Red de Emisoras Gran Canaria",
-    "2026-12-16",
-    "non scelto"
-   ],
-   [
-    "1760775015",
-    "Manà Manà Sport Roma",
-    "Manà Manà Sport Roma",
-    "2026-12-17",
-    "non scelto"
-   ],
-   [
-    "1437890365",
-    "The Morning Show",
-    "Radio Globo",
-    "2026-12-17",
-    "non scelto"
-   ],
-   [
-    "1576516314",
-    "Radiosveglia",
-    "Radio Popolare",
-    "2026-01-05",
-    "non scelto"
-   ],
-   [
-    "1792755592",
-    "Rock & Books",
-    "Rossella Rosselli",
-    "2026-12-16",
-    "non scelto"
-   ]
-  ],
-  "alfabetorock": [
-   [
-    "1506279896",
-    "Alfabeto Del Rock",
-    "Alfabeto Del Rock",
-    "2026-12-16",
-    3
-   ]
-  ],
-  "parolesuoni": [
-   [
-    "6835534719",
-    "Il viaggio dei suoni e delle parole",
-    "Cristina Fayad",
-    "2026-11-28",
-    1
-   ],
-   [
-    "1884150848",
-    "La rete che ferisce.  Parole,suoni e voci degli studenti I.I.S. Pietro  Scalcerle -Padova",
-    "Isabella Longo",
-    "2026-03-26",
-    1
-   ]
-  ]
- },
+ "ricerca": {},
  "classifica": "ok (50)"
 }
