@@ -58,6 +58,8 @@ v1.69: i testi restano anche fuori dal telefono e arrivano con i download.
 - Copia su Dropbox: ogni testo trovato su LRCLIB si salva anche in /_player/testi/ (un file .json con lo stesso percorso del brano), così resta se iOS svuota la memoria di Basalto e serve su ogni dispositivo. Ordine di ricerca: memoria del telefono → tag del FLAC → file .lrc accanto al brano → copia su Dropbox → LRCLIB. I testi che sono già nei tuoi file non vengono copiati. Senza permesso di scrittura restano solo sul telefono.
 - Download: dopo aver scaricato brani per l'ascolto senza rete (e a ogni apertura per quelli già scaricati) Basalto cerca anche i loro testi, uno alla volta e lasciando la precedenza alla musica; nel registro «Testi dei brani scaricati: N trovati su M cercati».
 
+v1.78: il collegamento delle cuffie (Diretto, Tea Pro via cavo o Bluetooth, Fosi DS1) si sceglie anche dal lettore, nel riquadro «Dove stai ascoltando» che si apre toccando il tasto delle cuffie sotto i comandi; il tasto mostra anche il collegamento scelto (per esempio «Meze Alba · Tea Pro · cavo»).
+
 v1.77: Khadas Tea Pro.
 - Nuova riga «Collegamento delle cuffie» nelle impostazioni (sotto la correzione cuffie e casse): Diretto, Tea Pro · cavo, Tea Pro · Bluetooth, Fosi DS1. Basalto non vede da solo cosa c'è dopo l'iPhone: lo scegli tu.
 - Per ogni scelta un consiglio: con il cavo USB-C il suono arriva senza compressione (la frequenza la sceglie iOS, il Tea Pro accetta fino a 768 kHz); in Bluetooth dall'iPhone arriva solo AAC (il Tea Pro supporta LDAC e aptX, l'iPhone no); equalizzatore del Tea Pro su «Normal»; uscita bilanciata da 4,4 mm per le Ananda Stealth.
