@@ -22,7 +22,7 @@
     { "id": "wikiradio", "nome": "Wikiradio", "cat": "sto", "rai": "wikiradio" },
     { "id": "chiedilo", "nome": "Chiedilo alla Storia", "cat": "sto", "apple": "1688392438" },
     { "id": "exvoto", "nome": "Ex Voto", "cat": "sto", "apple": "1629644194" },
-    { "id": "calciostoria", "nome": "Il Calcio e la Storia", "cat": "sto", "cerca": "calcio e la storia", "trova": "calcio e la storia", "autore": "" },
+    { "id": "calciostoria", "nome": "Il Calcio e la Storia", "cat": "sto", "apple": "1771308908" },
 
     { "id": "indagini", "nome": "Indagini", "cat": "cro", "apple": "1616476688" },
     { "id": "elisa", "nome": "Elisa True Crime", "cat": "cro", "apple": "1628126740" },
@@ -31,12 +31,10 @@
     { "id": "riserva", "nome": "La Riserva", "cat": "spo", "apple": "1459657258" },
     { "id": "sportiva", "nome": "Radio Sportiva", "cat": "spo", "apple": "6785390300" },
 
-    { "id": "asroma", "nome": "AS Roma · podcast ufficiale", "cat": "roma", "cerca": "AS Roma", "trova": "AS Roma", "autore": "AS Roma" },
     { "id": "salida", "nome": "Salida Lavolpiana", "cat": "roma", "apple": "1546578421" },
-    { "id": "romatel", "nome": "La Roma al telefono", "cat": "roma", "cerca": "Roma al telefono", "autore": "" },
+    { "id": "manamana", "nome": "Manà Manà Sport Roma", "cat": "roma", "apple": "1760775015" },
 
-    { "id": "alfabetorock", "nome": "L'Alfabeto del Rock", "cat": "mus", "cerca": "alfabeto del rock", "trova": "alfabeto del rock", "autore": "" },
-    { "id": "parolesuoni", "nome": "Parole e suoni", "cat": "mus", "cerca": "Parole e suoni", "autore": "" },
+    { "id": "alfabetorock", "nome": "L'Alfabeto del Rock", "cat": "mus", "apple": "1506279896" },
 
     { "id": "r3scienza", "nome": "Radio3 Scienza", "cat": "sci", "rai": "radio3scienza" },
     { "id": "scientificast", "nome": "Scientificast", "cat": "sci", "apple": "465501415" },

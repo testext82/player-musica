@@ -48,6 +48,7 @@ TIENI_GIORNI = 60          # usciti dalla classifica: li aggiorno ancora per 60 
 NS_IT = '{http://www.itunes.com/dtds/podcast-1.0.dtd}'
 NS_CONTENT = '{http://purl.org/rss/1.0/modules/content/}'
 ID_OK = re.compile(r'^[a-z0-9]{1,40}$')
+VERSIONE = 2                # cambia quando cambia il modo di leggere i feed: al giro dopo li rilegge tutti per intero
 
 
 def log(*a):
@@ -367,7 +368,8 @@ def main():
     vecchio = leggi(os.path.join(OUT, 'stato.json'), {})
     vfeeds = vecchio.get('feeds') or {}
     velenco = leggi(os.path.join(OUT, 'elenco.json'), {})
-    stato = {'feeds': {}, 'ricerca': {}, 'classifica': ''}
+    stato = {'versione': VERSIONE, 'feeds': {}, 'ricerca': {}, 'classifica': ''}
+    rileggi = vecchio.get('versione') != VERSIONE
     lavori = {}                      # id → {fonte, apple, rai, feed, cat, top}
 
     # 1) catalogo
@@ -467,7 +469,7 @@ def main():
             else:
                 if not w.get('feed'):
                     raise ValueError('feed non trovato')
-                same = old.get('feed') == w['feed'] and os.path.exists(path)
+                same = not rileggi and old.get('feed') == w['feed'] and os.path.exists(path)
                 st, data, hd = get(w['feed'], etag=old.get('etag') if same else None, lm=old.get('lm') if same else None,
                                    accept='application/rss+xml, application/xml;q=0.9, text/xml;q=0.8, */*;q=0.5')
                 if st == 304:
