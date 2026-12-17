@@ -2,13 +2,15 @@
   "nota": "Elenco dei podcast scelti per Basalto. Per ognuno: apple (numero su Apple Podcasts, da cui si ricava il feed), oppure rai (nome del programma su RaiPlay Sound), oppure feed (indirizzo del feed). Senza nessuno dei tre lo script lo cerca su Apple con «cerca» (e «trova»: il titolo atteso, «autore»: parte del nome dell'autore) e scrive i candidati in podcast/stato.json.",
   "categorie": [
     ["att", "Attualità"],
+    ["eco", "Economia e finanza"],
     ["sto", "Storia"],
     ["cro", "Cronaca nera"],
     ["spo", "Sport"],
     ["roma", "Roma"],
-    ["mus", "Musica rock"],
+    ["mus", "Musica"],
     ["sci", "Scienza e tecnologia"],
-    ["cul", "Libri e cultura"],
+    ["idee", "Idee e psicologia"],
+    ["cul", "Libri, cinema e cultura"],
     ["int", "Intrattenimento"]
   ],
   "podcast": [
@@ -17,32 +19,79 @@
     { "id": "stories", "nome": "Stories", "cat": "att", "apple": "1603848579" },
     { "id": "fuoridaqui", "nome": "Fuori da qui", "cat": "att", "apple": "1691855830" },
     { "id": "zanzara", "nome": "La Zanzara", "cat": "att", "apple": "291100561" },
+    { "id": "seietrenta", "nome": "SEIETRENTA", "cat": "att", "apple": "1797866685" },
+    { "id": "giornoxgiorno", "nome": "Giorno per giorno", "cat": "att", "apple": "1522058082" },
+    { "id": "essential", "nome": "The Essential", "cat": "att", "apple": "1705847056" },
+    { "id": "mattino24", "nome": "24 Mattino", "cat": "att", "apple": "308039446" },
+    { "id": "nessunluogo", "nome": "Nessun luogo è lontano", "cat": "att", "apple": "673961966" },
+    { "id": "primapagina", "nome": "Prima Pagina", "cat": "att", "rai": "primapagina" },
+    { "id": "radio3mondo", "nome": "Radio3 Mondo", "cat": "att", "rai": "radio3mondo" },
+    { "id": "radioanchio", "nome": "Radio anch'io", "cat": "att", "rai": "radioanchio" },
+
+    { "id": "focuseco", "nome": "Focus economia", "cat": "eco", "apple": "291685321" },
+    { "id": "marketmover", "nome": "Market Mover", "cat": "eco", "apple": "1540796758" },
+    { "id": "thebull", "nome": "The Bull", "cat": "eco", "apple": "1692088632" },
+    { "id": "blackbox", "nome": "Black Box", "cat": "eco", "apple": "1648334875" },
+    { "id": "storiebrand", "nome": "Storie di Brand", "cat": "eco", "apple": "1483404084" },
 
     { "id": "barbero", "nome": "Il podcast di Alessandro Barbero", "cat": "sto", "apple": "1501956064" },
     { "id": "wikiradio", "nome": "Wikiradio", "cat": "sto", "rai": "wikiradio" },
     { "id": "chiedilo", "nome": "Chiedilo alla Storia", "cat": "sto", "apple": "1688392438" },
     { "id": "exvoto", "nome": "Ex Voto", "cat": "sto", "apple": "1629644194" },
     { "id": "calciostoria", "nome": "Il Calcio e la Storia", "cat": "sto", "apple": "1771308908" },
+    { "id": "cennistorici", "nome": "Cenni storici per fare lo splendido", "cat": "sto", "apple": "1756062803" },
+    { "id": "maradona", "nome": "Maradona, una storia politica", "cat": "sto", "apple": "1795670148" },
 
     { "id": "indagini", "nome": "Indagini", "cat": "cro", "apple": "1616476688" },
     { "id": "elisa", "nome": "Elisa True Crime", "cat": "cro", "apple": "1628126740" },
     { "id": "demoni", "nome": "Demoni urbani", "cat": "cro", "apple": "1409782375" },
+    { "id": "deegiallo", "nome": "Dee Giallo", "cat": "cro", "apple": "1605369639" },
+    { "id": "dentroilcaso", "nome": "Dentro il caso", "cat": "cro", "apple": "1816664859" },
+    { "id": "skycrime", "nome": "Sky Crime Podcast", "cat": "cro", "apple": "1626183517" },
+    { "id": "delittiinv", "nome": "Delitti Invisibili", "cat": "cro", "apple": "1722421308" },
+    { "id": "avvertimento", "nome": "Un avvertimento prima di iniziare", "cat": "cro", "apple": "1863459408" },
 
     { "id": "riserva", "nome": "La Riserva", "cat": "spo", "apple": "1459657258" },
     { "id": "sportiva", "nome": "Radio Sportiva", "cat": "spo", "apple": "6785390300" },
+    { "id": "tutticonv", "nome": "Tutti convocati", "cat": "spo", "apple": "560454583" },
+    { "id": "tuttoilcalcio", "nome": "Tutto il calcio minuto per minuto", "cat": "spo", "rai": "tuttoilcalciominutoperminuto" },
 
     { "id": "salida", "nome": "Salida Lavolpiana", "cat": "roma", "apple": "1546578421" },
     { "id": "manamana", "nome": "Manà Manà Sport Roma", "cat": "roma", "apple": "1760775015" },
+    { "id": "decore", "nome": "De Core", "cat": "roma", "apple": "1694669718" },
 
     { "id": "alfabetorock", "nome": "L'Alfabeto del Rock", "cat": "mus", "apple": "1506279896" },
+    { "id": "lezionimusica", "nome": "Lezioni di musica", "cat": "mus", "rai": "lezionidimusica" },
 
     { "id": "r3scienza", "nome": "Radio3 Scienza", "cat": "sci", "rai": "radio3scienza" },
     { "id": "scientificast", "nome": "Scientificast", "cat": "sci", "apple": "465501415" },
     { "id": "disinformatico", "nome": "Il Disinformatico", "cat": "sci", "apple": "203842628" },
+    { "id": "geopop", "nome": "Geopop", "cat": "sci", "apple": "1695901195" },
+    { "id": "maperche", "nome": "Ma perché?", "cat": "sci", "apple": "1666594164" },
+    { "id": "mitidasfatare", "nome": "Miti da sfatare", "cat": "sci", "apple": "1711012571" },
+
+    { "id": "cosemoltoumane", "nome": "Cose Molto Umane", "cat": "idee", "apple": "1544521916" },
 
     { "id": "adaltavoce", "nome": "Ad alta voce", "cat": "cul", "rai": "adaltavoce" },
     { "id": "fahrenheit", "nome": "Fahrenheit", "cat": "cul", "rai": "fahrenheit" },
+    { "id": "pagina3", "nome": "Pagina 3", "cat": "cul", "rai": "pagina3" },
+    { "id": "tuttalacitta", "nome": "Tutta la città ne parla", "cat": "cul", "rai": "tuttalacittaneparla" },
+    { "id": "hollywoodparty", "nome": "Hollywood Party", "cat": "cul", "rai": "hollywoodparty" },
+    { "id": "parlarneamici", "nome": "Parlarne tra amici", "cat": "cul", "apple": "1800430064" },
 
-    { "id": "nonhanno", "nome": "Non hanno un amico", "cat": "int", "apple": "1642167995" }
-  ]
+    { "id": "nonhanno", "nome": "Non hanno un amico", "cat": "int", "apple": "1642167995" },
+    { "id": "zoo105", "nome": "Lo Zoo di 105", "cat": "int", "apple": "1591647170" },
+    { "id": "bsmt", "nome": "The BSMT", "cat": "int", "apple": "1649904820" },
+    { "id": "supernova", "nome": "SUPERNOVA", "cat": "int", "apple": "1775666184" },
+    { "id": "deejaychiama", "nome": "Deejay Chiama Italia", "cat": "int", "apple": "127782776" },
+    { "id": "nonaprite", "nome": "Non Aprite Quella Podcast", "cat": "int", "apple": "1708281258" },
+    { "id": "tintoria", "nome": "Tintoria", "cat": "int", "apple": "1434243021" },
+    { "id": "poretcast", "nome": "PoretCast", "cat": "int", "apple": "1661637004" },
+    { "id": "onemoretime", "nome": "ONE MORE TIME", "cat": "int", "apple": "1537557135" },
+    { "id": "pecora", "nome": "Un giorno da pecora", "cat": "int", "rai": "ungiornodapecora" },
+    { "id": "ruggito", "nome": "Il ruggito del coniglio", "cat": "int", "rai": "ilruggitodelconiglio" },
+    { "id": "caterpillar", "nome": "Caterpillar", "cat": "int", "rai": "caterpillar" },
+    { "id": "pennicanza", "nome": "La Pennicanza", "cat": "int", "rai": "lapennicanza" }
+  ],
+  "esplora": ["Altri Orienti Pieranni", "Corriere Daily", "Mix24 Minoli", "Due di denari", "Lezioni di storia Laterza", "Storia d'Italia podcast", "Veleno Trincia", "Polvere Chora", "Federico Buffa", "Cronache di spogliatoio", "Formula 1 podcast", "tennis podcast", "VIECCE Roma", "Roma Felix Avvenire", "Forza Roma", "TeleRadioStereo", "Rock Bazar Cotto", "Hardigor", "Pink Floyd", "grunge", "Guaitamacchi", "Rolling Stone Italia", "Virgin Radio", "storie del rock", "Digitalia", "DataKnightmare", "Barbascura", "astronomia", "Pillole di Bit", "Daily Cogito", "PsiNel", "Galimberti", "Saudino", "Tlon", "cinema serie tv", "Cachemire podcast", "Foo Fighters", "Pearl Jam", "Nirvana", "Lazio Roma derby storia"]
 }

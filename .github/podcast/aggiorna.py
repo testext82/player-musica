@@ -43,7 +43,7 @@ UA_RAI = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
 MAX_BYTES = 30 * 1024 * 1024
 TIMEOUT = 30
 MAX_EPS = 100
-TOP_N = 50
+TOP_N = 100                 # se Apple non dà i primi 100, i primi 50
 TIENI_GIORNI = 60          # usciti dalla classifica: li aggiorno ancora per 60 giorni (se li segui non spariscono subito)
 NS_IT = '{http://www.itunes.com/dtds/podcast-1.0.dtd}'
 NS_CONTENT = '{http://purl.org/rss/1.0/modules/content/}'
@@ -293,15 +293,16 @@ def itunes_info(ids):
 
 def classifica():
     err = None
-    for url in ('https://rss.marketingtools.apple.com/api/v2/it/podcasts/top/%d/podcasts.json' % TOP_N,
-                'https://rss.applemarketingtools.com/api/v2/it/podcasts/top/%d/podcasts.json' % TOP_N):
-        try:
-            res = get_json(url)['feed']['results']
-            ids = [str(x['id']) for x in res if str(x.get('id', '')).isdigit()]
-            if ids:
-                return ids
-        except Exception as e:
-            err = e
+    for n in dict.fromkeys((TOP_N, 50)):
+        for url in ('https://rss.marketingtools.apple.com/api/v2/it/podcasts/top/%d/podcasts.json' % n,
+                    'https://rss.applemarketingtools.com/api/v2/it/podcasts/top/%d/podcasts.json' % n):
+            try:
+                res = get_json(url)['feed']['results']
+                ids = [str(x['id']) for x in res if str(x.get('id', '')).isdigit()]
+                if ids:
+                    return ids
+            except Exception as e:
+                err = e
     try:
         j = get_json('https://itunes.apple.com/it/rss/toppodcasts/limit=%d/json' % TOP_N)
         return [e['id']['attributes']['im:id'] for e in j['feed']['entry']]
@@ -403,6 +404,17 @@ def main():
                 time.sleep(3.5)                          # Apple accetta circa 20 ricerche al minuto
             w['cercato'] = p['cerca']
         lavori[pid] = w
+
+    # 1b) esplorazione (solo per scegliere nuovi podcast): per ogni parola i primi risultati di Apple in stato.json
+    if cat.get('esplora'):
+        stato['esplora'] = {}
+        for term in cat['esplora'][:60]:
+            try:
+                stato['esplora'][term] = [[str(r.get('collectionId')), r.get('collectionName'), r.get('artistName'), (r.get('releaseDate') or '')[:10], r.get('trackCount')]
+                                          for r in itunes_cerca(term)[:10]]
+            except Exception as e:
+                stato['esplora'][term] = f'errore: {e}'
+            time.sleep(3.2)
 
     # 2) classifica Apple Podcasts Italia
     per_apple = {w['apple']: pid for pid, w in lavori.items() if w.get('apple')}
