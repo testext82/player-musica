@@ -18,14 +18,14 @@
    "apple": "1275152867",
    "visto": "2026-12-19",
    "lm": "Sat, 19 Dec 2026 10:13:30 GMT",
-   "esito": "ok",
-   "eps": 100,
-   "ultimo": "2026-12-19",
    "prove": 2,
    "esempi": [
     "Elon Musk lancia Grok l'avversario di ChatGPT · 355 s · In questa puntata esploriamo il lancio del nuovo modello di intelligenza artificiale di Elon Musk, Grok di xAi. Solo per gli abbonati Premium+, Grok promette di",
     "In arrivo gli abbonamenti di Instagram per i creator · 355 s · Instagram lancia anche in Italia l'abbonamento mensile per finanziare i creatori di contenuti. Come avviene su Patreon e altre piattaforme, gli utenti potranno "
-   ]
+   ],
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-19"
   },
   "a128515507": {
    "fonte": "apple:128515507",
@@ -84,8 +84,8 @@
    "feed": "https://podcast.nicolaporro.it/podcast.rss",
    "apple": "1440282187",
    "visto": "2026-12-19",
-   "etag": "W/\"d2cede82f23f05008f1b292a9793fd83\"",
-   "lm": "Sat, 19 Dec 2026 14:11:09 GMT",
+   "etag": "W/\"a956b4cc3f267f156e3ef92aa4b1a41e\"",
+   "lm": "Sat, 19 Dec 2026 19:18:22 GMT",
    "esito": "ok",
    "eps": 54,
    "ultimo": "2026-12-19"
@@ -111,6 +111,17 @@
    "esito": "ok",
    "eps": 30,
    "ultimo": "2026-12-18"
+  },
+  "a1485097768": {
+   "fonte": "apple:1485097768",
+   "feed": "https://www.spreaker.com/show/4672101/episodes/feed",
+   "apple": "1485097768",
+   "visto": "2026-12-19",
+   "etag": "W/\"90063c0b8138c781b12e6d895a10176b\"",
+   "lm": "Sat, 19 Dec 2026 08:04:25 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-19"
   },
   "a1495593341": {
    "fonte": "apple:1495593341",
@@ -247,7 +258,7 @@
    "feed": "https://feeds.megaphone.fm/SIS6177785836",
    "apple": "1558665560",
    "visto": "2026-12-19",
-   "lm": "Sat, 19 Dec 2026 13:43:02 GMT",
+   "lm": "Sat, 19 Dec 2026 19:44:09 GMT",
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-19"
@@ -662,7 +673,7 @@
    "feed": "https://feeds.megaphone.fm/mistergadgetdaily",
    "apple": "501023973",
    "visto": "2026-12-18",
-   "lm": "Sat, 19 Dec 2026 03:00:00 GMT",
+   "lm": "Sat, 19 Dec 2026 18:46:50 GMT",
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-19"
@@ -832,7 +843,7 @@
    "fonte": "apple:1435289295",
    "feed": "https://feeds.megaphone.fm/dailycogito",
    "apple": "1435289295",
-   "lm": "Fri, 18 Dec 2026 18:52:08 GMT",
+   "lm": "Sat, 19 Dec 2026 16:11:22 GMT",
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-18"
@@ -935,7 +946,7 @@
    "fonte": "apple:1628126740",
    "feed": "https://anchor.fm/s/113597d60/podcast/rss",
    "apple": "1628126740",
-   "etag": "W/\"664f4-32RHwvFGY3WkH6tCQ2wrlDEf+u0\"",
+   "etag": "W/\"664f4-pHbQOtMUX53m4BFz/+UPh302Mtg\"",
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-16"
@@ -1010,11 +1021,11 @@
    "fonte": "apple:1771406845",
    "feed": "https://www.spreaker.com/show/7079047/episodes/feed",
    "apple": "1771406845",
-   "etag": "W/\"e0f8f08106696717c55ab181f76ca64b\"",
-   "lm": "Sat, 19 Dec 2026 13:31:30 GMT",
+   "etag": "W/\"2b2c7645e08b034734ecb43accc69986\"",
+   "lm": "Sat, 19 Dec 2026 17:32:11 GMT",
    "esito": "ok",
-   "eps": 95,
-   "ultimo": "2026-12-13"
+   "eps": 96,
+   "ultimo": "2026-12-19"
   },
   "hollywoodparty": {
    "fonte": "rai:hollywoodparty",
@@ -1065,7 +1076,7 @@
    "fonte": "apple:1760775015",
    "feed": "https://feeds.megaphone.fm/manasportroma",
    "apple": "1760775015",
-   "lm": "Sat, 19 Dec 2026 14:02:12 GMT",
+   "lm": "Sat, 19 Dec 2026 19:38:37 GMT",
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-19"
@@ -1208,7 +1219,7 @@
    "fonte": "apple:993444130",
    "feed": "https://www.pilloledib.it/feed/podcast/",
    "apple": "993444130",
-   "etag": "\"dfe743aa3f34201ce406c8661b30f26e\"",
+   "etag": "\"2e9c43f71b1c38de6af659940783b702\"",
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-07"
@@ -1412,7 +1423,7 @@
    "fonte": "apple:1559486979",
    "feed": "https://feeds.megaphone.fm/CDF5161646300",
    "apple": "1559486979",
-   "lm": "Sat, 19 Dec 2026 09:03:15 GMT",
+   "lm": "Sat, 19 Dec 2026 17:45:08 GMT",
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-19"
@@ -1456,8 +1467,8 @@
    "fonte": "rai:tuttoilcalciominutoperminuto",
    "feed": "",
    "esito": "ok",
-   "eps": 29,
-   "ultimo": "2026-12-13",
+   "eps": 30,
+   "ultimo": "2026-12-19",
    "altro": [
     "Playlist → /programmi/tuttoilcalciominutoperminuto/playlist"
    ]
