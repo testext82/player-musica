@@ -154,7 +154,8 @@ details summary{cursor:pointer;font-weight:700;font-size:15px;padding:4px 0}
 .pbig-art{max-width:300px;margin:6px auto 0}.pbig-art .art{width:100%;aspect-ratio:1/1;border-radius:12px;font-size:80px}
 .pctl{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
 .pchips{display:flex;gap:8px;overflow-x:auto;margin:14px -20px 0;padding:0 20px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.pchips::-webkit-scrollbar{display:none}.pchips .chip{flex:none;height:32px;padding:0 13px;font-size:13px}
-[id^="pcat-"]{scroll-margin-top:calc(var(--st) + 12px)}.pmore{margin-top:6px}.prate{min-width:58px;height:34px;padding:0 10px;border-radius:17px;border:1px solid var(--line);font-size:14px;font-weight:700}
+[id^="pcat-"]{scroll-margin-top:calc(var(--st) + 12px)}.pmore{margin-top:6px}
+.pdls:empty{display:none}.pdls{color:var(--acc)}.prow .pdlb{color:var(--mut);width:36px;flex:none}.prow .pdlb.on{color:var(--acc)}.prate{min-width:58px;height:34px;padding:0 10px;border-radius:17px;border:1px solid var(--line);font-size:14px;font-weight:700}
 .stage{position:fixed;inset:0;z-index:200;background:#000;color:#fff;overflow:hidden;--dx:0px;--dy:0px}
 .stg-bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(40px) brightness(.38) saturate(1.2);transform:scale(1.1)}
 .stg-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:calc(var(--st) + 56px) 28px calc(var(--sb) + 40px);transform:translate(var(--dx),var(--dy));transition:transform 3s ease}
@@ -383,13 +384,13 @@ a.item{color:inherit;text-decoration:none}
 
 <script>
 'use strict';
-const VERSION = '1.82';
+const VERSION = '1.83';
 const AUTH_URL = 'https://www.dropbox.com/oauth2/authorize';
 const TOKEN_URL = 'https://api.dropboxapi.com/oauth2/token';
 const API = 'https://api.dropboxapi.com/2/';
 const CONTENT = 'https://content.dropboxapi.com/2/';
 const SCOPES = 'files.metadata.read files.content.read';
-const WRITE_SCOPE = 'files.content.write';      // solo per /_player/dati.json (preferiti e playlist), /_player/schede/ (bio e dischi), /_player/testi/ (testi da LRCLIB), /_batteria/ e /Remix/ (Remix)
+const WRITE_SCOPE = 'files.content.write';      // solo per /_player/dati.json (preferiti e playlist), /_player/schede/ (bio e dischi), /_player/testi/ (testi da LRCLIB), /_batteria/ e /Remix/ (Remix), /Podcast/ (episodi scaricati, v1.83)
 const REDIRECT_URI = location.origin + location.pathname;
 const LINK_TTL = 2 * 3600 * 1000;   // i link Dropbox durano 4 ore: li rinnoviamo molto prima
 const K = { updSkip: 'mx_upd_skip', user: 'mx_user_v1', userDirty: 'mx_user_dirty', scopes: 'mx_scopes', wantWrite: 'mx_want_write', reqScope: 'mx_req_scope', appKey: 'mx_app_key', refresh: 'mx_refresh', verifier: 'mx_verifier', state: 'mx_state', log: 'mx_log',
@@ -858,6 +859,7 @@ async function syncIndex(full = false) {
       for (const en of res.entries) {
         const tag = en['.tag'];
         if (tag === 'file') {
+          if (en.path_lower.startsWith('/podcast/')) continue;        // v1.83: episodi dei podcast scaricati, non musica
           if (INDEX_EXT.includes(ext(en.name))) { files[en.path_lower] = [en.path_display, en.size, en.rev, Date.parse(en.server_modified) || 0]; changed = true; }
         } else if (tag === 'deleted') {
           const p = en.path_lower;
@@ -3322,7 +3324,7 @@ function podElem() {
     if (!POD.ep) return;
     POD.tries = 0; POD.sys = 0; POD.by = null; POD.lastCt = el.currentTime; POD.lastProg = performance.now(); kaStop();
     if (el.playbackRate !== POD.rate) el.playbackRate = POD.rate;
-    if (POD.t0) { log(`▶ Podcast «${POD.ep.st}» · «${POD.ep.t}» da ${fmtTime(el.currentTime)} · partito in ${((performance.now() - POD.t0) / 1000).toFixed(1)} s${POD.rate !== 1 ? ' · velocità ' + podRateLabel() : ''}`); POD.t0 = 0; }
+    if (POD.t0) { log(`▶ Podcast «${POD.ep.st}» · «${POD.ep.t}» da ${fmtTime(el.currentTime)} · partito in ${((performance.now() - POD.t0) / 1000).toFixed(1)} s${(el.getAttribute('src') || '').startsWith('blob:') ? ' · dal telefono' : ''}${POD.rate !== 1 ? ' · velocità ' + podRateLabel() : ''}`); POD.t0 = 0; }
     POD.want = true;
     senStart(); podWatchOn(); podMediaSession(); podPaint();
   });
@@ -3360,7 +3362,12 @@ function podElem() {
     podSaveProg(true, true); log(`■ Podcast finito: «${POD.ep.t}»`);
     podWatchOff(); updatePosition(); podPaint(); podRefreshRows();
   });
-  on('error', () => { if (!POD.ep || !el.getAttribute('src')) return; POD.by = null; podRetry(`errore ${el.error ? el.error.code : '?'}`); });
+  on('error', () => {
+    if (!POD.ep || !el.getAttribute('src')) return;
+    POD.by = null;
+    if (el.getAttribute('src').startsWith('blob:')) { POD.noLocal = podKey(POD.ep.sid, POD.ep.k); log(`Podcast: il file scaricato non si legge (errore ${el.error ? el.error.code : '?'}), passo allo streaming`); }
+    podRetry(`errore ${el.error ? el.error.code : '?'}`);
+  });
   on('waiting', () => {
     if (!POD.ep || POD.t0 || !POD.want || el.seeking) return;
     if (performance.now() - POD.waitLog > 15000) { POD.waitLog = performance.now(); log('Podcast: in attesa di dati (rete lenta?)'); }
@@ -3372,18 +3379,24 @@ function podLoad(at) {
   const e = POD.ep, el = podElem(); if (!e) return;
   clearTimeout(POD.retryT); POD.retryT = 0; POD.want = true; POD.t0 = performance.now(); POD.lastGood = at || 0; podWatchOn();
   POD.seekTo = at > 3 ? at : null;
-  el.defaultPlaybackRate = POD.rate; el.src = e.u;
-  const p = el.play();
-  if (p && p.catch) p.catch(err => {
-    if (err.name === 'AbortError' || el.getAttribute('src') !== e.u || el.error) return;
-    log(`Podcast: partenza non riuscita (${err.name})`); POD.t0 = 0; POD.want = false; podPaint();
-    if (err.name === 'NotAllowedError') toast('Tocca ▶ per ascoltare');
-  });
+  const go = src => {
+    if (POD.ep !== e) return;
+    el.defaultPlaybackRate = POD.rate; el.src = src;
+    const p = el.play();
+    if (p && p.catch) p.catch(err => {
+      if (err.name === 'AbortError' || el.getAttribute('src') !== src || el.error) return;
+      log(`Podcast: partenza non riuscita (${err.name})`); POD.t0 = 0; POD.want = false; podPaint();
+      if (err.name === 'NotAllowedError') toast('Tocca ▶ per ascoltare');
+    });
+  };
+  // v1.83: scaricato → dal telefono (anche senza rete); se il file scaricato non va, torno allo streaming
+  if (pdlHas(e.sid, e.k) && POD.noLocal !== podKey(e.sid, e.k)) pdlUrl(e.sid, e.k).then(u => go(u || e.u)).catch(() => go(e.u));
+  else go(e.u);
   podPaint(); podMediaSession();
 }
 function podPlay(show, ep, from) {
   const u = podUrl(ep && ep.u); if (!show || !u) { toast('Episodio non disponibile'); return; }
-  if (navOff()) { toast('Senza rete: i podcast non sono disponibili'); return; }
+  if (navOff() && !pdlHas(show.id, ep.k)) { toast('Senza rete: si ascoltano solo gli episodi scaricati'); return; }
   if (POD.ep && POD.ep.sid === show.id && POD.ep.k === ep.k && from == null) {
     if (podConn()) { toast('Collegamento in corso…'); return; }        // v1.81: un secondo tocco mentre si collega non lo mette in pausa
     podToggle(); return;
@@ -3400,6 +3413,8 @@ function podPlay(show, ep, from) {
 }
 async function podPlayK(show, k, ep, from) {      // dall'elenco: se mancano i dati dell'episodio li scarico (dentro il tocco sblocco il lettore)
   podUnlock();
+  const dm = pdlMeta(show.id, k);
+  if (!(ep && podUrl(ep.u)) && dm) ep = { k, t: dm.t, u: dm.u, dur: dm.dur, d: dm.d, desc: dm.desc };      // scaricato: ho già tutto
   if (ep && podUrl(ep.u)) { podPlay(show, ep, from); return; }
   try {
     const d = await podLoadShow(show.id), e = d.eps.find(x => x.k === k);
@@ -3551,14 +3566,26 @@ function podEpState(sid, ep) {
   return { txt: '', pct: 0 };
 }
 function podEpRow(show, ep, withShow) {
-  const key = podKey(show.id, ep.k), st = podEpState(show.id, ep);
+  const key = podKey(show.id, ep.k), st = podEpState(show.id, ep), ds = pdlState(show.id, ep.k), di = ds && ds.done ? 'dlOn' : 'dl';
   const meta = [withShow ? show.t : '', podDate(ep.d), ep.dur ? fmtLong(ep.dur) : '', ep.v ? 'video' : ''].filter(Boolean).join(' · ');
   return h('div', { class: 'item prow' + (st.done ? ' done' : ''), 'data-pod-ep': key },
     h('button', { class: 'rmain', 'aria-label': ep.t, onclick: () => podPlayK(show, ep.k, ep) },
       withShow ? podArt(show, 48) : h('span', { class: 'pplay', 'data-pod-ico': '', html: ic('play', 16) }),
       h('span', { class: 'txt' }, h('span', { class: 't1 pt1' }, ep.t), h('span', { class: 't2' }, meta),
-        h('span', { class: 't2 pst', 'data-pod-st': '' }, st.txt), h('span', { class: 'pbar', style: st.pct ? '' : 'display:none' }, h('span', { style: `width:${st.pct}%` })))),
+        h('span', { class: 't2 pst', 'data-pod-st': '' }, st.txt), h('span', { class: 't2 pdls', 'data-pdl-st': '' }, ds ? ds.txt : ''),
+        h('span', { class: 'pbar', style: st.pct ? '' : 'display:none' }, h('span', { style: `width:${st.pct}%` })))),
+    h('button', { class: 'ibtn pdlb' + (ds && !ds.fail ? ' on' : ''), 'data-pdl-btn': '', 'data-i': di, 'aria-label': ds ? (ds.done ? 'Scaricato' : ds.txt) : 'Scarica l\'episodio', html: ic(di, 20), onclick: () => pdlTap(show, ep) }),
     h('button', { class: 'ibtn', 'aria-label': 'Altre azioni sull\'episodio', html: ic('more', 22), onclick: () => podEpMenu(show, ep) }));
+}
+async function pdlTap(show, ep) {      // tasto ⬇ della riga: scarica; se è già scaricato o in download apre il menu
+  const m = pdlMeta(show.id, ep.k);
+  if (m && !m.fail) { podEpMenu(show, ep); return; }
+  if (m && m.fail) await pdlDelete(m.key, 'nuovo tentativo', false);
+  if (!podUrl(ep.u)) {
+    try { const d = await podLoadShow(show.id); ep = d.eps.find(x => x.k === ep.k) || ep; show = podShowMeta(show.id) || show; }
+    catch (err) { toast('Podcast non raggiungibile: ' + err.message); return; }
+  }
+  pdlStart(show, ep);
 }
 function podEpMenu(show, ep) {
   const pr = podProg(show.id, ep.k), cur = POD.ep && POD.ep.sid === show.id && POD.ep.k === ep.k, at = pr && !pr[3] ? pr[0] : 0;
@@ -3569,6 +3596,12 @@ function podEpMenu(show, ep) {
   if (at > 10 || cur || (pr && pr[3])) items.push(sAct('refresh', 'Ascolta dall\'inizio', () => podPlayK(show, ep.k, ep, 0)));
   items.push(pr && pr[3] ? sAct('x', 'Segna come non ascoltato', () => podMark(show, ep, false)) : sAct('check', 'Segna come ascoltato', () => podMark(show, ep, true)));
   if (!cur && at > 10) items.push(sAct('trash', 'Togli da «Continua ad ascoltare»', () => podForget(show, ep)));
+  const dm = pdlMeta(show.id, ep.k);      // v1.83: download
+  if (!dm) items.push(sAct('dl', 'Scarica l\'episodio', () => pdlTap(show, ep)));
+  else if (dm.fail) items.push(sAct('dl', 'Riprova a scaricare', () => pdlTap(show, ep)));
+  if (dm) items.push(sAct('x', dm.done ? 'Togli il download (dal telefono e da Dropbox)' : 'Annulla il download', async () => {
+    if (!(await pdlDelete(dm.key, dm.done ? 'tolto a mano' : 'download annullato'))) toast('Lo stai ascoltando dal telefono: toglilo dopo'); else toast(dm.done ? 'Download tolto' : 'Download annullato');
+  }));
   if (NAV[NAV.length - 1].v !== 'pshow') items.push(sAct('podcast', 'Vai al podcast', () => go({ v: 'pshow', id: show.id })));
   openSheet(ep.t, items);
 }
@@ -3622,13 +3655,14 @@ function podListKids() {
 function podHomeKids() {
   const L = POD.list;
   const out = [h('div', { class: 'box', 'data-pod-now': '', style: 'margin-top:12px' + (POD.ep ? '' : ';display:none') }, ...podNowKids())];
+  const cont = L ? podContinue() : [];
+  if (cont.length) out.push(h('div', { class: 'sec-h' }, 'Continua ad ascoltare'), ...cont.map(x => podEpRow(x.show, x.ep, true)));
+  out.push(...pdlHomeKids());                   // v1.83: scaricati (anche senza rete e senza elenco)
   if (!L) {
     out.push(h('p', { class: 'mut', style: 'margin-top:16px' }, POD.listErr ? `Elenco dei podcast non raggiungibile (${POD.listErr}).` : 'Carico l\'elenco dei podcast…'));
     if (POD.listErr) out.push(h('button', { class: 'btn sec', onclick: () => podLoadList(true).then(podRefreshHome) }, 'Riprova'));
     return out;
   }
-  const cont = podContinue();
-  if (cont.length) out.push(h('div', { class: 'sec-h' }, 'Continua ad ascoltare'), ...cont.map(x => podEpRow(x.show, x.ep, true)));
   const fol = podFollowed().map(id => POD.byId.get(id)).filter(Boolean);
   out.push(h('div', { class: 'sec-h' }, 'I tuoi podcast'));
   if (fol.length) {
@@ -3695,7 +3729,8 @@ function podBigKids() {
       h('button', { class: 'playbig', 'data-pod-pp': '', 'aria-label': on ? 'Pausa' : 'Riproduci', onclick: podToggle, html: ic(on ? 'pause' : 'play', 30) }),
       btn('fwd30', 'Avanti di 30 secondi', () => podSkip(30)),
       h('button', { class: 'ibtn', 'aria-label': 'Modalità schermo', html: ic('screen', 24), onclick: stageOpen })),
-    e.desc ? h('p', { class: 'small mut pdesc', style: 'margin-top:20px' }, e.desc) : null,
+    h('div', { 'data-pdl-big': '', style: 'margin-top:18px' }, ...pdlBigKids()),
+    e.desc ? h('p', { class: 'small mut pdesc', style: 'margin-top:16px' }, e.desc) : null,
     h('div', { class: 'btnrow', style: 'margin-top:18px' }, h('button', { class: 'btn sec', onclick: () => { podStop('tasto Spegni'); history.back(); } }, curTrack() ? 'Spegni il podcast e torna alla musica' : 'Spegni il podcast'))];
 }
 function viewPodNow() { const e = POD.ep; return [NAV.length > 1 ? backBtnLabeled(prevLabel()) : null, h('div', { 'data-pod-big': '', 'data-k': e ? podKey(e.sid, e.k) : '' }, ...podBigKids())]; }
@@ -3719,6 +3754,9 @@ function podPaintRow(row) {
   const s = row.querySelector('[data-pod-st]'); if (s) s.textContent = st.txt;
   const bar = row.querySelector('.pbar'); if (bar) { bar.style.display = st.pct ? '' : 'none'; bar.firstChild.style.width = st.pct + '%'; }
   const ico = row.querySelector('[data-pod-ico]'); if (ico) ico.innerHTML = ic(cur && podOn() ? 'eq' : 'play', 16);
+  const ds = pdlState(sid, k), dt = row.querySelector('[data-pdl-st]'); if (dt) dt.textContent = ds ? ds.txt : '';
+  const db = row.querySelector('[data-pdl-btn]');
+  if (db) { const want = ds && ds.done ? 'dlOn' : 'dl'; if (db.dataset.i !== want) { db.dataset.i = want; db.innerHTML = ic(want, 20); } db.classList.toggle('on', !!ds && !ds.fail); db.setAttribute('aria-label', ds ? (ds.done ? 'Scaricato' : ds.txt) : 'Scarica l\'episodio'); }
 }
 function podRefreshRows() { document.querySelectorAll('[data-pod-ep]').forEach(podPaintRow); }
 function podPaint() {
@@ -3745,6 +3783,216 @@ function podMini() {
     if (e.img) box.append(h('img', { src: podThumb(e.img, 160), alt: '', onerror: ev => ev.target.remove() }));
   }
   $('miniProg').style.width = podPct() + '%'; setPP();
+}
+
+/* ---------------- podcast scaricati (v1.83) ----------------
+   «Scarica» su un episodio: Basalto chiede a Dropbox di prendere il file dal sito del podcast (files/save_url: lo
+   scaricano i server di Dropbox, quindi funziona con qualsiasi podcast e Basalto resta collegato solo a Dropbox e al suo
+   sito) e di salvarlo nella cartella dell'app, in /Podcast/<podcast>/<episodio>.mp3; poi lo copia sul telefono a pezzi da
+   8 MB (archivio a parte rispetto ai brani scaricati, che non lo toccano). Il nome del file usa solo codici (niente titoli).
+   Si ascolta dal telefono, anche senza rete; il punto di ripresa è lo stesso dello streaming.
+   Cancellazione: a mano («Togli il download») o da sola 24 ore dopo averlo finito, dal telefono e da Dropbox.
+   La cartella /Podcast non entra nella libreria. */
+const PDL_DIR = '/Podcast/', PDL_DB = 'basalto-podcast', PDL_KEEP = 24 * 3600e3, PDL_MAX = 700 * 1048576;
+const PDL = { db: null, ready: null, meta: new Map(), urls: new Map(), run: false, cur: null, retry: null, paintT: null, cleanAt: 0 };
+const PDL_MIME = { mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac', mp4: 'video/mp4', m4v: 'video/mp4' };
+const pdlMeta = (sid, k) => PDL.meta.get(podKey(sid, k));
+const pdlHas = (sid, k) => { const m = pdlMeta(sid, k); return !!(m && m.done); };
+const pdlPath = m => PDL_DIR + m.sid + '/' + m.k + '.' + m.ext;
+function pdlExt(u) { const m = /\.(mp3|m4a|aac|mp4|m4v)$/i.exec(String(u || '').split(/[?#]/)[0]); return m ? m[1].toLowerCase() : 'mp3'; }
+function pdlOpen() {
+  if (PDL.ready) return PDL.ready;
+  PDL.ready = new Promise(res => {
+    let rq; try { rq = indexedDB.open(PDL_DB, 1); } catch (e) { res(null); return; }
+    rq.onupgradeneeded = () => { const db = rq.result; if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta', { keyPath: 'key' }); if (!db.objectStoreNames.contains('parts')) db.createObjectStore('parts'); };
+    rq.onsuccess = () => { PDL.db = rq.result; res(PDL.db); };
+    rq.onerror = rq.onblocked = () => res(null);
+  });
+  return PDL.ready;
+}
+async function pdlLoad() {
+  const db = await pdlOpen(); if (!db) return;
+  const all = await idbReq(db.transaction('meta').objectStore('meta').getAll()).catch(() => []);
+  for (const m of all) PDL.meta.set(m.key, m);
+  const done = all.filter(m => m.done);
+  if (done.length) log(`Podcast scaricati: ${plural(done.length, 'episodio', 'episodi')} sul telefono · ${offBytes(done.reduce((n, m) => n + m.got, 0))}`);
+}
+async function pdlPut(m) { const tx = PDL.db.transaction('meta', 'readwrite'); tx.objectStore('meta').put(m); await idbDone(tx); PDL.meta.set(m.key, m); }
+async function pdlPutPart(m, blob) {
+  const nm = Object.assign({}, m, { n: m.n + 1, got: m.got + blob.size });
+  const tx = PDL.db.transaction(['parts', 'meta'], 'readwrite');
+  tx.objectStore('parts').put(blob, [m.key, m.n]); tx.objectStore('meta').put(nm);
+  await idbDone(tx); Object.assign(m, nm); PDL.meta.set(m.key, m);
+}
+async function pdlDropParts(m) {
+  const tx = PDL.db.transaction(['parts', 'meta'], 'readwrite');
+  tx.objectStore('parts').delete(IDBKeyRange.bound([m.key, 0], [m.key, Infinity]));
+  Object.assign(m, { n: 0, got: 0, done: false }); tx.objectStore('meta').put(m);
+  await idbDone(tx); PDL.meta.set(m.key, m);
+}
+// l'episodio scaricato, pronto per il lettore (rimanda ai pezzi sul disco: niente copia in memoria)
+async function pdlUrl(sid, k) {
+  const key = podKey(sid, k), c = PDL.urls.get(key); if (c) return c;
+  const m = PDL.meta.get(key); if (!m || !m.done || !(await pdlOpen())) return null;
+  const parts = await idbReq(PDL.db.transaction('parts').objectStore('parts').getAll(IDBKeyRange.bound([key, 0], [key, Infinity])));
+  const b = new Blob(parts, { type: PDL_MIME[m.ext] || 'audio/mpeg' });
+  if (parts.length !== m.n || b.size !== m.got) { log(`Podcast scaricati: «${m.t}» incompleto sul telefono (${parts.length}/${m.n} pezzi), lo riscarico`); await pdlDropParts(m); pdlRun(); return null; }
+  const url = URL.createObjectURL(b); PDL.urls.set(key, url); return url;
+}
+const pdlPlayingFrom = key => !!(POD.ep && podKey(POD.ep.sid, POD.ep.k) === key && POD.el && (POD.el.getAttribute('src') || '').startsWith('blob:'));
+async function pdlDelete(key, why, fromDropbox = true) {
+  const m = PDL.meta.get(key); if (!m) return false;
+  if (pdlPlayingFrom(key)) return false;                             // lo stai ascoltando dal telefono: aspetto
+  if (PDL.cur && PDL.cur.key === key) { PDL.cur.drop = true; try { PDL.cur.ctrl.abort(); } catch (e) {} }
+  const u = PDL.urls.get(key); if (u) { URL.revokeObjectURL(u); PDL.urls.delete(key); }
+  if (await pdlOpen()) {
+    const tx = PDL.db.transaction(['meta', 'parts'], 'readwrite');
+    tx.objectStore('meta').delete(key); tx.objectStore('parts').delete(IDBKeyRange.bound([key, 0], [key, Infinity]));
+    await idbDone(tx).catch(e => log('Podcast scaricati: cancellazione dal telefono non riuscita (' + e.message + ')'));
+  }
+  PDL.meta.delete(key);
+  let dbx = '';
+  if (fromDropbox && m.size && canWrite() && linked() && !navOff()) {
+    try { await api('files/delete_v2', { path: pdlPath(m) }); dbx = ' e da Dropbox'; }
+    catch (e) { dbx = e.status === 409 ? '' : ' (su Dropbox resta: ' + e.message.slice(0, 80) + ')'; }
+  }
+  log(`🗑 Podcast: tolto «${m.st}» · «${m.t}» dal telefono${dbx} · ${why}${m.got ? ' · liberati ' + offBytes(m.got) : ''}`);
+  pdlPaint(); if (NAV[NAV.length - 1].v === 'podcast') podRefreshHome(); return true;
+}
+function pdlStart(show, ep) {
+  const u = podUrl(ep && ep.u);
+  if (!show || !u || !POD_ID.test(show.id || '')) { toast('Episodio non disponibile'); return; }
+  if (!canWrite()) { toast('Per scaricare serve il salvataggio su Dropbox: in Impostazioni tocca «Ricollega con il salvataggio»'); return; }
+  const key = podKey(show.id, ep.k), old = PDL.meta.get(key);
+  if (old && !old.fail) { toast(old.done ? 'Già scaricato' : 'Download già in corso'); return; }
+  pdlOpen().then(async db => {
+    if (!db) { toast('Archivio del telefono non disponibile'); return; }
+    const m = { key, sid: show.id, k: String(ep.k), t: String(ep.t || 'Episodio').slice(0, 300), st: String(show.t || ''), img: podImg(show.img), dur: ep.dur || 0, d: ep.d || 0,
+      desc: String(ep.desc || '').slice(0, 700), u, ext: pdlExt(u), size: 0, got: 0, n: 0, done: false, at: Date.now(), tries: 0, err: '', fail: false, phase: 'coda' };
+    await pdlPut(m);
+    log(`⬇ Podcast: da scaricare «${m.st}» · «${m.t}»`); toast(navOff() ? 'Si scaricherà appena c\'è rete' : 'Download avviato');
+    offPersist(); pdlPaint(); if (NAV[NAV.length - 1].v === 'podcast') podRefreshHome(); pdlRun();
+  }).catch(e => toast('Download non avviato: ' + e.message));
+}
+async function pdlRun() {
+  if (PDL.run || !linked()) return;
+  PDL.run = true; let later = false;
+  try {
+    for (;;) {
+      if (navOff()) { later = true; break; }
+      const m = [...PDL.meta.values()].filter(x => !x.done && !x.fail).sort((a, b) => a.at - b.at)[0]; if (!m) break;
+      try { await pdlFetch(m); }
+      catch (e) {
+        const cur = PDL.cur; PDL.cur = null;
+        if (cur && cur.drop) continue;                                        // tolto mentre si scaricava
+        if (e instanceof NeedLogin) { later = true; break; }
+        if (e && (e.name === 'QuotaExceededError' || /quota/i.test(e.message || ''))) { log('Podcast scaricati: spazio esaurito sul telefono'); toast('Spazio esaurito sul telefono'); m.fail = true; m.err = 'spazio esaurito'; await pdlPut(m); break; }
+        if (e instanceof TypeError || (e && e.name === 'AbortError')) { log(`Podcast scaricati: «${m.t}» interrotto (rete assente o instabile), riprende da dove era arrivato`); later = true; break; }
+        m.tries = (m.tries || 0) + 1; m.err = e.message.slice(0, 160); m.phase = 'coda';
+        if (m.tries >= 3) { m.fail = true; toast('Download non riuscito: ' + m.t.slice(0, 40)); }
+        log(`Podcast scaricati: «${m.t}» non riuscito (${m.err})${m.fail ? ', mi fermo' : ', riprovo'}`);
+        await pdlPut(m); if (!m.fail) await sleep(3000);
+      }
+    }
+  } finally { PDL.run = false; PDL.cur = null; pdlPaint(); }
+  clearTimeout(PDL.retry);
+  if (later) PDL.retry = setTimeout(pdlRun, 60000);
+}
+async function pdlFetch(m) {
+  const path = pdlPath(m);
+  const cur = PDL.cur = { key: m.key, got: m.got, ctrl: new AbortController(), t0: performance.now(), drop: false };
+  if (!m.size) {                       // 1) sul Dropbox: lo prende Dropbox dal sito del podcast
+    let md = null;
+    try { md = await api('files/get_metadata', { path }); } catch (e) { if (e.status !== 409) throw e; }
+    if (!md) {
+      m.phase = 'dropbox'; await pdlPut(m); pdlPaint();
+      const t0 = Date.now(), r = await api('files/save_url', { path, url: m.u });
+      let st = r['.tag'] === 'complete' ? r : null;
+      while (!st) {
+        await sleep(2500);
+        const j = await api('files/save_url/check_job_status', { async_job_id: r.async_job_id });
+        if (j['.tag'] === 'complete') st = j;
+        else if (j['.tag'] === 'failed') throw new Error('Dropbox non è riuscito a prendere il file (' + ((j.failed && j.failed['.tag']) || 'errore') + ')');
+        else if (Date.now() - t0 > 16 * 60e3) throw new Error('Dropbox non ha finito in 16 minuti');
+      }
+      md = st;
+      if (cur.drop) { try { await api('files/delete_v2', { path }); } catch (e) {} throw new Error('tolto mentre Dropbox lo prendeva'); }
+      log(`Podcast: «${m.t}» salvato su Dropbox da Dropbox stesso · ${mb(md.size || 0)} in ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+    }
+    if (!md.size || md.size < 50000 || md.size > PDL_MAX) {
+      try { await api('files/delete_v2', { path }); } catch (e) {}
+      throw new Error(`il file preso da Dropbox non sembra un episodio (${mb(md.size || 0)})`);
+    }
+    m.size = md.size; m.rev = md.rev || ''; await pdlPut(m);
+  }
+  // 2) sul telefono: dal Dropbox, a pezzi (un download interrotto riparte da dove era arrivato)
+  await offIdle(20000);
+  if (cur.drop) throw new Error('tolto');
+  m.phase = 'telefono'; const from = m.got; cur.t0 = performance.now();
+  pdlPaint();
+  let r;
+  for (let i = 0; i < 2; i++) {
+    const tok = await getToken();
+    r = await fetch(CONTENT + 'files/download', { method: 'POST', signal: cur.ctrl.signal, headers: Object.assign({ 'Authorization': 'Bearer ' + tok, 'Dropbox-API-Arg': hdrJson({ path }) }, m.got ? { 'Range': `bytes=${m.got}-` } : {}) });
+    if (r.status === 401 && i === 0) { accessToken = null; continue; }
+    break;
+  }
+  if (r.status === 409) { m.size = 0; await pdlDropParts(m); throw new Error('file non più su Dropbox, lo faccio riprendere'); }
+  if (!r.ok) throw new Error('Dropbox ' + r.status);
+  if (m.got && r.status !== 206) { try { cur.ctrl.abort(); } catch (x) {} await pdlDropParts(m); throw new Error('ripresa non riuscita, riparto da capo'); }
+  const reader = r.body.getReader(); let buf = [], bl = 0;
+  const flush = async () => { if (!bl) return; const b = new Blob(buf); buf = []; bl = 0; await pdlPutPart(m, b); };
+  for (;;) {
+    const { done, value } = await reader.read(); if (done) break;
+    buf.push(value); bl += value.length; cur.got += value.length; pdlPaintSoon();
+    if (bl >= OFF_PART) await flush();
+  }
+  await flush();
+  if (m.got !== m.size) { await pdlDropParts(m); throw new Error(`file incompleto (${m.got} byte su ${m.size})`); }
+  m.done = true; m.phase = 'ok'; m.err = ''; m.at2 = Date.now(); await pdlPut(m);
+  const sec = (performance.now() - cur.t0) / 1000;
+  log(`⬇ Podcast scaricato sul telefono: «${m.st}» · «${m.t}» · ${mb(m.got)}${from ? ` (ripreso da ${mb(from)})` : ''} in ${sec.toFixed(1)} s`);
+  PDL.cur = null; pdlPaint();
+  if (POD.ep && podKey(POD.ep.sid, POD.ep.k) === m.key) toast('Episodio scaricato: dal prossimo ▶ suona dal telefono');
+}
+// pulizia: 24 ore dopo averlo finito (anche su un altro dispositivo) lo tolgo dal telefono e da Dropbox
+async function pdlClean() {
+  if (Date.now() - PDL.cleanAt < 10 * 60e3) return; PDL.cleanAt = Date.now();
+  for (const [key, m] of [...PDL.meta]) {
+    const pr = podProg(m.sid, m.k);
+    if (pr && pr[3] && Date.now() - pr[2] > PDL_KEEP) await pdlDelete(key, 'ascoltato da più di 24 ore');
+  }
+}
+function pdlState(sid, k) {      // testo per la riga dell'episodio
+  const m = pdlMeta(sid, k); if (!m) return null;
+  if (m.done) return { txt: 'Scaricato', done: true };
+  if (m.fail) return { txt: 'Download non riuscito', fail: true };
+  if (navOff()) return { txt: 'Download in attesa della rete' };
+  if (m.phase === 'dropbox') return { txt: 'Dropbox sta prendendo l\'episodio…' };
+  if (m.phase === 'telefono' || m.got) { const got = PDL.cur && PDL.cur.key === m.key ? PDL.cur.got : m.got; return { txt: `Download ${m.size ? Math.min(99, Math.floor(got / m.size * 100)) : 0}%` }; }
+  return { txt: 'In coda per il download' };
+}
+function pdlPaintSoon() { if (!PDL.paintT) PDL.paintT = setTimeout(() => { PDL.paintT = null; pdlPaint(); }, 500); }
+function pdlPaint() {
+  podRefreshRows();
+  document.querySelectorAll('[data-pdl-big]').forEach(b => b.replaceChildren(...pdlBigKids()));
+  const sec = document.querySelector('[data-pdl-sum]'); if (sec) sec.textContent = pdlSummary();
+}
+function pdlSummary() {
+  const all = [...PDL.meta.values()], done = all.filter(m => m.done);
+  return `${plural(done.length, 'episodio', 'episodi')} sul telefono · ${offBytes(done.reduce((n, m) => n + m.got, 0))}${all.length > done.length ? ` · ${all.length - done.length} in download` : ''}`;
+}
+function pdlBigKids() {          // vista «In ascolto»: tasto Scarica o stato
+  const e = POD.ep; if (!e) return [];
+  const st = pdlState(e.sid, e.k);
+  if (!st || st.fail) return [h('button', { class: 'btn sec', onclick: () => { if (st) PDL.meta.delete(podKey(e.sid, e.k)); pdlStart({ id: e.sid, t: e.st, img: e.img }, e); } }, h('span', { html: ic('dl', 18), style: 'display:inline-flex;vertical-align:-3px;margin-right:6px' }), st ? 'Riprova a scaricare' : 'Scarica l\'episodio')];
+  return [h('div', { class: 'small mut', style: 'display:flex;align-items:center;gap:6px' }, h('span', { html: ic(st.done ? 'dlOn' : 'dl', 16), style: 'display:inline-flex;color:var(--acc)' }), st.done ? 'Scaricato sul telefono: si ascolta anche senza rete' : st.txt)];
+}
+function pdlHomeKids() {          // sezione «Scaricati» nella pagina Podcast (anche senza rete)
+  const list = [...PDL.meta.values()].sort((a, b) => b.at - a.at);
+  if (!list.length) return [];
+  return [h('div', { class: 'sec-h' }, 'Scaricati'), h('p', { class: 'small mut', style: 'margin:-4px 0 6px', 'data-pdl-sum': '' }, pdlSummary()),
+    ...list.map(m => podEpRow({ id: m.sid, t: m.st, img: m.img }, { k: m.k, t: m.t, dur: m.dur, d: m.d, u: m.u, desc: m.desc }, true))];
 }
 
 /* ---------------- ripresa dal punto interrotto ---------------- */
@@ -9091,7 +9339,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   log(`App aperta ${isStandalone() ? 'dalla schermata Home' : 'nel browser'} · v${VERSION}`);
   aliveCheck();
   try { await handleRedirect(); } catch (e) { bootError = 'Errore nel collegamento: ' + e.message; }
-  await Promise.all([loadCoverCache(), loadTagsDb(), offLoad()]);
+  await Promise.all([loadCoverCache(), loadTagsDb(), offLoad(), pdlLoad()]);
   buildLib(); applyCachedEmbedded();
   if (TDB.ready && !TDB.done) TDB.ready.then(() => { buildLib(); refreshViews(); });     // archivio dei tag lento: aggiorno appena è pronto
   render();
@@ -9100,6 +9348,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   setTimeout(swSetup, 3000);
   if (linked()) {
     podRestore();
+    setTimeout(pdlRun, 4000); setTimeout(pdlClean, 12000); setInterval(pdlClean, 30 * 60e3);      // v1.83: podcast scaricati
     restoreResumeIfNeeded();
     if (navigator.onLine === false) { log('Senza rete: libreria dalla memoria del telefono, suonano i brani scaricati'); offSoon(2000); }
     else { setTimeout(syncUD, 2500); await syncIndex(); applyCachedEmbedded(); setTimeout(prefetchCovers, 3000); }

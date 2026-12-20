@@ -59,6 +59,14 @@ v1.69: i testi restano anche fuori dal telefono e arrivano con i download.
 - Copia su Dropbox: ogni testo trovato su LRCLIB si salva anche in /_player/testi/ (un file .json con lo stesso percorso del brano), così resta se iOS svuota la memoria di Basalto e serve su ogni dispositivo. Ordine di ricerca: memoria del telefono → tag del FLAC → file .lrc accanto al brano → copia su Dropbox → LRCLIB. I testi che sono già nei tuoi file non vengono copiati. Senza permesso di scrittura restano solo sul telefono.
 - Download: dopo aver scaricato brani per l'ascolto senza rete (e a ogni apertura per quelli già scaricati) Basalto cerca anche i loro testi, uno alla volta e lasciando la precedenza alla musica; nel registro «Testi dei brani scaricati: N trovati su M cercati».
 
+v1.83: episodi dei podcast scaricabili, per ascoltarli senza rete.
+- Tasto ⬇ su ogni episodio (e «Scarica l'episodio» nel menu ⋯ e nella vista «In ascolto»). Basalto chiede a Dropbox di prendere il file dal sito del podcast (`files/save_url`: lo scaricano i server di Dropbox, quindi funziona con qualsiasi podcast) e di salvarlo nella cartella dell'app, in `/Podcast/<podcast>/<episodio>.mp3` (nomi fatti solo di codici); poi lo copia sul telefono a pezzi da 8 MB, in un archivio separato da quello dei brani scaricati. Se Dropbox risponde «download_failed» riprova da solo (fino a 3 volte); un download interrotto riparte da dove era arrivato.
+- Sicurezza: nessuna nuova regola nella pagina. Il telefono parla solo con Dropbox e con il sito di Basalto; il file lo prende Dropbox. Serve il permesso di scrittura già concesso (cartella dell'app). File più piccoli di 50 kB o più grandi di 700 MB vengono rifiutati e cancellati.
+- Ascolto: se l'episodio è scaricato suona dal telefono (anche senza rete; nel registro «· dal telefono»); se il file non si legge torna allo streaming. Il punto di ripresa è lo stesso. Senza rete si possono ascoltare solo gli episodi scaricati.
+- Nella pagina Podcast la sezione «Scaricati» (con lo spazio occupato) compare anche senza rete e senza elenco.
+- Cancellazione: «Togli il download» o «Annulla il download» nel menu ⋯ (dal telefono e da Dropbox); da sola 24 ore dopo averlo finito (anche se l'hai finito su un altro dispositivo). Mai mentre lo stai ascoltando dal telefono.
+- La cartella `/Podcast` non entra nella libreria.
+
 v1.82: nel menu ⋯ di un episodio iniziato c'è «Togli da «Continua ad ascoltare»»: l'episodio sparisce dalla lista e il punto di ripresa si azzera (se lo riapri riparte dall'inizio). «Togli» e «Segna come non ascoltato» lasciano una voce a 0 con l'ora invece di cancellarla, così la copia su Dropbox non rimette il vecchio punto (prima «Segna come non ascoltato» poteva tornare indietro dopo la sincronizzazione).
 
 v1.81: podcast, correzioni dal registro del 17 dicembre.
