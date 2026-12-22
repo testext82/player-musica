@@ -58,17 +58,6 @@
    "eps": 60,
    "ultimo": "2026-12-17"
   },
-  "a1435052305": {
-   "fonte": "apple:1435052305",
-   "feed": "https://feeds.simplecast.com/RZO2CfSP",
-   "apple": "1435052305",
-   "visto": "2026-12-22",
-   "etag": "W/\"f6f9f3ef1ef5c556f77e983b184f2fbc\"",
-   "lm": "Tue, 22 Dec 2026 11:00:18 GMT",
-   "esito": "ok",
-   "eps": 30,
-   "ultimo": "2026-12-22"
-  },
   "a1438449989": {
    "fonte": "apple:1438449989",
    "feed": "https://feeds.acast.com/public/shows/73fe3ede-5c5c-4850-96a8-30db8dbae8bf",
@@ -278,17 +267,7 @@
    "feed": "https://feeds.megaphone.fm/ISM3660516866",
    "apple": "1546749645",
    "visto": "2026-12-22",
-   "lm": "Tue, 22 Dec 2026 15:40:12 GMT",
-   "esito": "ok",
-   "eps": 100,
-   "ultimo": "2026-12-18"
-  },
-  "a1547953350": {
-   "fonte": "apple:1547953350",
-   "feed": "https://feeds.megaphone.fm/BCS2941287819",
-   "apple": "1547953350",
-   "visto": "2026-12-22",
-   "lm": "Fri, 18 Dec 2026 00:00:00 GMT",
+   "lm": "Tue, 22 Dec 2026 15:42:36 GMT",
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-18"
@@ -322,16 +301,6 @@
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-18"
-  },
-  "a1564137097": {
-   "fonte": "apple:1564137097",
-   "feed": "https://www.omnycontent.com/d/playlist/60311b15-274a-4e3f-8ba9-ac3000834f37/a972d12b-292b-4369-a051-ae3e00e3d463/ed32d273-3fbc-4e5d-88b7-ae3e00e3d488/podcast.rss",
-   "apple": "1564137097",
-   "visto": "2026-12-22",
-   "etag": "W/\"1090b5f1870d72acd69e50fa8d34f5e0b6a47ff3\"",
-   "esito": "ok",
-   "eps": 100,
-   "ultimo": "2026-12-22"
   },
   "a1568493219": {
    "fonte": "apple:1568493219",
@@ -483,17 +452,6 @@
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-20"
-  },
-  "a1732121464": {
-   "fonte": "apple:1732121464",
-   "feed": "https://feeds.simplecast.com/OZnscMgd",
-   "apple": "1732121464",
-   "visto": "2026-12-22",
-   "etag": "W/\"15610a977fa96255e3ce7c2854e9f64f\"",
-   "lm": "Wed, 16 Dec 2026 16:00:17 GMT",
-   "esito": "ok",
-   "eps": 30,
-   "ultimo": "2026-12-16"
   },
   "a1740515572": {
    "fonte": "apple:1740515572",
@@ -737,17 +695,6 @@
    "eps": 30,
    "ultimo": "2026-12-18"
   },
-  "a290928166": {
-   "fonte": "apple:290928166",
-   "feed": "https://feeds.simplecast.com/x2vX50AK",
-   "apple": "290928166",
-   "visto": "2026-12-22",
-   "etag": "W/\"844fcbda920d3ed127ec7e84e4da7e70\"",
-   "lm": "Tue, 22 Dec 2026 13:00:20 GMT",
-   "esito": "ok",
-   "eps": 30,
-   "ultimo": "2026-12-22"
-  },
   "a501023973": {
    "fonte": "apple:501023973",
    "feed": "https://feeds.megaphone.fm/mistergadgetdaily",
@@ -790,16 +737,6 @@
    "eps": 11,
    "ultimo": "2026-11-03"
   },
-  "a6828918982": {
-   "fonte": "apple:6828918982",
-   "feed": "https://feeds.megaphone.fm/BCS5341846304",
-   "apple": "6828918982",
-   "visto": "2026-12-22",
-   "lm": "Tue, 22 Dec 2026 10:10:26 GMT",
-   "esito": "ok",
-   "eps": 38,
-   "ultimo": "2026-12-21"
-  },
   "a6839525238": {
    "fonte": "apple:6839525238",
    "feed": "https://feeds.megaphone.fm/AMCS9249256638",
@@ -810,15 +747,14 @@
    "eps": 7,
    "ultimo": "2026-12-09"
   },
-  "a6840968026": {
-   "fonte": "apple:6840968026",
-   "feed": "https://feeds.megaphone.fm/IPS9580381924",
-   "apple": "6840968026",
-   "visto": "2026-12-20",
-   "lm": "Fri, 18 Dec 2026 08:23:08 GMT",
+  "acronimi": {
+   "fonte": "apple:1840682596",
+   "feed": "https://feeds.megaphone.fm/AMCS5550572619",
+   "apple": "1840682596",
+   "lm": "Mon, 21 Sep 2026 14:17:05 GMT",
    "esito": "ok",
-   "eps": 4,
-   "ultimo": "2026-12-18"
+   "eps": 41,
+   "ultimo": "2026-06-08"
   },
   "adaltavoce": {
    "fonte": "rai:adaltavoce",
@@ -826,6 +762,16 @@
    "esito": "ok",
    "eps": 1,
    "ultimo": "2026-12-21"
+  },
+  "ainostrigiorni": {
+   "fonte": "apple:1848898972",
+   "feed": "https://www.spreaker.com/show/6773664/episodes/feed",
+   "apple": "1848898972",
+   "etag": "W/\"ab364c1745a46615f35b13bbb9065aa7\"",
+   "lm": "Sun, 13 Dec 2026 11:06:53 GMT",
+   "esito": "ok",
+   "eps": 13,
+   "ultimo": "2026-11-26"
   },
   "alfabetorock": {
    "fonte": "apple:1506279896",
@@ -837,6 +783,15 @@
    "eps": 92,
    "ultimo": "2026-12-18"
   },
+  "allegramente": {
+   "fonte": "apple:1887861136",
+   "feed": "https://feeds.megaphone.fm/IPS4122845230",
+   "apple": "1887861136",
+   "lm": "Fri, 09 Oct 2026 07:00:00 GMT",
+   "esito": "ok",
+   "eps": 4,
+   "ultimo": "2026-10-09"
+  },
   "altriorienti": {
    "fonte": "apple:1648645980",
    "feed": "https://feeds.megaphone.fm/BCS4111321912",
@@ -845,6 +800,25 @@
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-21"
+  },
+  "andreadoria": {
+   "fonte": "apple:1631506090",
+   "feed": "https://feeds.megaphone.fm/BCS5989190285",
+   "apple": "1631506090",
+   "lm": "Wed, 29 Jul 2026 19:13:22 GMT",
+   "esito": "ok",
+   "eps": 7,
+   "ultimo": "2022-06-27"
+  },
+  "assante": {
+   "fonte": "apple:1575380800",
+   "feed": "https://www.repubblica.it/servizi/rss/musica_2017.xml",
+   "apple": "1575380800",
+   "etag": "\"156f9-55babc89e699a\"",
+   "lm": "Mon, 16 Oct 2017 15:37:26 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2015-11-14"
   },
   "astrosemplice": {
    "fonte": "apple:1506717280",
@@ -865,6 +839,15 @@
    "eps": 29,
    "ultimo": "2026-12-22"
   },
+  "bambu": {
+   "fonte": "apple:1680681961",
+   "feed": "https://feeds.megaphone.fm/BCS9682010298",
+   "apple": "1680681961",
+   "lm": "Tue, 28 Jul 2026 21:33:47 GMT",
+   "esito": "ok",
+   "eps": 10,
+   "ultimo": "2024-05-08"
+  },
   "barbero": {
    "fonte": "apple:1501956064",
    "feed": "https://www.spreaker.com/show/4255213/episodes/feed",
@@ -874,6 +857,15 @@
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-07-19"
+  },
+  "basaglia": {
+   "fonte": "apple:1787151739",
+   "feed": "https://feeds.megaphone.fm/basaglia-e-i-suoi",
+   "apple": "1787151739",
+   "lm": "Tue, 17 Nov 2026 14:10:22 GMT",
+   "esito": "ok",
+   "eps": 5,
+   "ultimo": "2024-12-27"
   },
   "blackbox": {
    "fonte": "apple:1648334875",
@@ -902,6 +894,26 @@
    "eps": 100,
    "ultimo": "2026-12-22"
   },
+  "cacciaracconta": {
+   "fonte": "apple:1584788102",
+   "feed": "https://feeds.simplecast.com/Fr5qAQjx",
+   "apple": "1584788102",
+   "etag": "W/\"e3efac9f9d253c3e096c23716e8b0201\"",
+   "lm": "Mon, 21 Dec 2026 16:00:18 GMT",
+   "esito": "ok",
+   "eps": 30,
+   "ultimo": "2026-12-21"
+  },
+  "cacciatorelibri": {
+   "fonte": "apple:672288149",
+   "feed": "https://feeds.simplecast.com/PZJfeyt0",
+   "apple": "672288149",
+   "etag": "W/\"1aecdda1c585463771af9d56aad34494\"",
+   "lm": "Sat, 19 Dec 2026 06:06:39 GMT",
+   "esito": "ok",
+   "eps": 30,
+   "ultimo": "2026-12-19"
+  },
   "calciostoria": {
    "fonte": "apple:1771308908",
    "feed": "https://media.rss.com/paolo-ferrari/feed.xml",
@@ -912,6 +924,15 @@
    "eps": 46,
    "ultimo": "2026-07-10"
   },
+  "capitalismo": {
+   "fonte": "apple:1896899681",
+   "feed": "https://feeds.megaphone.fm/ISOS3237012815",
+   "apple": "1896899681",
+   "lm": "Mon, 14 Sep 2026 14:41:12 GMT",
+   "esito": "ok",
+   "eps": 4,
+   "ultimo": "2026-06-09"
+  },
   "cennistorici": {
    "fonte": "apple:1756062803",
    "feed": "https://www.omnycontent.com/d/playlist/60311b15-274a-4e3f-8ba9-ac3000834f37/73cf63ba-3e89-4257-971e-b1a40105abd8/e1fed94e-ef28-48ef-bfbb-b1a40105ac11/podcast.rss",
@@ -919,6 +940,16 @@
    "etag": "W/\"26e8b25681999023bd6f99466184edcfeb4334c3\"",
    "esito": "ok",
    "eps": 100,
+   "ultimo": "2026-12-22"
+  },
+  "centomilan": {
+   "fonte": "apple:1435052305",
+   "feed": "https://feeds.simplecast.com/RZO2CfSP",
+   "apple": "1435052305",
+   "etag": "W/\"f6f9f3ef1ef5c556f77e983b184f2fbc\"",
+   "lm": "Tue, 22 Dec 2026 11:00:18 GMT",
+   "esito": "ok",
+   "eps": 30,
    "ultimo": "2026-12-22"
   },
   "chiedilo": {
@@ -931,6 +962,43 @@
    "eps": 100,
    "ultimo": "2026-12-16"
   },
+  "cittadeivivi": {
+   "fonte": "apple:1588870514",
+   "feed": "https://feeds.megaphone.fm/BCS4050757518",
+   "apple": "1588870514",
+   "lm": "Sat, 01 Aug 2026 03:56:18 GMT",
+   "esito": "ok",
+   "eps": 10,
+   "ultimo": "2025-10-30"
+  },
+  "comodino": {
+   "fonte": "apple:1676929022",
+   "feed": "https://feeds.megaphone.fm/IPS6401623780",
+   "apple": "1676929022",
+   "lm": "Tue, 15 Dec 2026 09:40:12 GMT",
+   "esito": "ok",
+   "eps": 59,
+   "ultimo": "2026-12-15"
+  },
+  "condo": {
+   "fonte": "apple:1650816753",
+   "feed": "https://video.repubblica.it/php/services/podcast.php?skip=0&max=50&domain=repubblicatv&force=dcmgpd&refresh=dcmgpd&category_name=dieci-in-condo",
+   "apple": "1650816753",
+   "lm": "Tue, 22 Dec 2026 15:44:21 GMT",
+   "esito": "ok",
+   "eps": 50,
+   "ultimo": "2024-05-27"
+  },
+  "corriereracconta": {
+   "fonte": "apple:6822784208",
+   "feed": "https://www.spreaker.com/show/5923710/episodes/feed",
+   "apple": "6822784208",
+   "etag": "W/\"870c2a06041274a9a99e256ba3a6013d\"",
+   "lm": "Sun, 13 Dec 2026 11:06:53 GMT",
+   "esito": "ok",
+   "eps": 19,
+   "ultimo": "2026-11-03"
+  },
   "cosemoltoumane": {
    "fonte": "apple:1544521916",
    "feed": "https://feeds.megaphone.fm/cosemoltoumane",
@@ -939,6 +1007,15 @@
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-21"
+  },
+  "cripto": {
+   "fonte": "apple:1650534351",
+   "feed": "https://feeds.megaphone.fm/ISOS5751633161",
+   "apple": "1650534351",
+   "lm": "Wed, 16 Dec 2026 04:02:31 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-16"
   },
   "dailycogito": {
    "fonte": "apple:1435289295",
@@ -995,6 +1072,15 @@
    "eps": 100,
    "ultimo": "2026-12-18"
   },
+  "democracy": {
+   "fonte": "apple:6828918982",
+   "feed": "https://feeds.megaphone.fm/BCS5341846304",
+   "apple": "6828918982",
+   "lm": "Tue, 22 Dec 2026 10:10:26 GMT",
+   "esito": "ok",
+   "eps": 38,
+   "ultimo": "2026-12-21"
+  },
   "demoni": {
    "fonte": "apple:1409782375",
    "feed": "https://feeds.megaphone.fm/GLT3161191846",
@@ -1013,6 +1099,52 @@
    "eps": 65,
    "ultimo": "2026-12-15"
   },
+  "diabolica": {
+   "fonte": "apple:1688732551",
+   "feed": "https://www.spreaker.com/show/5864440/episodes/feed",
+   "apple": "1688732551",
+   "etag": "W/\"f2ffe6e3f467b546a7054fe40a5ea306\"",
+   "lm": "Sun, 13 Dec 2026 11:06:53 GMT",
+   "esito": "ok",
+   "eps": 8,
+   "ultimo": "2023-07-02"
+  },
+  "diabolik": {
+   "fonte": "apple:1586551902",
+   "feed": "https://feeds.megaphone.fm/BCS7355935843",
+   "apple": "1586551902",
+   "lm": "Wed, 29 Jul 2026 03:03:45 GMT",
+   "esito": "ok",
+   "eps": 7,
+   "ultimo": "2021-10-09"
+  },
+  "diariovaticano": {
+   "fonte": "apple:1799530504",
+   "feed": "https://feeds.megaphone.fm/BCS8490947702",
+   "apple": "1799530504",
+   "lm": "Thu, 30 Jul 2026 02:50:37 GMT",
+   "esito": "ok",
+   "eps": 17,
+   "ultimo": "2025-05-12"
+  },
+  "diconocinema": {
+   "fonte": "apple:1834950653",
+   "feed": "https://feeds.megaphone.fm/dicono-che-e-bello-a-venezia",
+   "apple": "1834950653",
+   "lm": "Thu, 17 Dec 2026 17:08:03 GMT",
+   "esito": "ok",
+   "eps": 93,
+   "ultimo": "2026-12-17"
+  },
+  "diconodite": {
+   "fonte": "apple:1694781056",
+   "feed": "https://feeds.megaphone.fm/BCS3498945429",
+   "apple": "1694781056",
+   "lm": "Fri, 18 Dec 2026 12:40:59 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-18"
+  },
   "digitalia": {
    "fonte": "apple:313971769",
    "feed": "https://digitalia.fm/feeds/digitalia.xml",
@@ -1022,6 +1154,15 @@
    "esito": "ok",
    "eps": 28,
    "ultimo": "2026-12-21"
+  },
+  "disanapianta": {
+   "fonte": "apple:1730757006",
+   "feed": "https://feeds.megaphone.fm/BCS7282503026",
+   "apple": "1730757006",
+   "lm": "Wed, 29 Jul 2026 22:45:22 GMT",
+   "esito": "ok",
+   "eps": 12,
+   "ultimo": "2025-07-16"
   },
   "disinformatico": {
    "fonte": "apple:203842628",
@@ -1033,6 +1174,15 @@
    "eps": 100,
    "ultimo": "2026-12-14"
   },
+  "dovenessuno": {
+   "fonte": "apple:1703000388",
+   "feed": "https://feeds.megaphone.fm/BCS6655402097",
+   "apple": "1703000388",
+   "lm": "Thu, 30 Jul 2026 04:52:14 GMT",
+   "esito": "ok",
+   "eps": 12,
+   "ultimo": "2025-06-04"
+  },
   "duedidenari": {
    "fonte": "apple:1278866964",
    "feed": "https://feeds.simplecast.com/BPedqIhd",
@@ -1043,6 +1193,35 @@
    "eps": 30,
    "ultimo": "2026-12-22"
   },
+  "effettogiorno": {
+   "fonte": "apple:719431928",
+   "feed": "https://feeds.simplecast.com/nnDWlrqL",
+   "apple": "719431928",
+   "etag": "W/\"8c6bf0e285999f06519a1ccb622d13e2\"",
+   "lm": "Tue, 22 Dec 2026 14:00:18 GMT",
+   "esito": "ok",
+   "eps": 30,
+   "ultimo": "2026-12-22"
+  },
+  "effettonotte": {
+   "fonte": "apple:719431987",
+   "feed": "https://feeds.simplecast.com/1W10qlsz",
+   "apple": "719431987",
+   "etag": "W/\"cc005304435e0f598fa3ef3610a3a6f6\"",
+   "lm": "Mon, 21 Dec 2026 22:00:18 GMT",
+   "esito": "ok",
+   "eps": 30,
+   "ultimo": "2026-12-21"
+  },
+  "elalamein": {
+   "fonte": "apple:1641860451",
+   "feed": "https://feeds.megaphone.fm/BCS7632057350",
+   "apple": "1641860451",
+   "lm": "Wed, 29 Jul 2026 07:07:29 GMT",
+   "esito": "ok",
+   "eps": 7,
+   "ultimo": "2022-08-29"
+  },
   "elisa": {
    "fonte": "apple:1628126740",
    "feed": "https://anchor.fm/s/113597d60/podcast/rss",
@@ -1051,6 +1230,15 @@
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-16"
+  },
+  "esempioguerra": {
+   "fonte": "apple:1729558090",
+   "feed": "https://feeds.megaphone.fm/BCS6129398578",
+   "apple": "1729558090",
+   "lm": "Wed, 29 Jul 2026 22:36:08 GMT",
+   "esito": "ok",
+   "eps": 8,
+   "ultimo": "2024-02-29"
   },
   "essential": {
    "fonte": "apple:1705847056",
@@ -1061,6 +1249,16 @@
    "eps": 100,
    "ultimo": "2026-12-22"
   },
+  "essereeavere": {
+   "fonte": "apple:303783921",
+   "feed": "https://feeds.simplecast.com/m9jHnB18",
+   "apple": "303783921",
+   "etag": "W/\"344b37473021d89d367dae51a58359c0\"",
+   "lm": "Mon, 21 Dec 2026 14:21:49 GMT",
+   "esito": "ok",
+   "eps": 30,
+   "ultimo": "2026-12-20"
+  },
   "exvoto": {
    "fonte": "apple:1629644194",
    "feed": "https://feeds.megaphone.fm/BCS3012347759",
@@ -1069,6 +1267,16 @@
    "esito": "ok",
    "eps": 12,
    "ultimo": "2022-09-23"
+  },
+  "fabbricasoldi": {
+   "fonte": "apple:1625266359",
+   "feed": "https://www.spreaker.com/show/5567002/episodes/feed",
+   "apple": "1625266359",
+   "etag": "W/\"bddcfd7f7c5868a13726d5444afa083d\"",
+   "lm": "Thu, 26 Nov 2026 10:10:34 GMT",
+   "esito": "ok",
+   "eps": 5,
+   "ultimo": "2022-05-24"
   },
   "fahrenheit": {
    "fonte": "rai:fahrenheit",
@@ -1099,6 +1307,44 @@
    "eps": 100,
    "ultimo": "2026-12-19"
   },
+  "fuorionda": {
+   "fonte": "apple:1839531939",
+   "feed": "https://www.spreaker.com/show/6735931/episodes/feed",
+   "apple": "1839531939",
+   "etag": "W/\"172a5a38766d8a4af0505fdc0cacc02e\"",
+   "lm": "Sun, 13 Dec 2026 11:06:52 GMT",
+   "esito": "ok",
+   "eps": 36,
+   "ultimo": "2026-09-13"
+  },
+  "furtoquartordine": {
+   "fonte": "apple:1629874575",
+   "feed": "https://www.spreaker.com/show/5595863/episodes/feed",
+   "apple": "1629874575",
+   "etag": "W/\"cdfb73ff6a918f6eb92d1b1d5e5cb1fe\"",
+   "lm": "Thu, 26 Nov 2026 09:48:14 GMT",
+   "esito": "ok",
+   "eps": 5,
+   "ultimo": "2022-06-17"
+  },
+  "futuropresente": {
+   "fonte": "apple:1852787044",
+   "feed": "https://feeds.megaphone.fm/IPS9649243577",
+   "apple": "1852787044",
+   "lm": "Thu, 27 Aug 2026 10:47:19 GMT",
+   "esito": "ok",
+   "eps": 4,
+   "ultimo": "2025-12-01"
+  },
+  "gentilezza": {
+   "fonte": "apple:1728419013",
+   "feed": "https://feeds.megaphone.fm/BCS5109720028",
+   "apple": "1728419013",
+   "lm": "Wed, 29 Jul 2026 12:53:38 GMT",
+   "esito": "ok",
+   "eps": 11,
+   "ultimo": "2025-09-14"
+  },
   "geopop": {
    "fonte": "apple:1695901195",
    "feed": "https://feeds.megaphone.fm/CPS2408869581",
@@ -1128,6 +1374,15 @@
    "eps": 96,
    "ultimo": "2026-12-19"
   },
+  "historytelling": {
+   "fonte": "apple:1737834340",
+   "feed": "https://feeds.megaphone.fm/ISOS8352278579",
+   "apple": "1737834340",
+   "lm": "Mon, 30 Nov 2026 17:13:10 GMT",
+   "esito": "ok",
+   "eps": 52,
+   "ultimo": "2026-11-30"
+  },
   "hollywoodparty": {
    "fonte": "rai:hollywoodparty",
    "feed": "",
@@ -1138,6 +1393,15 @@
     "Playlist → /programmi/hollywoodparty/playlist"
    ]
   },
+  "ideerep": {
+   "fonte": "apple:1752261073",
+   "feed": "https://www.omnycontent.com/d/playlist/60311b15-274a-4e3f-8ba9-ac3000834f37/3c9a2068-5b5b-4932-8159-b18e0103a02e/b6156e57-d39c-4f1e-81d1-b18e0103a066/podcast.rss",
+   "apple": "1752261073",
+   "etag": "W/\"beceea6dbc633a1af95eefc8ff1bf2c54aa00c95\"",
+   "esito": "ok",
+   "eps": 73,
+   "ultimo": "2025-06-16"
+  },
   "ilmondo": {
    "fonte": "apple:1667941272",
    "feed": "https://www.spreaker.com/show/5773405/episodes/feed",
@@ -1147,6 +1411,15 @@
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-22"
+  },
+  "incubi": {
+   "fonte": "apple:6840968026",
+   "feed": "https://feeds.megaphone.fm/IPS9580381924",
+   "apple": "6840968026",
+   "lm": "Fri, 18 Dec 2026 08:23:08 GMT",
+   "esito": "ok",
+   "eps": 4,
+   "ultimo": "2026-12-18"
   },
   "indagini": {
    "fonte": "apple:1616476688",
@@ -1163,6 +1436,92 @@
    "eps": 100,
    "ultimo": "2026-12-01"
   },
+  "infuga": {
+   "fonte": "apple:1789364267",
+   "feed": "https://feeds.megaphone.fm/BCS6509520242",
+   "apple": "1789364267",
+   "lm": "Mon, 21 Sep 2026 14:00:37 GMT",
+   "esito": "ok",
+   "eps": 10,
+   "ultimo": "2025-06-03"
+  },
+  "innocente": {
+   "fonte": "apple:1727746809",
+   "feed": "https://feeds.simplecast.com/_8Bzf_mj",
+   "apple": "1727746809",
+   "etag": "W/\"a70b495feafc65f118c1a21d89eee4ce\"",
+   "lm": "Wed, 11 Nov 2026 14:22:07 GMT",
+   "esito": "ok",
+   "eps": 5,
+   "ultimo": "2024-02-12"
+  },
+  "insoldoni": {
+   "fonte": "apple:1727764938",
+   "feed": "https://feeds.megaphone.fm/IPS5831802818",
+   "apple": "1727764938",
+   "lm": "Tue, 17 Nov 2026 14:41:59 GMT",
+   "esito": "ok",
+   "eps": 8,
+   "ultimo": "2024-02-16"
+  },
+  "labomba": {
+   "fonte": "apple:1631308919",
+   "feed": "https://www.spreaker.com/show/5603382/episodes/feed",
+   "apple": "1631308919",
+   "etag": "W/\"eb5a5eaacb7a11e37856d0d262c00ed8\"",
+   "lm": "Thu, 26 Nov 2026 09:42:37 GMT",
+   "esito": "ok",
+   "eps": 7,
+   "ultimo": "2022-06-28"
+  },
+  "lagiornata": {
+   "fonte": "apple:1564137097",
+   "feed": "https://www.omnycontent.com/d/playlist/60311b15-274a-4e3f-8ba9-ac3000834f37/a972d12b-292b-4369-a051-ae3e00e3d463/ed32d273-3fbc-4e5d-88b7-ae3e00e3d488/podcast.rss",
+   "apple": "1564137097",
+   "etag": "W/\"1090b5f1870d72acd69e50fa8d34f5e0b6a47ff3\"",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-22"
+  },
+  "lainvasione": {
+   "fonte": "apple:1722613807",
+   "feed": "https://feeds.megaphone.fm/IPS8700178435",
+   "apple": "1722613807",
+   "lm": "Tue, 17 Nov 2026 14:42:28 GMT",
+   "esito": "ok",
+   "eps": 7,
+   "ultimo": "2026-11-17"
+  },
+  "lanave": {
+   "fonte": "apple:1677282323",
+   "feed": "https://www.spreaker.com/show/5811899/episodes/feed",
+   "apple": "1677282323",
+   "etag": "W/\"ef822da129e57faa3c52d61102e6ce70\"",
+   "lm": "Thu, 26 Nov 2026 09:54:01 GMT",
+   "esito": "ok",
+   "eps": 14,
+   "ultimo": "2024-12-17"
+  },
+  "leoni": {
+   "fonte": "apple:1648096075",
+   "feed": "https://feeds.simplecast.com/54nVZZm4",
+   "apple": "1648096075",
+   "etag": "W/\"5374ddb78653932b434033d6d4481fd8\"",
+   "lm": "Sun, 20 Dec 2026 19:07:22 GMT",
+   "esito": "ok",
+   "eps": 30,
+   "ultimo": "2026-12-20"
+  },
+  "leonorate": {
+   "fonte": "apple:1680677817",
+   "feed": "https://www.spreaker.com/show/5828063/episodes/feed",
+   "apple": "1680677817",
+   "etag": "W/\"7a48f327815fe149fef921f40db0a62d\"",
+   "lm": "Thu, 26 Nov 2026 09:51:22 GMT",
+   "esito": "ok",
+   "eps": 4,
+   "ultimo": "2023-04-04"
+  },
   "lezionimusica": {
    "fonte": "rai:lezionidimusica",
    "feed": "",
@@ -1172,6 +1531,25 @@
    "altro": [
     "Playlist → /programmi/lezionidimusica/playlist"
    ]
+  },
+  "linate": {
+   "fonte": "apple:1710102706",
+   "feed": "https://www.spreaker.com/show/5968523/episodes/feed",
+   "apple": "1710102706",
+   "etag": "W/\"8f6d0e94232e61268e2a2e9b04ece77c\"",
+   "lm": "Sun, 13 Dec 2026 11:06:53 GMT",
+   "esito": "ok",
+   "eps": 5,
+   "ultimo": "2023-10-26"
+  },
+  "macro": {
+   "fonte": "apple:1660000454",
+   "feed": "https://feeds.megaphone.fm/ISOS8914354556",
+   "apple": "1660000454",
+   "lm": "Mon, 21 Dec 2026 17:09:26 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-21"
   },
   "manamana": {
    "fonte": "apple:1760775015",
@@ -1191,6 +1569,16 @@
    "eps": 100,
    "ultimo": "2026-12-22"
   },
+  "mappe": {
+   "fonte": "apple:6816875625",
+   "feed": "https://www.spreaker.com/show/7377744/episodes/feed",
+   "apple": "6816875625",
+   "etag": "W/\"8f749860b1ac2b4a1ab081311a53b8d2\"",
+   "lm": "Sun, 20 Dec 2026 23:11:58 GMT",
+   "esito": "ok",
+   "eps": 14,
+   "ultimo": "2026-12-20"
+  },
   "maradona": {
    "fonte": "apple:1795670148",
    "feed": "https://feeds.megaphone.fm/BCS5917680046",
@@ -1200,6 +1588,15 @@
    "eps": 58,
    "ultimo": "2026-12-21"
   },
+  "marciasuroma": {
+   "fonte": "apple:1651367432",
+   "feed": "https://feeds.megaphone.fm/BCS3242967683",
+   "apple": "1651367432",
+   "lm": "Sun, 26 Jul 2026 22:48:25 GMT",
+   "esito": "ok",
+   "eps": 4,
+   "ultimo": "2022-10-24"
+  },
   "marketmover": {
    "fonte": "apple:1540796758",
    "feed": "https://feeds.megaphone.fm/ISOS1907906070",
@@ -1208,6 +1605,15 @@
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-22"
+  },
+  "maschi": {
+   "fonte": "apple:6794347445",
+   "feed": "https://feeds.megaphone.fm/IPS2084996710",
+   "apple": "6794347445",
+   "lm": "Tue, 17 Nov 2026 14:43:10 GMT",
+   "esito": "ok",
+   "eps": 9,
+   "ultimo": "2026-09-15"
   },
   "mattino24": {
    "fonte": "apple:308039446",
@@ -1219,6 +1625,55 @@
    "eps": 30,
    "ultimo": "2026-12-22"
   },
+  "melog": {
+   "fonte": "apple:290928166",
+   "feed": "https://feeds.simplecast.com/x2vX50AK",
+   "apple": "290928166",
+   "etag": "W/\"844fcbda920d3ed127ec7e84e4da7e70\"",
+   "lm": "Tue, 22 Dec 2026 13:00:20 GMT",
+   "esito": "ok",
+   "eps": 30,
+   "ultimo": "2026-12-22"
+  },
+  "mentediputin": {
+   "fonte": "apple:1613030204",
+   "feed": "https://feeds.megaphone.fm/BCS9579595796",
+   "apple": "1613030204",
+   "lm": "Sun, 26 Jul 2026 12:41:57 GMT",
+   "esito": "ok",
+   "eps": 12,
+   "ultimo": "2022-03-17"
+  },
+  "metodofalcone": {
+   "fonte": "apple:1624470685",
+   "feed": "https://feeds.megaphone.fm/ISOS1969389244",
+   "apple": "1624470685",
+   "etag": "W/\"dbe4b42a6e635f9712d8b8db3d7f0b0a\"",
+   "lm": "Wed, 25 Nov 2026 16:40:40 GMT",
+   "esito": "ok",
+   "eps": 7,
+   "ultimo": "2022-07-14"
+  },
+  "microchip": {
+   "fonte": "apple:6848027098",
+   "feed": "https://feeds.simplecast.com/gzzV_Ph1",
+   "apple": "6848027098",
+   "etag": "W/\"3bfb5334e0624aca7ffb261b10465f53\"",
+   "lm": "Thu, 17 Dec 2026 15:14:32 GMT",
+   "esito": "ok",
+   "eps": 5,
+   "ultimo": "2026-12-16"
+  },
+  "mifidodilei": {
+   "fonte": "apple:1625048791",
+   "feed": "https://www.spreaker.com/show/5563939/episodes/feed",
+   "apple": "1625048791",
+   "etag": "W/\"d8d639a6eb633872b7044d48e67ceeef\"",
+   "lm": "Sun, 13 Dec 2026 11:06:53 GMT",
+   "esito": "ok",
+   "eps": 7,
+   "ultimo": "2022-07-14"
+  },
   "mitidasfatare": {
    "fonte": "apple:1711012571",
    "feed": "https://www.omnycontent.com/d/playlist/60311b15-274a-4e3f-8ba9-ac3000834f37/79898bd7-e2b3-461d-ac48-b08c00647ce3/b231fed3-1e9e-4280-b585-b08c00647d45/podcast.rss",
@@ -1227,6 +1682,16 @@
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-21"
+  },
+  "moneta": {
+   "fonte": "apple:1862434353",
+   "feed": "https://feeds.megaphone.fm/ISOS6166359120",
+   "apple": "1862434353",
+   "etag": "W/\"128eb97e2331ca6ad5ff99833bfc4ea6\"",
+   "lm": "Thu, 17 Dec 2026 15:05:40 GMT",
+   "esito": "ok",
+   "eps": 5,
+   "ultimo": "2025-12-18"
   },
   "montemagno": {
    "fonte": "apple:1214715973",
@@ -1265,6 +1730,25 @@
    "eps": 100,
    "ultimo": "2026-12-18"
   },
+  "noteamargine": {
+   "fonte": "apple:1796419738",
+   "feed": "https://www.omnycontent.com/d/playlist/60311b15-274a-4e3f-8ba9-ac3000834f37/40038c33-ea02-42a0-b047-b2840108089d/3f55a562-c6d0-4061-9ae6-b284010808ba/podcast.rss",
+   "apple": "1796419738",
+   "etag": "W/\"3c151cef4570aa2893dd2b808f5d7a15886981a6\"",
+   "esito": "ok",
+   "eps": 57,
+   "ultimo": "2026-10-18"
+  },
+  "olivetti": {
+   "fonte": "apple:1564087483",
+   "feed": "https://feeds.simplecast.com/0GjSIOoI",
+   "apple": "1564087483",
+   "etag": "W/\"d86034dee1a0bc73882166d8d871ae5b\"",
+   "lm": "Wed, 07 Oct 2026 09:54:41 GMT",
+   "esito": "ok",
+   "eps": 10,
+   "ultimo": "2025-10-29"
+  },
   "onemoretime": {
    "fonte": "apple:1537557135",
    "feed": "https://feeds.megaphone.fm/AMCS3259806673",
@@ -1274,12 +1758,77 @@
    "eps": 100,
    "ultimo": "2026-12-17"
   },
+  "orazio": {
+   "fonte": "apple:1785212380",
+   "feed": "https://feeds.megaphone.fm/orazio",
+   "apple": "1785212380",
+   "lm": "Tue, 22 Dec 2026 11:42:19 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-21"
+  },
+  "oronero": {
+   "fonte": "apple:6832937197",
+   "feed": "https://feeds.simplecast.com/TI0Uf13W",
+   "apple": "6832937197",
+   "etag": "W/\"9a426508290366a10879795d0696dc66\"",
+   "lm": "Thu, 17 Dec 2026 15:40:14 GMT",
+   "esito": "ok",
+   "eps": 5,
+   "ultimo": "2026-11-10"
+  },
+  "ossigeno": {
+   "fonte": "apple:1544804578",
+   "feed": "https://feeds.megaphone.fm/BCS2085559668",
+   "apple": "1544804578",
+   "lm": "Sun, 26 Jul 2026 18:28:09 GMT",
+   "esito": "ok",
+   "eps": 4,
+   "ultimo": "2021-01-18"
+  },
+  "ottanta": {
+   "fonte": "apple:1697280852",
+   "feed": "https://feeds.megaphone.fm/BCS5775054293",
+   "apple": "1697280852",
+   "lm": "Fri, 31 Jul 2026 21:43:14 GMT",
+   "esito": "ok",
+   "eps": 9,
+   "ultimo": "2023-09-03"
+  },
+  "ottoquarantasei": {
+   "fonte": "apple:1584662718",
+   "feed": "https://feeds.megaphone.fm/BCS8904398249",
+   "apple": "1584662718",
+   "lm": "Wed, 29 Jul 2026 11:05:19 GMT",
+   "esito": "ok",
+   "eps": 7,
+   "ultimo": "2021-09-10"
+  },
   "pagina3": {
    "fonte": "rai:pagina3",
    "feed": "",
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-22"
+  },
+  "paoloconte": {
+   "fonte": "apple:1717758259",
+   "feed": "https://feeds.megaphone.fm/BCS4356820274",
+   "apple": "1717758259",
+   "lm": "Thu, 30 Jul 2026 05:25:46 GMT",
+   "esito": "ok",
+   "eps": 6,
+   "ultimo": "2023-12-21"
+  },
+  "pardo": {
+   "fonte": "apple:1706800871",
+   "feed": "https://feeds.simplecast.com/iFVP4M0c",
+   "apple": "1706800871",
+   "etag": "W/\"a5ae470b275f63bdd31053feaa5955a7\"",
+   "lm": "Mon, 21 Dec 2026 13:55:44 GMT",
+   "esito": "ok",
+   "eps": 30,
+   "ultimo": "2026-12-19"
   },
   "parlarneamici": {
    "fonte": "apple:1800430064",
@@ -1345,6 +1894,15 @@
    "eps": 37,
    "ultimo": "2026-09-28"
   },
+  "poiilsilenzio": {
+   "fonte": "apple:1766037480",
+   "feed": "https://feeds.megaphone.fm/BCS5662771939",
+   "apple": "1766037480",
+   "lm": "Thu, 30 Jul 2026 05:06:00 GMT",
+   "esito": "ok",
+   "eps": 10,
+   "ultimo": "2025-06-04"
+  },
   "poretcast": {
    "fonte": "apple:1661637004",
    "feed": "https://feeds.megaphone.fm/CSRL4651102462",
@@ -1354,12 +1912,31 @@
    "eps": 100,
    "ultimo": "2026-12-21"
   },
+  "postbrexit": {
+   "fonte": "apple:6837194179",
+   "feed": "https://feeds.megaphone.fm/IPS6177651898",
+   "apple": "6837194179",
+   "lm": "Tue, 15 Dec 2026 08:59:43 GMT",
+   "esito": "ok",
+   "eps": 5,
+   "ultimo": "2026-12-15"
+  },
   "primapagina": {
    "fonte": "rai:primapagina",
    "feed": "",
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-22"
+  },
+  "profeticodice": {
+   "fonte": "apple:6827490676",
+   "feed": "https://feeds.simplecast.com/7GmOOh1S",
+   "apple": "6827490676",
+   "etag": "W/\"172e4a51190209a97625b9fc73109871\"",
+   "lm": "Thu, 17 Dec 2026 15:06:01 GMT",
+   "esito": "ok",
+   "eps": 6,
+   "ultimo": "2026-11-25"
   },
   "psinel": {
    "fonte": "apple:788141885",
@@ -1400,6 +1977,15 @@
     "Playlist → /programmi/radioanchio/playlist"
    ]
   },
+  "rimbalzi": {
+   "fonte": "apple:1606176797",
+   "feed": "https://feeds.megaphone.fm/BCS9493993379",
+   "apple": "1606176797",
+   "lm": "Thu, 26 Nov 2026 09:00:00 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-11-26"
+  },
   "riserva": {
    "fonte": "apple:1459657258",
    "feed": "https://feeds.megaphone.fm/LUU1910877392",
@@ -1418,6 +2004,25 @@
    "eps": 14,
    "ultimo": "2026-11-09"
   },
+  "romanzoquirinale": {
+   "fonte": "apple:1594573645",
+   "feed": "https://feeds.megaphone.fm/BCS5140327114",
+   "apple": "1594573645",
+   "lm": "Tue, 28 Jul 2026 11:17:44 GMT",
+   "esito": "ok",
+   "eps": 8,
+   "ultimo": "2022-08-24"
+  },
+  "rosapurpurea": {
+   "fonte": "apple:315957741",
+   "feed": "https://feeds.simplecast.com/XOWKBEQ2",
+   "apple": "315957741",
+   "etag": "W/\"889636de91b4ab01f10afbf01d9f81b8\"",
+   "lm": "Sat, 19 Dec 2026 18:07:36 GMT",
+   "esito": "ok",
+   "eps": 30,
+   "ultimo": "2026-12-19"
+  },
   "ruggito": {
    "fonte": "rai:ilruggitodelconiglio",
    "feed": "",
@@ -1428,6 +2033,15 @@
     "Playlist → /programmi/ilruggitodelconiglio/playlist"
    ]
   },
+  "russi": {
+   "fonte": "apple:1797269614",
+   "feed": "https://feeds.megaphone.fm/BCS6643453781",
+   "apple": "1797269614",
+   "lm": "Sat, 01 Aug 2026 01:15:51 GMT",
+   "esito": "ok",
+   "eps": 8,
+   "ultimo": "2025-03-11"
+  },
   "salida": {
    "fonte": "apple:1546578421",
    "feed": "https://media.rss.com/salida-lavolpiana/feed.xml",
@@ -1437,6 +2051,25 @@
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-18"
+  },
+  "salute": {
+   "fonte": "apple:1281258442",
+   "feed": "https://feeds.simplecast.com/HPgmsToc",
+   "apple": "1281258442",
+   "etag": "W/\"d890169bdc0d5d87294cab2a74b19079\"",
+   "lm": "Tue, 22 Dec 2026 12:15:13 GMT",
+   "esito": "ok",
+   "eps": 30,
+   "ultimo": "2026-12-22"
+  },
+  "sangueloro": {
+   "fonte": "apple:1728604174",
+   "feed": "https://feeds.megaphone.fm/BCS3746439719",
+   "apple": "1728604174",
+   "lm": "Thu, 30 Jul 2026 02:59:21 GMT",
+   "esito": "ok",
+   "eps": 10,
+   "ultimo": "2025-06-04"
   },
   "scientificast": {
    "fonte": "apple:465501415",
@@ -1457,6 +2090,24 @@
    "eps": 100,
    "ultimo": "2026-12-22"
   },
+  "senna": {
+   "fonte": "apple:1741477740",
+   "feed": "https://feeds.megaphone.fm/BCS7612560610",
+   "apple": "1741477740",
+   "lm": "Tue, 28 Jul 2026 11:46:21 GMT",
+   "esito": "ok",
+   "eps": 4,
+   "ultimo": "2024-04-23"
+  },
+  "sigmund": {
+   "fonte": "apple:1736537751",
+   "feed": "https://feeds.megaphone.fm/IPS7400831248",
+   "apple": "1736537751",
+   "lm": "Tue, 17 Nov 2026 14:40:51 GMT",
+   "esito": "ok",
+   "eps": 32,
+   "ultimo": "2026-06-01"
+  },
   "skycrime": {
    "fonte": "apple:1626183517",
    "feed": "https://feeds.megaphone.fm/crimeinvestigation",
@@ -1465,6 +2116,34 @@
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-17"
+  },
+  "smartcity": {
+   "fonte": "apple:495637934",
+   "feed": "https://feeds.simplecast.com/J00_d1J2",
+   "apple": "495637934",
+   "etag": "W/\"5972defc46e87beb55293f40f2a65539\"",
+   "lm": "Thu, 17 Dec 2026 19:54:10 GMT",
+   "esito": "ok",
+   "eps": 30,
+   "ultimo": "2026-12-17"
+  },
+  "soldinondicono": {
+   "fonte": "apple:1744607189",
+   "feed": "https://feeds.megaphone.fm/BCS2105241603",
+   "apple": "1744607189",
+   "lm": "Fri, 30 Oct 2026 17:52:52 GMT",
+   "esito": "ok",
+   "eps": 23,
+   "ultimo": "2026-10-30"
+  },
+  "sottosopra": {
+   "fonte": "apple:1657985388",
+   "feed": "https://feeds.megaphone.fm/BCS9670277241",
+   "apple": "1657985388",
+   "lm": "Mon, 23 Nov 2026 11:01:31 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2025-01-23"
   },
   "sportiva": {
    "fonte": "apple:6785390300",
@@ -1475,6 +2154,15 @@
    "eps": 100,
    "ultimo": "2026-12-22"
   },
+  "srebrenica": {
+   "fonte": "apple:1824430413",
+   "feed": "https://feeds.megaphone.fm/BCS3397066390",
+   "apple": "1824430413",
+   "lm": "Wed, 29 Jul 2026 12:22:06 GMT",
+   "esito": "ok",
+   "eps": 6,
+   "ultimo": "2025-07-31"
+  },
   "start": {
    "fonte": "apple:1502634775",
    "feed": "https://feeds.megaphone.fm/ISOS3411468806",
@@ -1483,6 +2171,25 @@
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-22"
+  },
+  "statitensione": {
+   "fonte": "apple:1625662548",
+   "feed": "https://feeds.megaphone.fm/BCS6288695320",
+   "apple": "1625662548",
+   "lm": "Tue, 28 Jul 2026 09:17:03 GMT",
+   "esito": "ok",
+   "eps": 9,
+   "ultimo": "2022-07-12"
+  },
+  "storiacce": {
+   "fonte": "apple:435938670",
+   "feed": "https://feeds.simplecast.com/0rJkU9wS",
+   "apple": "435938670",
+   "etag": "W/\"30923e277ce1ecb8ac714c72bb422c7f\"",
+   "lm": "Wed, 16 Dec 2026 09:41:22 GMT",
+   "esito": "ok",
+   "eps": 30,
+   "ultimo": "2021-02-21"
   },
   "storiaditalia": {
    "fonte": "apple:1439844570",
@@ -1493,6 +2200,15 @@
    "eps": 100,
    "ultimo": "2026-12-14"
   },
+  "storieamericane": {
+   "fonte": "apple:1547953350",
+   "feed": "https://feeds.megaphone.fm/BCS2941287819",
+   "apple": "1547953350",
+   "lm": "Fri, 18 Dec 2026 00:00:00 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-18"
+  },
   "storiebrand": {
    "fonte": "apple:1483404084",
    "feed": "https://feeds.megaphone.fm/storiedibrand",
@@ -1501,6 +2217,24 @@
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-11-18"
+  },
+  "storieeuropa": {
+   "fonte": "apple:1599467915",
+   "feed": "https://feeds.megaphone.fm/BCS3110645732",
+   "apple": "1599467915",
+   "lm": "Thu, 30 Jul 2026 04:29:09 GMT",
+   "esito": "ok",
+   "eps": 9,
+   "ultimo": "2021-12-17"
+  },
+  "storieitaliane": {
+   "fonte": "apple:1628121379",
+   "feed": "https://video.repubblica.it/php/services/podcast.php?skip=0&max=50&domain=repubblicatv&force=dcmgpd&refresh=dcmgpd&category_name=storie-italiane-2023",
+   "apple": "1628121379",
+   "lm": "Tue, 22 Dec 2026 15:44:24 GMT",
+   "esito": "ok",
+   "eps": 49,
+   "ultimo": "2023-06-26"
   },
   "stories": {
    "fonte": "apple:1603848579",
@@ -1511,6 +2245,15 @@
    "eps": 100,
    "ultimo": "2026-12-21"
   },
+  "sullerrore": {
+   "fonte": "apple:1844836152",
+   "feed": "https://feeds.megaphone.fm/BCS8195469961",
+   "apple": "1844836152",
+   "lm": "Mon, 14 Sep 2026 23:08:00 GMT",
+   "esito": "ok",
+   "eps": 8,
+   "ultimo": "2026-09-14"
+  },
   "supernova": {
    "fonte": "apple:1775666184",
    "feed": "https://feeds.megaphone.fm/BCS5151209180",
@@ -1520,6 +2263,16 @@
    "eps": 100,
    "ultimo": "2026-12-21"
   },
+  "tecno": {
+   "fonte": "apple:1867799420",
+   "feed": "https://feeds.simplecast.com/6KRLgVcD",
+   "apple": "1867799420",
+   "etag": "W/\"91b32d41918afef1210f22013708f29d\"",
+   "lm": "Thu, 17 Dec 2026 15:40:17 GMT",
+   "esito": "ok",
+   "eps": 31,
+   "ultimo": "2026-12-17"
+  },
   "teleradiostereo": {
    "fonte": "apple:1559486979",
    "feed": "https://feeds.megaphone.fm/CDF5161646300",
@@ -1528,6 +2281,16 @@
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-22"
+  },
+  "thatsamerica": {
+   "fonte": "apple:1732121464",
+   "feed": "https://feeds.simplecast.com/OZnscMgd",
+   "apple": "1732121464",
+   "etag": "W/\"15610a977fa96255e3ce7c2854e9f64f\"",
+   "lm": "Wed, 16 Dec 2026 16:00:17 GMT",
+   "esito": "ok",
+   "eps": 30,
+   "ultimo": "2026-12-16"
   },
   "thebull": {
    "fonte": "apple:1692088632",
@@ -1574,6 +2337,34 @@
     "Playlist → /programmi/tuttoilcalciominutoperminuto/playlist"
    ]
   },
+  "ultimavolonta": {
+   "fonte": "apple:1738942473",
+   "feed": "https://www.spreaker.com/show/6137749/episodes/feed",
+   "apple": "1738942473",
+   "etag": "W/\"535f7800e163ccb4e490ed2e22b12369\"",
+   "lm": "Sun, 13 Dec 2026 11:06:53 GMT",
+   "esito": "ok",
+   "eps": 18,
+   "ultimo": "2025-06-04"
+  },
+  "vajont": {
+   "fonte": "apple:1710724089",
+   "feed": "https://feeds.megaphone.fm/BCS8646291243",
+   "apple": "1710724089",
+   "lm": "Wed, 29 Jul 2026 04:39:50 GMT",
+   "esito": "ok",
+   "eps": 2,
+   "ultimo": "2023-10-09"
+  },
+  "versogaza": {
+   "fonte": "apple:1837427116",
+   "feed": "https://feeds.megaphone.fm/BCS7800785462",
+   "apple": "1837427116",
+   "lm": "Thu, 30 Jul 2026 03:02:01 GMT",
+   "esito": "ok",
+   "eps": 40,
+   "ultimo": "2026-01-24"
+  },
   "viecce": {
    "fonte": "apple:1739857114",
    "feed": "https://feeds.megaphone.fm/viecce",
@@ -1582,6 +2373,24 @@
    "esito": "ok",
    "eps": 18,
    "ultimo": "2025-12-19"
+  },
+  "vocalelungo": {
+   "fonte": "apple:1813421985",
+   "feed": "https://feeds.megaphone.fm/un-vocale-lungo",
+   "apple": "1813421985",
+   "lm": "Tue, 17 Nov 2026 14:48:05 GMT",
+   "esito": "ok",
+   "eps": 70,
+   "ultimo": "2026-09-29"
+  },
+  "vocelibri": {
+   "fonte": "apple:1625109236",
+   "feed": "https://feeds.megaphone.fm/BCS1353360900",
+   "apple": "1625109236",
+   "lm": "Tue, 22 Dec 2026 00:00:00 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-22"
   },
   "volomattino": {
    "fonte": "apple:716679011",
@@ -1592,6 +2401,16 @@
    "eps": 100,
    "ultimo": "2026-12-22"
   },
+  "wembley": {
+   "fonte": "apple:1573884380",
+   "feed": "https://www.spreaker.com/show/4962737/episodes/feed",
+   "apple": "1573884380",
+   "etag": "W/\"2f9ac2bbadf32acfb5d92a618816424f\"",
+   "lm": "Thu, 26 Nov 2026 10:14:00 GMT",
+   "esito": "ok",
+   "eps": 26,
+   "ultimo": "2021-07-12"
+  },
   "wikiradio": {
    "fonte": "rai:wikiradio",
    "feed": "",
@@ -1601,6 +2420,15 @@
    "altro": [
     "Playlist → /programmi/wikiradio/playlist"
    ]
+  },
+  "youngfinance": {
+   "fonte": "apple:1688147351",
+   "feed": "https://feeds.megaphone.fm/ISOS6993523437",
+   "apple": "1688147351",
+   "lm": "Tue, 24 Nov 2026 15:59:22 GMT",
+   "esito": "ok",
+   "eps": 42,
+   "ultimo": "2026-11-24"
   },
   "zanzara": {
    "fonte": "apple:291100561",
@@ -1623,5313 +2451,5 @@
   }
  },
  "ricerca": {},
- "classifica": "ok (100)",
- "esplora": {
-  "autore:Il Post": [
-   [
-    "6840968026",
-    "Incubi",
-    "Il Post - Stefano Nazzi",
-    "2026-12-18",
-    4
-   ],
-   [
-    "1814548989",
-    "Wilson - Le notizie, spiegate bene",
-    "Il Post - Francesco Costa",
-    "2026-12-17",
-    99
-   ],
-   [
-    "1654454285",
-    "Globo",
-    "Il Post",
-    "2026-12-16",
-    252
-   ],
-   [
-    "1616476688",
-    "Indagini",
-    "Il Post",
-    "2026-12-01",
-    137
-   ],
-   [
-    "1584377893",
-    "Morning",
-    "Francesco Costa - Il Post",
-    "2021-10-18",
-    100
-   ],
-   [
-    "1699210602",
-    "Tredici",
-    "Il Post",
-    "2023-07-26",
-    6
-   ],
-   [
-    "1809107221",
-    "Una mattina",
-    "Il Post - Luca Misculin",
-    "2026-04-20",
-    12
-   ],
-   [
-    "1644046617",
-    "Le basi",
-    "Il Post",
-    "2022-10-10",
-    6
-   ],
-   [
-    "1631308919",
-    "La bomba",
-    "Il Post",
-    "2022-06-28",
-    7
-   ],
-   [
-    "6789148656",
-    "Come inizia, e come finisce l'Odissea",
-    "Il Post - Luca Misculin",
-    "2026-09-23",
-    5
-   ],
-   [
-    "1736537751",
-    "Sigmund",
-    "Il Post - Daniela Collu",
-    "2026-06-01",
-    32
-   ],
-   [
-    "1618400511",
-    "Ci vuole una scienza",
-    "Il Post",
-    "2026-12-18",
-    244
-   ],
-   [
-    "1587135621",
-    "La fine del mondo",
-    "Il Post",
-    "2021-09-23",
-    5
-   ],
-   [
-    "1778430542",
-    "In famiglia",
-    "Il Post - Stefano Nazzi e Antonia Sorge",
-    "2024-11-08",
-    2
-   ],
-   [
-    "1584957978",
-    "Tienimi Bordone - Il Post",
-    "Il Post",
-    "2023-08-30",
-    37
-   ],
-   [
-    "1663683382",
-    "L'erba del vicino",
-    "Il Post",
-    "2023-01-09",
-    6
-   ],
-   [
-    "6794347445",
-    "Maschi",
-    "Il Post - Francesco Pacifico",
-    "2026-09-15",
-    9
-   ],
-   [
-    "1685218341",
-    "Il grande vecchio",
-    "Il Post",
-    "2023-05-02",
-    6
-   ],
-   [
-    "1677282323",
-    "La nave",
-    "Il Post",
-    "2024-12-17",
-    14
-   ],
-   [
-    "1750436622",
-    "Zerocalcare, tra virgolette",
-    "Il Post",
-    "2024-06-06",
-    2
-   ],
-   [
-    "1563185917",
-    "Mai più",
-    "Il Post",
-    "2021-04-15",
-    2
-   ],
-   [
-    "1671212880",
-    "Cosa c'entra?",
-    "Il Post",
-    "2023-12-29",
-    208
-   ],
-   [
-    "1727764938",
-    "In soldoni",
-    "Il Post",
-    "2024-02-16",
-    8
-   ],
-   [
-    "1722613807",
-    "L'invasione",
-    "Il Post - Luca Misculin e Riccardo Ginevra",
-    "2026-11-17",
-    7
-   ],
-   [
-    "1676929022",
-    "Comodino",
-    "Il Post",
-    "2026-11-15",
-    59
-   ],
-   [
-    "1720140613",
-    "Wild Baricco",
-    "Il Post",
-    "2023-12-08",
-    2
-   ],
-   [
-    "1787151739",
-    "Basaglia e i suoi",
-    "Il Post - Massimo Cirri e Matteo Caccia",
-    "2024-12-27",
-    5
-   ],
-   [
-    "1679216760",
-    "Amare parole",
-    "Il Post",
-    "2026-12-13",
-    184
-   ],
-   [
-    "1785212380",
-    "Orazio",
-    "Il Post - Matteo Caccia",
-    "2026-12-21",
-    411
-   ],
-   [
-    "1629874575",
-    "Un furto di quart'ordine",
-    "Il Post",
-    "2022-06-17",
-    5
-   ],
-   [
-    "1445871569",
-    "Weekly Post",
-    "Il Post",
-    "2019-05-30",
-    23
-   ],
-   [
-    "1688751430",
-    "Vicini e lontani",
-    "Il Post",
-    "2023-06-19",
-    6
-   ],
-   [
-    "1436613844",
-    "Konrad",
-    "Il Post",
-    "2020-07-17",
-    15
-   ],
-   [
-    "1834950653",
-    "Dicono che è bello, al cinema",
-    "Il Post - Gabriele Niola e Bianca Ferrari",
-    "2026-12-10",
-    93
-   ],
-   [
-    "1690118522",
-    "Timbuctu",
-    "Il Post",
-    "2026-12-21",
-    555
-   ],
-   [
-    "1828689136",
-    "Colonne",
-    "Il Post",
-    "2025-07-25",
-    4
-   ],
-   [
-    "1620524559",
-    "Certe cose",
-    "Il Post",
-    "2022-04-26",
-    5
-   ],
-   [
-    "1868318569",
-    "Generazione",
-    "Il Post",
-    "2026-04-19",
-    9
-   ],
-   [
-    "1491137742",
-    "Joypad",
-    "Il Post",
-    "2026-12-05",
-    104
-   ],
-   [
-    "1497340885",
-    "Paolo Nori legge",
-    "Il Post",
-    "2020-03-17",
-    171
-   ],
-   [
-    "1887861136",
-    "Allegramente pessimista",
-    "Il Post - Francesco Piccolo",
-    "2026-10-09",
-    4
-   ],
-   [
-    "1604165543",
-    "Politics",
-    "Il Post",
-    "2023-06-29",
-    72
-   ],
-   [
-    "1584952409",
-    "Tienimi Bordone - Il Post",
-    "Il Post",
-    "2023-08-30",
-    37
-   ],
-   [
-    "6784638493",
-    "Superfan",
-    "Il Post - Viola Stefanello",
-    "2026-10-13",
-    7
-   ],
-   [
-    "1792397075",
-    "Viaggio a Tokyo",
-    "Il Post - Matteo Bordone e Flavio Parisi",
-    "2025-03-24",
-    7
-   ],
-   [
-    "1755974670",
-    "Sonar",
-    "Nicolò Porcelluzzi - Il Post",
-    "2024-07-09",
-    6
-   ],
-   [
-    "1818318124",
-    "Costellazioni, un podcast luminoso",
-    "Il Post - Luca Sofri e Vasco Brondi",
-    "2025-06-03",
-    1
-   ],
-   [
-    "1573884380",
-    "Wembley",
-    "Il Post",
-    "2021-07-12",
-    26
-   ],
-   [
-    "1698533016",
-    "L'ombelico di un mondo",
-    "Il Post",
-    "2026-10-21",
-    23
-   ],
-   [
-    "1680677817",
-    "Le onorate",
-    "Il Post",
-    "2023-04-04",
-    4
-   ],
-   [
-    "1873006767",
-    "TieniMi Cortina",
-    "Il Post - Matteo Bordone",
-    "2026-02-22",
-    18
-   ],
-   [
-    "1769374129",
-    "Geniale",
-    "Il Post - Matteo Bordone",
-    "2025-06-26",
-    11
-   ],
-   [
-    "6837194179",
-    "Post Brexit",
-    "Il Post - Matteo Castellucci",
-    "2026-12-15",
-    5
-   ],
-   [
-    "1813421985",
-    "Un vocale lungo",
-    "Il Post - Chiara Valerio",
-    "2026-09-29",
-    70
-   ],
-   [
-    "1625266359",
-    "La fabbrica dei soldi",
-    "Il Post",
-    "2022-05-24",
-    5
-   ],
-   [
-    "1852787044",
-    "Futuro presente",
-    "Il Post - Beatrice Mautino",
-    "2025-12-01",
-    4
-   ],
-   [
-    "1824464376",
-    "Sikter",
-    "Il Post",
-    "2025-07-10",
-    5
-   ],
-   [
-    "1779947429",
-    "Digital Requiem",
-    "Il Post - Francesco Perlini e Nicola Vasini",
-    "2024-11-21",
-    5
-   ],
-   [
-    "1758026944",
-    "Tienimi Parigi",
-    "Il Post - Matteo Bordone",
-    "2024-08-12",
-    19
-   ],
-   [
-    "1784480398",
-    "Live Baricco",
-    "Il Post - Alessandro Baricco",
-    "2024-12-12",
-    2
-   ],
-   [
-    "1709164485",
-    "10 risposte sui migranti",
-    "Il Post",
-    "2023-09-28",
-    11
-   ],
-   [
-    "1739855895",
-    "WelfarePost - Il podcast",
-    "WelfarePost - progetto editoriale della Cooperativa Sociale CAPS",
-    "2025-12-17",
-    18
-   ],
-   [
-    "1560171429",
-    "Governare il futuro",
-    "HuffPost Italia",
-    "2022-01-18",
-    100
-   ],
-   [
-    "1191011680",
-    "Awesome Etiquette",
-    "The Emily Post Institute",
-    "2026-12-21",
-    643
-   ],
-   [
-    "1652580979",
-    "The 7",
-    "The Washington Post",
-    "2026-12-22",
-    1046
-   ],
-   [
-    "1630646101",
-    "Au Poste",
-    "Au Poste",
-    "2026-12-21",
-    682
-   ],
-   [
-    "1501456485",
-    "Pinstripe Post with Joel Sherman - (Yankees Podcast)",
-    "New York Post",
-    "2026-11-30",
-    99
-   ],
-   [
-    "1444873564",
-    "Post Reports",
-    "The Washington Post",
-    "2026-10-22",
-    1942
-   ],
-   [
-    "1734654238",
-    "Reasonably Optimistic",
-    "The Washington Post",
-    "2026-12-18",
-    299
-   ],
-   [
-    "1198238095",
-    "Freedom Desk with Jason Rezaian",
-    "The Washington Post",
-    "2026-12-09",
-    15
-   ],
-   [
-    "1811089330",
-    "Turing Post",
-    "Turing Post",
-    "2026-12-22",
-    75
-   ],
-   [
-    "1474402371",
-    "Post-Gazette Sports Network: Pittsburgh Steelers, Pirates, Penguins and more",
-    "Pittsburgh Post-Gazette",
-    "2026-12-18",
-    2000
-   ],
-   [
-    "884106301",
-    "Racing Post",
-    "Racing Post",
-    "2026-12-17",
-    500
-   ],
-   [
-    "1896254863",
-    "Post Mortem Podcast",
-    "Post Mortem Podcast",
-    "2026-10-04",
-    17
-   ],
-   [
-    "1497288844",
-    "Immer Hertha",
-    "Inga Böddeling  - Berliner Morgenpost",
-    "2026-12-21",
-    306
-   ],
-   [
-    "1572298063",
-    "Post-Sanità - Diritto e Comunicazione",
-    "Post Sanità",
-    "2021-07-16",
-    5
-   ],
-   [
-    "1744736103",
-    "Crime Post",
-    "Francesco Fossa",
-    "2024-10-05",
-    5
-   ],
-   [
-    "1623601003",
-    "The Show: A NY Post baseball podcast with Joel Sherman & Jon Heyman",
-    "NYPost",
-    "2026-12-02",
-    230
-   ],
-   [
-    "1507411778",
-    "CULTUREBOXE – Direct dans tes oreilles",
-    "Vincent Malone - Le Poste Général",
-    "2026-06-09",
-    20
-   ],
-   [
-    "393676407",
-    "The Post Atomic Horror podcast",
-    "Ron \"AAlgar\" Watt, Maggie Rowbotham",
-    "2026-12-20",
-    653
-   ],
-   [
-    "1348573415",
-    "Posting Through It",
-    "Jared Holt and Michael Edison Hayden",
-    "2026-12-17",
-    359
-   ],
-   [
-    "1815131711",
-    "Post Games",
-    "Chris Plante",
-    "2026-12-14",
-    86
-   ],
-   [
-    "1719307150",
-    "Never Post",
-    "Charts & Leisure",
-    "2026-12-17",
-    121
-   ],
-   [
-    "1626971336",
-    "Le ombre di via Poma",
-    "HuffPost Itaila",
-    "2022-04-20",
-    9
-   ],
-   [
-    "1532219705",
-    "Canary: The Washington Post Investigates",
-    "The Washington Post",
-    "2023-10-12",
-    12
-   ],
-   [
-    "1668591102",
-    "Post Script",
-    "Post Script",
-    "2026-09-21",
-    16
-   ],
-   [
-    "1824974904",
-    "JPost Headlines",
-    "Jerusalem Post Podcasts",
-    "2026-12-22",
-    372
-   ],
-   [
-    "1650789955",
-    "Nyhetsshowen",
-    "Göteborgs-Posten",
-    "2026-12-22",
-    1524
-   ],
-   [
-    "468373619",
-    "The Listening Post",
-    "Al Jazeera",
-    "2026-12-06",
-    100
-   ],
-   [
-    "513611341",
-    "The Cleansed: A Post-Apocalyptic Saga",
-    "Fred Greenhalgh",
-    "2021-12-12",
-    39
-   ],
-   [
-    "1782809454",
-    "LiveBianconera - Post Game Show",
-    "LiveBianconera",
-    "2026-12-19",
-    137
-   ],
-   [
-    "1816718658",
-    "Astro-Frequenz – by Universumspost mit Nina Pfau",
-    "Nina Pfau",
-    "2026-12-13",
-    108
-   ],
-   [
-    "1592441899",
-    "Between Two Posts",
-    "Stan Sport",
-    "2026-11-30",
-    100
-   ],
-   [
-    "1818418128",
-    "Pod Force One",
-    "New York Post",
-    "2026-12-21",
-    179
-   ],
-   [
-    "1709740516",
-    "The Empty Grave of Comrade Bishop",
-    "The Washington Post",
-    "2024-10-18",
-    10
-   ],
-   [
-    "1441234650",
-    "In Limbo: The Post-Uni Podcast",
-    "In Limbo: The Post-Uni Podcast",
-    "2018-11-03",
-    1
-   ],
-   [
-    "1630959095",
-    "Only Murders in the Building: A Post Show Recap",
-    "Josh Wigler and DJ LaBelle-Klein",
-    "2024-08-31",
-    24
-   ],
-   [
-    "1685998335",
-    "The Pawsitive Post in Conversation by Companion Animal Psychology",
-    "Zazie Todd PhD and Kristi Benson CTC",
-    "2026-12-22",
-    75
-   ],
-   [
-    "499840876",
-    "The Listening Post",
-    "Al Jazeera",
-    "2026-12-06",
-    100
-   ],
-   [
-    "1454850590",
-    "Crazy Town",
-    "Post Carbon Institute",
-    "2026-12-16",
-    184
-   ]
-  ],
-  "autore:Chora Media": [
-   [
-    "1603848579",
-    "Stories",
-    "Cecilia Sala – Chora Media",
-    "2026-12-21",
-    1119
-   ],
-   [
-    "6836247990",
-    "Per le altre | Chora Inchieste",
-    "Chora Media - Elisabetta Moro e Alessandra Vescio",
-    "2026-11-24",
-    4
-   ],
-   [
-    "1849901221",
-    "Progetto Cassandra",
-    "Chora Media",
-    "2025-11-06",
-    6
-   ],
-   [
-    "1649771746",
-    "Effetto Farfalla",
-    "Chora Media",
-    "2022-11-28",
-    5
-   ],
-   [
-    "1844836152",
-    "Sull'errore",
-    "Mario Calabresi - Chora Media",
-    "2026-09-14",
-    8
-   ],
-   [
-    "1544804578",
-    "Ossigeno",
-    "Paolo Giordano - Chora Media",
-    "2021-01-18",
-    4
-   ],
-   [
-    "1680681961",
-    "Bambù",
-    "Giulia Pompili e Francesco Radicioni - Chora Media",
-    "2024-05-08",
-    10
-   ],
-   [
-    "6828821672",
-    "Al di là del buio",
-    "Chora Media - Simone Clemente",
-    "2026-10-31",
-    7
-   ],
-   [
-    "1768784966",
-    "Volevo essere libera",
-    "Silvia Nucini, Sara Drago - Chora Media",
-    "2024-09-22",
-    5
-   ],
-   [
-    "1751577362",
-    "Quei cattivi ragazzi",
-    "Gabriella Simoni - Chora Media",
-    "2024-06-17",
-    7
-   ],
-   [
-    "1797866685",
-    "SEIETRENTA - La rassegna stampa di Chora Media",
-    "Chora Media",
-    "2026-12-22",
-    624
-   ],
-   [
-    "1639291690",
-    "In buone mani",
-    "Chora Media",
-    "2022-11-03",
-    9
-   ],
-   [
-    "1728419013",
-    "Sulla gentilezza",
-    "Mario Calabresi - Chora Media",
-    "2025-09-14",
-    11
-   ],
-   [
-    "1547953350",
-    "Altre/Storie Americane",
-    "Mario Calabresi e Marco Bardazzi - Chora Media",
-    "2026-12-18",
-    119
-   ],
-   [
-    "1770938890",
-    "Mare di rabbia",
-    "Francesca Berardi e Anna Sergi - Chora Media",
-    "2024-11-15",
-    7
-   ],
-   [
-    "1704972205",
-    "Era sempre festa",
-    "Chora Media - Giulia Boccaccio - Fondazione Cesare Pavese",
-    "2026-06-22",
-    22
-   ],
-   [
-    "1777764991",
-    "L'impero dei figli impossibili",
-    "Alberto Gottardo e Francesca Sironi - Chora Media",
-    "2024-11-06",
-    5
-   ],
-   [
-    "1774274144",
-    "L'unica cosa certa",
-    "Francesca Berardi - Chora Media",
-    "2024-11-07",
-    5
-   ],
-   [
-    "1712436369",
-    "L'ultimo cristallo",
-    "Enrico Brizzi - Chora Media",
-    "2023-11-17",
-    6
-   ],
-   [
-    "6828918982",
-    "Democracy - Noi siamo politica",
-    "Chora Media - Andrea Malaguti",
-    "2026-12-21",
-    38
-   ],
-   [
-    "1694514114",
-    "È solo sesso",
-    "Valeria Montebello – Chora Media",
-    "2026-10-31",
-    82
-   ],
-   [
-    "1642167995",
-    "Non hanno un amico",
-    "Luca Bizzarri - Chora Media",
-    "2026-12-18",
-    1011
-   ],
-   [
-    "1799530504",
-    "Diario Vaticano",
-    "Marco Damilano - Chora Media",
-    "2025-05-12",
-    17
-   ],
-   [
-    "1657985388",
-    "Il Sottosopra",
-    "Selvaggia Lucarelli – Chora Media",
-    "2025-01-23",
-    108
-   ],
-   [
-    "1688392438",
-    "Chiedilo alla Storia - Intesa Sanpaolo On Air",
-    "Intesa Sanpaolo e Chora Media",
-    "2026-12-09",
-    205
-   ],
-   [
-    "6811075082",
-    "Parla Piano",
-    "Chora Media - Mario Calabresi",
-    "2026-10-11",
-    6
-   ],
-   [
-    "1626431423",
-    "Paladine",
-    "Chora Media",
-    "2022-06-18",
-    9
-   ],
-   [
-    "1648645980",
-    "Altri Orienti",
-    "Simone Pieranni - Chora Media",
-    "2026-12-18",
-    296
-   ],
-   [
-    "6825042769",
-    "Quello che il potere non dice",
-    "Chora Media - Chiara Albanese",
-    "2026-12-09",
-    9
-   ],
-   [
-    "1802022904",
-    "Chora Volume 2 - Gli eventi del festival di Chora Media",
-    "Chora Media",
-    "2025-03-14",
-    30
-   ],
-   [
-    "1660769772",
-    "Rami",
-    "Chora Media",
-    "2022-12-23",
-    4
-   ],
-   [
-    "1654988928",
-    "Passo Passo",
-    "Chora Media",
-    "2022-12-15",
-    6
-   ],
-   [
-    "1856177171",
-    "Con gli occhi di Anna",
-    "Sara Poma - Chora Media",
-    "2026-04-11",
-    6
-   ],
-   [
-    "1769374221",
-    "Storie di luce",
-    "Carlo Lucarelli - Chora Media",
-    "2024-09-26",
-    8
-   ],
-   [
-    "1896824651",
-    "Era di maggio - Vite intorno alla strage di Brescia",
-    "Chora Media - Benedetta Tobagi",
-    "2026-05-28",
-    3
-   ],
-   [
-    "1713929869",
-    "The horror podcast",
-    "Chora Media",
-    "2023-10-31",
-    5
-   ],
-   [
-    "1824430413",
-    "Srebrenica - Il genocidio dimenticato",
-    "Roberta Biagiarelli, Paolo Rumiz - Chora Media",
-    "2025-07-31",
-    6
-   ],
-   [
-    "1648334875",
-    "Black Box - La scatola nera della finanza",
-    "Chora Media",
-    "2026-12-21",
-    832
-   ],
-   [
-    "1726183769",
-    "Ultra Calvino",
-    "Ester Viola - Chora Media",
-    "2024-02-22",
-    6
-   ],
-   [
-    "1588870514",
-    "La città dei vivi",
-    "Nicola Lagioia - Chora Media",
-    "2025-10-30",
-    10
-   ],
-   [
-    "6790446250",
-    "Ripudia",
-    "Chora Media - EMERGENCY",
-    "2026-08-10",
-    5
-   ],
-   [
-    "1789364267",
-    "In Fuga - Sulle tracce di Matteo Messina Denaro",
-    "Mario Calabresi e Giovanni Bianconi - Chora Media",
-    "2025-06-03",
-    10
-   ],
-   [
-    "1710724089",
-    "V come Vajont",
-    "Marco Paolini - Chora Media",
-    "2023-10-09",
-    2
-   ],
-   [
-    "1651367432",
-    "Hai presente la Marcia su Roma?",
-    "Chora Media",
-    "2022-10-24",
-    4
-   ],
-   [
-    "1896768539",
-    "Letteratura Unplugged",
-    "Walter Siti  e Guido Maria Brera - Chora media",
-    "2026-11-04",
-    9
-   ],
-   [
-    "1744607189",
-    "Quello che i soldi non dicono",
-    "Chiara Albanese e Tommaso Ebhardt - Chora Media",
-    "2026-10-30",
-    23
-   ],
-   [
-    "1713516876",
-    "Salvatore Ferragamo. Il calzolaio dei sogni",
-    "Chora Media",
-    "2023-11-01",
-    9
-   ],
-   [
-    "1657383067",
-    "Super!",
-    "Chora Media",
-    "2022-12-11",
-    12
-   ],
-   [
-    "1745489987",
-    "La Lunga Notte dell'Impero - Intesa Sanpaolo On Air",
-    "Intesa Sanpaolo e Chora Media",
-    "2024-05-10",
-    3
-   ],
-   [
-    "1594167437",
-    "Tazzine",
-    "Chora Media",
-    "2021-12-11",
-    6
-   ],
-   [
-    "1703000388",
-    "Dove nessuno guarda – Il caso Elisa Claps",
-    "Pablo Trincia – Sky Original by Chora Media",
-    "2025-06-04",
-    12
-   ],
-   [
-    "1896946554",
-    "Baciati dalla fortuna",
-    "Chora Media - Filippo Pax",
-    "2026-07-07",
-    4
-   ],
-   [
-    "1728604174",
-    "Sangue Loro - Il ragazzo mandato a uccidere",
-    "Pablo Trincia – Sky Original by Chora Media",
-    "2025-06-04",
-    10
-   ],
-   [
-    "1675905662",
-    "Ritratti d'artiste",
-    "Chora Media",
-    "2023-03-07",
-    9
-   ],
-   [
-    "1797269614",
-    "A cosa servono i russi",
-    "Paolo Nori - Chora Media",
-    "2025-03-11",
-    8
-   ],
-   [
-    "1691855830",
-    "Fuori Da Qui",
-    "Simone Pieranni - Chora Media",
-    "2026-12-12",
-    167
-   ],
-   [
-    "1717066519",
-    "Clanis",
-    "Chora Media",
-    "2026-04-21",
-    7
-   ],
-   [
-    "1749941505",
-    "Sulla Nostalgia",
-    "Chora Media - Sara Poma",
-    "2024-06-25",
-    5
-   ],
-   [
-    "1594573645",
-    "Romanzo Quirinale",
-    "Marco Damilano – Chora Media",
-    "2022-08-24",
-    8
-   ],
-   [
-    "1837427116",
-    "Verso Gaza - Cosa resta e cosa sarà",
-    "Chora Media - Silvia Boccardi",
-    "2026-01-24",
-    40
-   ],
-   [
-    "1694954426",
-    "Destinazioni",
-    "Chora Media",
-    "2023-06-30",
-    20
-   ],
-   [
-    "1734227149",
-    "Alla luce",
-    "Massimo Polidoro - Chora Media",
-    "2024-03-26",
-    5
-   ],
-   [
-    "1598929842",
-    "La strada davanti a sé",
-    "Chora Media",
-    "2023-11-30",
-    9
-   ],
-   [
-    "1586551902",
-    "Un uomo chiamato Diabolik",
-    "Giovanni Bianconi, Mauro Pescio, con Francesco Acquaroli - Chora Media",
-    "2021-10-09",
-    7
-   ],
-   [
-    "1730757006",
-    "Di sana pianta",
-    "Stefano Mancuso - Chora Media",
-    "2025-07-16",
-    12
-   ],
-   [
-    "1741965928",
-    "Urban Tales",
-    "Filippo Cosmelli - Chora Media",
-    "2025-01-29",
-    6
-   ],
-   [
-    "1712510381",
-    "Castelli di Memorie",
-    "Chora Media",
-    "2023-11-17",
-    6
-   ],
-   [
-    "1717758259",
-    "Paolo Conte - Il maestro è nell'anima",
-    "Sugar Play - Chora Media - Giulia Cavaliere",
-    "2023-12-21",
-    6
-   ],
-   [
-    "1725170974",
-    "Mosaico di una fuga",
-    "Alessandro Gassmann - Chora Media - UNHCR",
-    "2024-01-16",
-    9
-   ],
-   [
-    "6790473260",
-    "Dal Vivo",
-    "Chora Media - Carolina Di Domenico, Raffaele Coriglione",
-    "2026-08-12",
-    7
-   ],
-   [
-    "1763575352",
-    "In viaggio non pregare",
-    "Paolo Giordano - EMERGENCY - Chora Media",
-    "2026-07-14",
-    6
-   ],
-   [
-    "1641860451",
-    "L'inferno di El Alamein",
-    "Chora Media",
-    "2022-08-29",
-    7
-   ],
-   [
-    "1632931790",
-    "FRIGO!!!",
-    "Chora Media",
-    "2022-07-05",
-    7
-   ],
-   [
-    "1705416417",
-    "Hai presente l'8 settembre?",
-    "Davide Savelli - Chora Media",
-    "2023-09-01",
-    1
-   ],
-   [
-    "1685814890",
-    "L'ultimo volo dell'Airone",
-    "Chora Media",
-    "2023-05-27",
-    7
-   ],
-   [
-    "1726215967",
-    "Relax&Fly",
-    "Chora Media",
-    "2024-04-23",
-    11
-   ],
-   [
-    "1660982038",
-    "Retro Scena",
-    "Chora Media",
-    "2023-01-26",
-    7
-   ],
-   [
-    "1718990613",
-    "Scrigno",
-    "Chora Media",
-    "2023-11-29",
-    4
-   ],
-   [
-    "1697107810",
-    "L'orso",
-    "Valerio Nicolosi - Chora Media",
-    "2023-07-18",
-    7
-   ],
-   [
-    "1644154150",
-    "Tienimi la mano",
-    "Chora Media",
-    "2022-09-22",
-    4
-   ],
-   [
-    "1753010706",
-    "Huda, nessuna e centomila",
-    "Huda - Chora Media",
-    "2025-04-17",
-    8
-   ],
-   [
-    "1741477740",
-    "AYRTON SENNA FOREVER",
-    "Chora Media",
-    "2024-04-23",
-    4
-   ],
-   [
-    "1625109236",
-    "Voce ai libri - Intesa Sanpaolo On Air",
-    "Silvia Nucini – Intesa Sanpaolo e Chora Media",
-    "2026-12-22",
-    230
-   ],
-   [
-    "1766037480",
-    "E poi il silenzio - Il disastro di Rigopiano",
-    "Pablo Trincia – Sky Original by Chora Media",
-    "2025-06-04",
-    10
-   ],
-   [
-    "1752900965",
-    "Fiori nella neve",
-    "Chora Media",
-    "2024-07-12",
-    5
-   ],
-   [
-    "1735761958",
-    "Smemorati",
-    "Anna Maria Selini - Chora Media",
-    "2024-12-10",
-    7
-   ],
-   [
-    "6817775001",
-    "Contorni",
-    "Chora Media - Eugenio Signoroni",
-    "2026-12-10",
-    13
-   ],
-   [
-    "1729558090",
-    "Per esempio, la guerra",
-    "Francesca Mannocchi - Chora Media",
-    "2024-02-29",
-    8
-   ],
-   [
-    "6817419276",
-    "Il tempo in più",
-    "Chora Media - Daniele Franco",
-    "2026-11-11",
-    7
-   ],
-   [
-    "1610161470",
-    "Nuove Radici",
-    "Chora Media",
-    "2022-02-18",
-    5
-   ],
-   [
-    "6811068111",
-    "Via della piccolezza",
-    "Chora Media - Luna Esposito e fra Roberto Pasolini",
-    "2026-10-12",
-    5
-   ],
-   [
-    "1707328315",
-    "CoffeeNews",
-    "Francesca Milano - Chora Media",
-    "2024-12-19",
-    268
-   ],
-   [
-    "6835396239",
-    "Rituali",
-    "Chora Media - Camilla Ronzullo",
-    "2026-12-14",
-    6
-   ],
-   [
-    "1857589737",
-    "Codice Vivo",
-    "Chora Media - Paola Siano",
-    "2026-12-08",
-    10
-   ],
-   [
-    "6836740485",
-    "Manuale Emotivo",
-    "Chora Media - Caterina Balivo e Daniela Chieffo",
-    "2026-12-14",
-    6
-   ],
-   [
-    "6820514152",
-    "Dove Porta La Strada",
-    "Chora Media - Graziano Nani",
-    "2026-11-13",
-    5
-   ],
-   [
-    "6845998689",
-    "Fuori di testa - Idee che prendono forma",
-    "Chora Media - Clara Morelli, Carlo Alberto Carnevale Maffè",
-    "2026-12-14",
-    4
-   ],
-   [
-    "1861827280",
-    "Genova Tapes - Alessandro Baricco e Renzo Piano",
-    "Chora Media",
-    "2026-09-14",
-    4
-   ],
-   [
-    "1883021371",
-    "WANDA FERRAGAMO",
-    "Chora Media",
-    "2026-03-18",
-    4
-   ],
-   [
-    "1609066518",
-    "Jeantoneria",
-    "Antonio Giorgino - Chora Media",
-    "2026-12-16",
-    103
-   ]
-  ],
-  "autore:Chora": [
-   [
-    "1544804578",
-    "Ossigeno",
-    "Paolo Giordano - Chora Media",
-    "2021-01-18",
-    4
-   ],
-   [
-    "6825042769",
-    "Quello che il potere non dice",
-    "Chora Media - Chiara Albanese",
-    "2026-12-09",
-    9
-   ],
-   [
-    "1679303489",
-    "A fari spenti",
-    "Francesco Oggiano – Chora",
-    "2023-04-25",
-    6
-   ],
-   [
-    "6828918982",
-    "Democracy - Noi siamo politica",
-    "Chora Media - Andrea Malaguti",
-    "2026-12-21",
-    38
-   ],
-   [
-    "1744607189",
-    "Quello che i soldi non dicono",
-    "Chiara Albanese e Tommaso Ebhardt - Chora Media",
-    "2026-10-30",
-    23
-   ],
-   [
-    "1797866685",
-    "SEIETRENTA - La rassegna stampa di Chora Media",
-    "Chora Media",
-    "2026-12-22",
-    624
-   ],
-   [
-    "1691855830",
-    "Fuori Da Qui",
-    "Simone Pieranni - Chora Media",
-    "2026-12-12",
-    167
-   ],
-   [
-    "1729558090",
-    "Per esempio, la guerra",
-    "Francesca Mannocchi - Chora Media",
-    "2024-02-29",
-    8
-   ],
-   [
-    "1795670148",
-    "La buona e la cattiva stella | Chora Storie",
-    "Chora Storie - Silvia Nucini",
-    "2026-12-21",
-    58
-   ],
-   [
-    "1603848579",
-    "Stories",
-    "Cecilia Sala – Chora Media",
-    "2026-12-21",
-    1119
-   ],
-   [
-    "1625662548",
-    "Stati di tensione",
-    "Dario Fabbri – Chora",
-    "2022-07-12",
-    9
-   ],
-   [
-    "1751577362",
-    "Quei cattivi ragazzi",
-    "Gabriella Simoni - Chora Media",
-    "2024-06-17",
-    7
-   ],
-   [
-    "6836247990",
-    "Per le altre | Chora Inchieste",
-    "Chora Media - Elisabetta Moro e Alessandra Vescio",
-    "2026-11-24",
-    4
-   ],
-   [
-    "1653400705",
-    "The Rave Party - Una storia proibita",
-    "Marco Mancassola - Chora",
-    "2022-11-11",
-    6
-   ],
-   [
-    "1769374221",
-    "Storie di luce",
-    "Carlo Lucarelli - Chora Media",
-    "2024-09-26",
-    8
-   ],
-   [
-    "1584662718",
-    "8:46",
-    "Paolo Colombo - Chora",
-    "2021-09-10",
-    7
-   ],
-   [
-    "1641860451",
-    "L'inferno di El Alamein",
-    "Chora Media",
-    "2022-08-29",
-    7
-   ],
-   [
-    "1657985388",
-    "Il Sottosopra",
-    "Selvaggia Lucarelli – Chora Media",
-    "2025-01-23",
-    108
-   ],
-   [
-    "1741508235",
-    "Voci nascoste",
-    "Mario Calabresi, Valerio Millefoglie - Lavazza - Chora Media",
-    "2024-04-18",
-    4
-   ],
-   [
-    "1584636122",
-    "8:46",
-    "Paolo Colombo - Chora",
-    "2021-09-10",
-    7
-   ],
-   [
-    "1553290129",
-    "Gli Slegati",
-    "Chiara Gamberale - Chora",
-    "2023-06-08",
-    22
-   ],
-   [
-    "1802022904",
-    "Chora Volume 2 - Gli eventi del festival di Chora Media",
-    "Chora Media",
-    "2025-03-14",
-    30
-   ],
-   [
-    "1547953350",
-    "Altre/Storie Americane",
-    "Mario Calabresi e Marco Bardazzi - Chora Media",
-    "2026-12-18",
-    119
-   ],
-   [
-    "1642167995",
-    "Non hanno un amico",
-    "Luca Bizzarri - Chora Media",
-    "2026-12-18",
-    1011
-   ],
-   [
-    "1613030204",
-    "Nella mente di Putin",
-    "Enrico Franceschini – Chora",
-    "2022-03-17",
-    12
-   ],
-   [
-    "1728419013",
-    "Sulla gentilezza",
-    "Mario Calabresi - Chora Media",
-    "2025-09-14",
-    11
-   ],
-   [
-    "1631506090",
-    "La Ballata dell'Andrea Doria",
-    "Luca Bizzarri – Chora",
-    "2022-06-27",
-    7
-   ],
-   [
-    "1675905662",
-    "Ritratti d'artiste",
-    "Chora Media",
-    "2023-03-07",
-    9
-   ],
-   [
-    "1687650487",
-    "Vino vicino",
-    "Jacopo Cossater e Graziano Nani - Chora",
-    "2023-07-27",
-    31
-   ],
-   [
-    "1698329658",
-    "The Santiago Boys",
-    "Evgeny Morozov - Chora Media",
-    "2023-07-22",
-    10
-   ],
-   [
-    "1770938890",
-    "Mare di rabbia",
-    "Francesca Berardi e Anna Sergi - Chora Media",
-    "2024-11-15",
-    7
-   ],
-   [
-    "1680681961",
-    "Bambù",
-    "Giulia Pompili e Francesco Radicioni - Chora Media",
-    "2024-05-08",
-    10
-   ],
-   [
-    "1586551902",
-    "Un uomo chiamato Diabolik",
-    "Giovanni Bianconi, Mauro Pescio, con Francesco Acquaroli - Chora Media",
-    "2021-10-09",
-    7
-   ],
-   [
-    "1694781056",
-    "Dicono di te",
-    "Malcom Pagani - Chora e Tenderstories",
-    "2026-12-11",
-    166
-   ],
-   [
-    "1648334875",
-    "Black Box - La scatola nera della finanza",
-    "Chora Media",
-    "2026-12-21",
-    832
-   ],
-   [
-    "1694514114",
-    "È solo sesso",
-    "Valeria Montebello – Chora Media",
-    "2026-10-31",
-    82
-   ],
-   [
-    "1606176797",
-    "Rimbalzi",
-    "Angelo Carotenuto – Chora",
-    "2026-11-26",
-    102
-   ],
-   [
-    "1594573645",
-    "Romanzo Quirinale",
-    "Marco Damilano – Chora Media",
-    "2022-08-24",
-    8
-   ],
-   [
-    "1660595335",
-    "La rivoluzione tranquilla",
-    "Enrico Brizzi – Chora",
-    "2023-02-17",
-    4
-   ],
-   [
-    "1625109236",
-    "Voce ai libri - Intesa Sanpaolo On Air",
-    "Silvia Nucini – Intesa Sanpaolo e Chora Media",
-    "2026-12-22",
-    230
-   ],
-   [
-    "1588870514",
-    "La città dei vivi",
-    "Nicola Lagioia - Chora Media",
-    "2025-10-30",
-    10
-   ],
-   [
-    "1688392438",
-    "Chiedilo alla Storia - Intesa Sanpaolo On Air",
-    "Intesa Sanpaolo e Chora Media",
-    "2026-12-09",
-    205
-   ],
-   [
-    "1694670890",
-    "Certe estati",
-    "Giulia Cavaliere – Chora",
-    "2023-07-27",
-    6
-   ],
-   [
-    "1593047080",
-    "Voci da Beirut",
-    "Francesca Mannocchi – Chora",
-    "2021-11-10",
-    9
-   ],
-   [
-    "1710724089",
-    "V come Vajont",
-    "Marco Paolini - Chora Media",
-    "2023-10-09",
-    2
-   ],
-   [
-    "1703000388",
-    "Dove nessuno guarda – Il caso Elisa Claps",
-    "Pablo Trincia – Sky Original by Chora Media",
-    "2025-06-04",
-    12
-   ],
-   [
-    "1648645980",
-    "Altri Orienti",
-    "Simone Pieranni - Chora Media",
-    "2026-12-18",
-    296
-   ],
-   [
-    "1728604174",
-    "Sangue Loro - Il ragazzo mandato a uccidere",
-    "Pablo Trincia – Sky Original by Chora Media",
-    "2025-06-04",
-    10
-   ],
-   [
-    "1749941505",
-    "Sulla Nostalgia",
-    "Chora Media - Sara Poma",
-    "2024-06-25",
-    5
-   ],
-   [
-    "1629644194",
-    "Ex voto",
-    "Marco Damilano – Chora",
-    "2022-09-23",
-    12
-   ],
-   [
-    "1639291690",
-    "In buone mani",
-    "Chora Media",
-    "2022-11-03",
-    9
-   ],
-   [
-    "1726183769",
-    "Ultra Calvino",
-    "Ester Viola - Chora Media",
-    "2024-02-22",
-    6
-   ],
-   [
-    "1657383067",
-    "Super!",
-    "Chora Media",
-    "2022-12-11",
-    12
-   ],
-   [
-    "1713929869",
-    "The horror podcast",
-    "Chora Media",
-    "2023-10-31",
-    5
-   ],
-   [
-    "1654988928",
-    "Passo Passo",
-    "Chora Media",
-    "2022-12-15",
-    6
-   ],
-   [
-    "1704972205",
-    "Era sempre festa",
-    "Chora Media - Giulia Boccaccio - Fondazione Cesare Pavese",
-    "2026-06-22",
-    22
-   ],
-   [
-    "1628574655",
-    "Marga",
-    "Federico Taddia - Chora",
-    "2022-06-17",
-    6
-   ],
-   [
-    "1597281635",
-    "Un filo rosso",
-    "Mario Calabresi – Chora",
-    "2022-06-22",
-    5
-   ],
-   [
-    "1730757006",
-    "Di sana pianta",
-    "Stefano Mancuso - Chora Media",
-    "2025-07-16",
-    12
-   ],
-   [
-    "1651367432",
-    "Hai presente la Marcia su Roma?",
-    "Chora Media",
-    "2022-10-24",
-    4
-   ],
-   [
-    "1665736539",
-    "Chi è Matteo Messina Denaro",
-    "Mario Calabresi - Chora",
-    "2025-02-25",
-    3
-   ],
-   [
-    "1685814890",
-    "L'ultimo volo dell'Airone",
-    "Chora Media",
-    "2023-05-27",
-    7
-   ],
-   [
-    "1741477740",
-    "AYRTON SENNA FOREVER",
-    "Chora Media",
-    "2024-04-23",
-    4
-   ],
-   [
-    "1696614116",
-    "Quante scene",
-    "Chora Media - Universal - Francesco Mandelli",
-    "2024-07-31",
-    27
-   ],
-   [
-    "1697280852",
-    "Ottanta",
-    "Paolo Colombo - Chora Media",
-    "2023-09-03",
-    9
-   ],
-   [
-    "1632931790",
-    "FRIGO!!!",
-    "Chora Media",
-    "2022-07-05",
-    7
-   ],
-   [
-    "1717758259",
-    "Paolo Conte - Il maestro è nell'anima",
-    "Sugar Play - Chora Media - Giulia Cavaliere",
-    "2023-12-21",
-    6
-   ],
-   [
-    "1571256645",
-    "Gravity",
-    "Sandro Veronesi - Chora",
-    "2021-06-13",
-    5
-   ],
-   [
-    "1640985481",
-    "Flipper",
-    "Lorenzo Pregliasco - Chora",
-    "2023-06-08",
-    66
-   ],
-   [
-    "1669209227",
-    "Un viaggio dispari",
-    "Chora Media",
-    "2023-02-01",
-    7
-   ],
-   [
-    "1629895123",
-    "Un filo blu",
-    "Mario Calabresi – Chora",
-    "2022-06-16",
-    2
-   ],
-   [
-    "1726215967",
-    "Relax&Fly",
-    "Chora Media",
-    "2024-04-23",
-    11
-   ],
-   [
-    "6818476044",
-    "Sulle orme del puma",
-    "Chora Media - Federica Vinai",
-    "2026-10-04",
-    4
-   ],
-   [
-    "1637738522",
-    "Taiwan: perché?",
-    "Simone Pieranni - Chora",
-    "2022-08-05",
-    4
-   ],
-   [
-    "1698694594",
-    "My fair mommy",
-    "Gaetano Cappa - Chora Media",
-    "2023-08-05",
-    8
-   ],
-   [
-    "1712436369",
-    "L'ultimo cristallo",
-    "Enrico Brizzi - Chora Media",
-    "2023-11-17",
-    6
-   ],
-   [
-    "1683765992",
-    "Hai presente il 25 aprile?",
-    "Chora Media",
-    "2023-04-21",
-    2
-   ],
-   [
-    "1646086505",
-    "Populismi",
-    "Francesca Berardi – Chora",
-    "2022-09-23",
-    3
-   ],
-   [
-    "1752900965",
-    "Fiori nella neve",
-    "Chora Media",
-    "2024-07-12",
-    5
-   ],
-   [
-    "1615066670",
-    "Il Salone presenta: Elsa Morante",
-    "Chora Media",
-    "2022-04-04",
-    7
-   ],
-   [
-    "1567080224",
-    "Buonanotte",
-    "Cecilia Cantarano, Valeria Vedovatti - Chora",
-    "2021-06-05",
-    9
-   ],
-   [
-    "1660769772",
-    "Rami",
-    "Chora Media",
-    "2022-12-23",
-    4
-   ],
-   [
-    "1667217957",
-    "La rotta balcanica",
-    "Valerio Nicolosi - Chora",
-    "2023-01-26",
-    5
-   ],
-   [
-    "1711009455",
-    "Boomer si nasce",
-    "Luca Ferrario – Chora Media",
-    "2025-07-16",
-    13
-   ],
-   [
-    "1712007303",
-    "Sette a zero",
-    "Mattia Battagion - Chora Media",
-    "2023-12-03",
-    7
-   ],
-   [
-    "6817775001",
-    "Contorni",
-    "Chora Media - Eugenio Signoroni",
-    "2026-12-10",
-    13
-   ],
-   [
-    "1589958155",
-    "Le Vite degli altri",
-    "Alessandro Banfi - Chora",
-    "2021-12-16",
-    11
-   ],
-   [
-    "1749266407",
-    "'900. Un secolo di conquiste",
-    "Francesca Borghetti e Francesca Milano- Chora Media",
-    "2024-09-30",
-    7
-   ],
-   [
-    "1705416417",
-    "Hai presente l'8 settembre?",
-    "Davide Savelli - Chora Media",
-    "2023-09-01",
-    1
-   ],
-   [
-    "1699033621",
-    "Non c'è vita senza terra",
-    "Serena Giacomin - Chora Media",
-    "2023-12-15",
-    8
-   ],
-   [
-    "1713516876",
-    "Salvatore Ferragamo. Il calzolaio dei sogni",
-    "Chora Media",
-    "2023-11-01",
-    9
-   ],
-   [
-    "1723154634",
-    "She, green",
-    "Elisabetta Tola - Chora Media",
-    "2024-03-19",
-    7
-   ],
-   [
-    "1644154150",
-    "Tienimi la mano",
-    "Chora Media",
-    "2022-09-22",
-    4
-   ],
-   [
-    "1731812983",
-    "Gli occhi d'oro - Memorie di un cane albanese",
-    "Sara Poma - Chora Media",
-    "2024-02-17",
-    1
-   ],
-   [
-    "1707328315",
-    "CoffeeNews",
-    "Francesca Milano - Chora Media",
-    "2024-12-19",
-    268
-   ],
-   [
-    "1723163631",
-    "Conoscere noi",
-    "Chora Media",
-    "2024-01-08",
-    20
-   ],
-   [
-    "1741965928",
-    "Urban Tales",
-    "Filippo Cosmelli - Chora Media",
-    "2025-01-29",
-    6
-   ],
-   [
-    "1609921857",
-    "Voci dall'Afghanistan",
-    "Francesca Mannocchi – Chora",
-    "2022-02-18",
-    5
-   ],
-   [
-    "1652647094",
-    "Noi siamo i giovani",
-    "Giulia Cavaliere – Chora",
-    "2022-12-29",
-    5
-   ],
-   [
-    "1599467915",
-    "Storie d'Europa",
-    "Mario Calabresi - Chora",
-    "2021-12-17",
-    9
-   ]
-  ],
-  "autore:Corriere della Sera": [
-   [
-    "6822784208",
-    "Il Corriere racconta",
-    "Corriere della Sera_Produzione",
-    "2026-11-03",
-    19
-   ],
-   [
-    "1522058082",
-    "Giorno per giorno",
-    "Corriere della Sera – Francesco Giambertone",
-    "2026-12-20",
-    1000
-   ],
-   [
-    "1745061713",
-    "Genealogie",
-    "Corriere della Sera",
-    "2024-10-23",
-    20
-   ],
-   [
-    "1848898972",
-    "AI nostri giorni",
-    "Corriere della Sera",
-    "2026-11-19",
-    13
-   ],
-   [
-    "1783823075",
-    "Le nostre vite",
-    "Corriere della Sera_Produzione",
-    "2024-12-22",
-    3
-   ],
-   [
-    "1666342550",
-    "I divini dell'Olimpo",
-    "Corriere della Sera_Produzione",
-    "2023-01-05",
-    5
-   ],
-   [
-    "1625903202",
-    "La Milanese. Il podcast",
-    "Corriere della Sera",
-    "2022-10-11",
-    13
-   ],
-   [
-    "1694882957",
-    "Essere grandi - Perfetti o felici",
-    "Corriere della Sera_Produzione",
-    "2023-08-06",
-    7
-   ],
-   [
-    "1751711555",
-    "Le tragiche",
-    "Corriere della Sera",
-    "2023-12-11",
-    5
-   ],
-   [
-    "1738942473",
-    "L'ultima volontà",
-    "Corriere della Sera",
-    "2025-06-04",
-    18
-   ],
-   [
-    "6816875625",
-    "Mappe. Capire il mondo",
-    "Corriere della Sera – Alessandra Coppola",
-    "2026-12-13",
-    14
-   ],
-   [
-    "6785467221",
-    "Bastonate",
-    "Corriere della Sera - Tommaso Pellizzari",
-    "2026-07-28",
-    5
-   ],
-   [
-    "1839531939",
-    "Fuori Onda",
-    "Corriere della Sera",
-    "2026-09-13",
-    36
-   ],
-   [
-    "1599390007",
-    "Fortissime",
-    "Corriere della Sera_Produzione",
-    "2022-02-15",
-    11
-   ],
-   [
-    "1773247937",
-    "Il Futuro Sostenibile",
-    "Corriere della Sera_Produzione",
-    "2024-12-16",
-    9
-   ],
-   [
-    "1896857456",
-    "150.0 - Corriere Startup",
-    "Corriere della Sera",
-    "2026-06-29",
-    6
-   ],
-   [
-    "1786333189",
-    "Prima, durante, dopo",
-    "Corriere della Sera_Produzione",
-    "2025-11-19",
-    8
-   ],
-   [
-    "1738200017",
-    "Questa è l'Europa",
-    "Corriere della Sera",
-    "2024-05-29",
-    11
-   ],
-   [
-    "1710102706",
-    "18 secondi. La strage di Linate",
-    "Corriere della Sera_Produzione",
-    "2023-10-26",
-    5
-   ],
-   [
-    "1711033328",
-    "Processo all'auto elettrica",
-    "Corriere della Sera_Produzione",
-    "2023-11-22",
-    8
-   ],
-   [
-    "1729754280",
-    "Morire. Viaggio nell'ultimo tabù",
-    "Corriere della Sera_Produzione",
-    "2024-05-23",
-    10
-   ],
-   [
-    "1392485384",
-    "Racconti Mondiali - Corriere della Sera",
-    "Piano P",
-    "2018-06-11",
-    7
-   ],
-   [
-    "1773388504",
-    "Il Tempo delle Donne reloaded",
-    "Corriere della Sera_Produzione",
-    "2024-11-24",
-    8
-   ],
-   [
-    "1896857536",
-    "150.0 - Corriere Startup",
-    "Corriere della Sera",
-    "2026-06-29",
-    6
-   ],
-   [
-    "1825166899",
-    "Adolescenze",
-    "Corriere della Sera_Produzione",
-    "2025-07-29",
-    4
-   ],
-   [
-    "1688732551",
-    "Diabolica. La coppia dell'acido",
-    "Corriere della Sera_Produzione",
-    "2023-07-02",
-    8
-   ],
-   [
-    "1886078507",
-    "Gigawatt",
-    "Corriere della Sera_Produzione",
-    "2026-04-07",
-    4
-   ],
-   [
-    "1719470602",
-    "Prime alla Scala",
-    "Corriere della Sera_Produzione",
-    "2023-12-06",
-    4
-   ],
-   [
-    "1625048791",
-    "Mi fido di lei - Le parole di Giovanni Falcone",
-    "Corriere della Sera_Produzione",
-    "2022-07-14",
-    7
-   ],
-   [
-    "1686430678",
-    "Cinema Eros",
-    "Corriere della Sera_Produzione",
-    "2023-05-18",
-    5
-   ],
-   [
-    "1896758826",
-    "Sottoterra",
-    "Fondazione Corriere della Sera",
-    "2026-06-09",
-    6
-   ],
-   [
-    "1766102232",
-    "Dalla parte delle donne",
-    "Corriere della Sera_Produzione",
-    "2024-09-23",
-    5
-   ],
-   [
-    "1655495372",
-    "Tech.Emotion - Sbloccare il potenziale italiano",
-    "Corriere della Sera e Emotion Network",
-    "2023-01-08",
-    7
-   ],
-   [
-    "1892981341",
-    "L'Europa siamo noi",
-    "Corriere della Sera",
-    "2026-05-04",
-    4
-   ],
-   [
-    "1731109719",
-    "Super Tuesday. Verso il voto 2024",
-    "Corriere della Sera_Produzione",
-    "2024-03-19",
-    10
-   ],
-   [
-    "1703000123",
-    "Sull'ali dorate",
-    "Corriere della Sera_Produzione",
-    "2023-10-11",
-    9
-   ],
-   [
-    "1896879543",
-    "Le voci di Pianeta 2030",
-    "Corriere della Sera",
-    "2026-06-06",
-    6
-   ],
-   [
-    "1894260089",
-    "Quando la vita chiama",
-    "Corriere della Sera",
-    "2026-05-07",
-    4
-   ],
-   [
-    "1766120821",
-    "Dalla parte delle donne",
-    "Corriere della Sera_Produzione",
-    "2024-09-23",
-    5
-   ]
-  ],
-  "autore:Corriere": [
-   [
-    "1522058082",
-    "Giorno per giorno",
-    "Corriere della Sera – Francesco Giambertone",
-    "2026-12-20",
-    1000
-   ],
-   [
-    "1848898972",
-    "AI nostri giorni",
-    "Corriere della Sera",
-    "2026-11-19",
-    13
-   ],
-   [
-    "1666342550",
-    "I divini dell'Olimpo",
-    "Corriere della Sera_Produzione",
-    "2023-01-05",
-    5
-   ],
-   [
-    "6816875625",
-    "Mappe. Capire il mondo",
-    "Corriere della Sera – Alessandra Coppola",
-    "2026-12-13",
-    14
-   ],
-   [
-    "1694882957",
-    "Essere grandi - Perfetti o felici",
-    "Corriere della Sera_Produzione",
-    "2023-08-06",
-    7
-   ],
-   [
-    "1625903202",
-    "La Milanese. Il podcast",
-    "Corriere della Sera",
-    "2022-10-11",
-    13
-   ],
-   [
-    "1896857456",
-    "150.0 - Corriere Startup",
-    "Corriere della Sera",
-    "2026-06-29",
-    6
-   ],
-   [
-    "1773247937",
-    "Il Futuro Sostenibile",
-    "Corriere della Sera_Produzione",
-    "2024-12-16",
-    9
-   ],
-   [
-    "1686430678",
-    "Cinema Eros",
-    "Corriere della Sera_Produzione",
-    "2023-05-18",
-    5
-   ],
-   [
-    "1839531939",
-    "Fuori Onda",
-    "Corriere della Sera",
-    "2026-09-13",
-    36
-   ],
-   [
-    "1886078507",
-    "Gigawatt",
-    "Corriere della Sera_Produzione",
-    "2026-04-07",
-    4
-   ],
-   [
-    "1751711555",
-    "Le tragiche",
-    "Corriere della Sera",
-    "2023-12-11",
-    5
-   ],
-   [
-    "1688732551",
-    "Diabolica. La coppia dell'acido",
-    "Corriere della Sera_Produzione",
-    "2023-07-02",
-    8
-   ],
-   [
-    "1711033328",
-    "Processo all'auto elettrica",
-    "Corriere della Sera_Produzione",
-    "2023-11-22",
-    8
-   ],
-   [
-    "1710102706",
-    "18 secondi. La strage di Linate",
-    "Corriere della Sera_Produzione",
-    "2023-10-26",
-    5
-   ],
-   [
-    "1729754280",
-    "Morire. Viaggio nell'ultimo tabù",
-    "Corriere della Sera_Produzione",
-    "2024-05-23",
-    10
-   ],
-   [
-    "1738200017",
-    "Questa è l'Europa",
-    "Corriere della Sera",
-    "2024-05-29",
-    11
-   ],
-   [
-    "1625048791",
-    "Mi fido di lei - Le parole di Giovanni Falcone",
-    "Corriere della Sera_Produzione",
-    "2022-07-14",
-    7
-   ],
-   [
-    "1392485384",
-    "Racconti Mondiali - Corriere della Sera",
-    "Piano P",
-    "2018-06-11",
-    7
-   ],
-   [
-    "1892981341",
-    "L'Europa siamo noi",
-    "Corriere della Sera",
-    "2026-05-04",
-    4
-   ],
-   [
-    "1783823075",
-    "Le nostre vite",
-    "Corriere della Sera_Produzione",
-    "2024-12-22",
-    3
-   ],
-   [
-    "1599390007",
-    "Fortissime",
-    "Corriere della Sera_Produzione",
-    "2022-02-15",
-    11
-   ],
-   [
-    "6785467221",
-    "Bastonate",
-    "Corriere della Sera - Tommaso Pellizzari",
-    "2026-07-28",
-    5
-   ],
-   [
-    "1786333189",
-    "Prima, durante, dopo",
-    "Corriere della Sera_Produzione",
-    "2025-11-19",
-    8
-   ],
-   [
-    "1745061713",
-    "Genealogie",
-    "Corriere della Sera",
-    "2024-10-23",
-    20
-   ],
-   [
-    "1896857536",
-    "150.0 - Corriere Startup",
-    "Corriere della Sera",
-    "2026-06-29",
-    6
-   ],
-   [
-    "6822784208",
-    "Il Corriere racconta",
-    "Corriere della Sera_Produzione",
-    "2026-11-03",
-    19
-   ],
-   [
-    "1896758826",
-    "Sottoterra",
-    "Fondazione Corriere della Sera",
-    "2026-06-09",
-    6
-   ],
-   [
-    "1655495372",
-    "Tech.Emotion - Sbloccare il potenziale italiano",
-    "Corriere della Sera e Emotion Network",
-    "2023-01-08",
-    7
-   ],
-   [
-    "1797003702",
-    "Ticinonews mattina",
-    "Gruppo Corriere del Ticino",
-    "2026-12-22",
-    406
-   ],
-   [
-    "1693985016",
-    "CentoParole",
-    "Gruppo Corriere del Ticino",
-    "2026-12-12",
-    146
-   ],
-   [
-    "1738942473",
-    "L'ultima volontà",
-    "Corriere della Sera",
-    "2025-06-04",
-    18
-   ],
-   [
-    "1719470602",
-    "Prime alla Scala",
-    "Corriere della Sera_Produzione",
-    "2023-12-06",
-    4
-   ],
-   [
-    "1825166899",
-    "Adolescenze",
-    "Corriere della Sera_Produzione",
-    "2025-07-29",
-    4
-   ],
-   [
-    "1612880532",
-    "CdTalk - L'ospite",
-    "Gruppo Corriere del Ticino",
-    "2026-11-24",
-    99
-   ],
-   [
-    "1703000123",
-    "Sull'ali dorate",
-    "Corriere della Sera_Produzione",
-    "2023-10-11",
-    9
-   ],
-   [
-    "1724309585",
-    "La Cara Vecchia Rassegna Stampa",
-    "Gruppo Corriere del Ticino",
-    "2024-08-03",
-    10
-   ],
-   [
-    "1717566600",
-    "La Terra complessa",
-    "Gruppo Corriere del Ticino",
-    "2024-07-19",
-    7
-   ],
-   [
-    "1773388504",
-    "Il Tempo delle Donne reloaded",
-    "Corriere della Sera_Produzione",
-    "2024-11-24",
-    8
-   ],
-   [
-    "1500245887",
-    "Corriere Italianità",
-    "Corriere Italianità",
-    "2020-01-13",
-    1
-   ],
-   [
-    "1648134387",
-    "Story Time with Wilson Rides",
-    "Gaye Lynn Wilson, Jules Corriere",
-    "2024-04-23",
-    26
-   ],
-   [
-    "1792509426",
-    "Our Mountain Speaks",
-    "Jules Corriere, Nick Rash, Dylan Wilson",
-    "2025-01-26",
-    10
-   ],
-   [
-    "1632404392",
-    "Voce in capitolo",
-    "Corriere Adriatico",
-    "2023-12-27",
-    8
-   ],
-   [
-    "1896879543",
-    "Le voci di Pianeta 2030",
-    "Corriere della Sera",
-    "2026-06-06",
-    6
-   ],
-   [
-    "1896660935",
-    "Corriere dei Borghi™ - Prossimamente",
-    "Daily Umbria",
-    "2026-05-14",
-    1
-   ],
-   [
-    "1894260089",
-    "Quando la vita chiama",
-    "Corriere della Sera",
-    "2026-05-07",
-    4
-   ],
-   [
-    "1766102232",
-    "Dalla parte delle donne",
-    "Corriere della Sera_Produzione",
-    "2024-09-23",
-    5
-   ],
-   [
-    "1711010497",
-    "FCL: New Sport",
-    "Gruppo Corriere del Ticino",
-    "2023-11-21",
-    3
-   ],
-   [
-    "1731109719",
-    "Super Tuesday. Verso il voto 2024",
-    "Corriere della Sera_Produzione",
-    "2024-03-19",
-    10
-   ],
-   [
-    "1757400849",
-    "Dividendo, il bello dell'economia",
-    "Gruppo Corriere del Ticino",
-    "2024-06-26",
-    6
-   ],
-   [
-    "1697810267",
-    "UnderCover",
-    "Gruppo Corriere del Ticino",
-    "2024-05-17",
-    7
-   ],
-   [
-    "1766120821",
-    "Dalla parte delle donne",
-    "Corriere della Sera_Produzione",
-    "2024-09-23",
-    5
-   ],
-   [
-    "1826492482",
-    "Una storia infinita",
-    "Corriere Adriatico",
-    "2025-07-14",
-    3
-   ],
-   [
-    "1613307304",
-    "CdTalk - Weekly",
-    "Gruppo Corriere del Ticino",
-    "2022-10-28",
-    35
-   ],
-   [
-    "1716498318",
-    "¡Corre, Forrest! ¡¡¡Corre!!! | Podcast",
-    "¡Corre, Forrest! ¡¡¡Corre!!!",
-    "2026-12-07",
-    125
-   ],
-   [
-    "1764132418",
-    "A La Corre y Corre",
-    "A La Corre y Corre",
-    "2025-05-15",
-    129
-   ],
-   [
-    "1196617477",
-    "Corrs High Vis - Issues in Construction Law from Corrs Chambers Westgarth",
-    "Corrs Chambers Westgarth",
-    "2026-10-29",
-    67
-   ],
-   [
-    "6849808917",
-    "Salgo a correr | Podcast de running, carreras y entrenamiento",
-    "Salgo a Correr",
-    "2026-12-20",
-    3
-   ],
-   [
-    "1513249451",
-    "Hablemos de Correr de Runner a Runner",
-    "Hablemos de Correr",
-    "2020-10-16",
-    39
-   ],
-   [
-    "327762283",
-    "Sharon Corr",
-    "Sharon Corr",
-    "2009-11-27",
-    5
-   ],
-   [
-    "1476936992",
-    "Corriendo con Beto Olguín",
-    "Corriendo con Beto Olguín Emis",
-    "2019-07-26",
-    2
-   ],
-   [
-    "1521474356",
-    "Corre Podcast",
-    "Corre Podcast",
-    "2021-08-23",
-    30
-   ],
-   [
-    "1560570953",
-    "PODi Correr Mais",
-    "Canal Correr Mais",
-    "2021-04-14",
-    4
-   ],
-   [
-    "1513753089",
-    "Corre la Voz Podcast",
-    "Corre La Voz",
-    "2026-12-18",
-    106
-   ],
-   [
-    "1465646028",
-    "3 lados da corrida",
-    "3 lados da corrida",
-    "2026-12-21",
-    593
-   ],
-   [
-    "1366367014",
-    "Amigas que corren: el podcast",
-    "Amigas que corren",
-    "2026-11-27",
-    64
-   ],
-   [
-    "1477907851",
-    "Corro A Mi Paso",
-    "Corro A Mi Paso",
-    "2020-08-22",
-    12
-   ],
-   [
-    "1797368782",
-    "Correr de Chinelos",
-    "Correr de Chinelos",
-    "2026-12-16",
-    96
-   ],
-   [
-    "1336275401",
-    "Programa Corre 89",
-    "Corre 89",
-    "2018-02-17",
-    3
-   ],
-   [
-    "1514419479",
-    "Palpites de Corrida – Fórmula 1 e Automobilismo",
-    "Palpites de Corrida",
-    "2020-07-24",
-    5
-   ],
-   [
-    "1515487056",
-    "Jerry Corr",
-    "Jerry Corr",
-    "2021-09-22",
-    5
-   ],
-   [
-    "320711306",
-    "Michelle Corr Media",
-    "Michelle Corr Media",
-    "2022-07-08",
-    31
-   ],
-   [
-    "1484739540",
-    "Corre Forrest",
-    "Corre Forrest",
-    "2020-03-27",
-    5
-   ],
-   [
-    "1616477554",
-    "Carapaus de Corrida",
-    "Carapaus de Corrida",
-    "2026-12-07",
-    137
-   ],
-   [
-    "1374660461",
-    "Amigas que corren: el podcast",
-    "Amigas que corren",
-    "2026-11-27",
-    64
-   ],
-   [
-    "1557258072",
-    "Corre! Podcast",
-    "Corre Podcast",
-    "2021-09-21",
-    22
-   ],
-   [
-    "1569726096",
-    "Inner CoRR-E Podcast",
-    "CoRR-E Entertainment",
-    "2023-04-23",
-    64
-   ],
-   [
-    "1549442799",
-    "¿Vas a Crecer o vas a correr?",
-    "Crecer o correr",
-    "2022-05-05",
-    60
-   ],
-   [
-    "1821260990",
-    "Corr Values: Real Estate I Real Life",
-    "Amy Corr",
-    "2026-10-28",
-    28
-   ],
-   [
-    "1512219641",
-    "Resenha de Corrida",
-    "Resenha de Corrida",
-    "2021-12-27",
-    110
-   ],
-   [
-    "1358080127",
-    "DJ Corrupted",
-    "DJ Corrupted",
-    "2026-12-05",
-    7
-   ],
-   [
-    "1623625882",
-    "Corre la Voz Podcast",
-    "Corre La Voz",
-    "2026-12-11",
-    107
-   ],
-   [
-    "1691223597",
-    "El Arte de Correr Trayectorias",
-    "El Arte de Correr Trayectorias",
-    "2023-11-30",
-    6
-   ],
-   [
-    "1467921321",
-    "Tenes que CORRER",
-    "Tenes que CORRER",
-    "2023-01-25",
-    42
-   ],
-   [
-    "1763767608",
-    "Education Matters with Brendan Corr",
-    "Brendan Corr",
-    "2024-08-22",
-    25
-   ],
-   [
-    "6818298058",
-    "Corriendo Con Multimillonarios",
-    "Corriendo Con Multimillonarios",
-    "2026-10-08",
-    2
-   ],
-   [
-    "1553284015",
-    "Corrida Das Loucas",
-    "corrida das loucas",
-    "2021-10-09",
-    41
-   ],
-   [
-    "1516676945",
-    "Squash your mind bugs with Calvin Correli",
-    "Calvin Correli",
-    "2023-11-08",
-    61
-   ]
-  ],
-  "autore:la Repubblica": [
-   [
-    "1564137097",
-    "La Giornata",
-    "la Repubblica",
-    "2026-12-21",
-    1149
-   ],
-   [
-    "1628121379",
-    "Storie italiane",
-    "la Repubblica",
-    "2023-06-26",
-    49
-   ],
-   [
-    "1868922683",
-    "la Repubblica, una storia di futuro - il podcast",
-    "la Repubblica",
-    "2026-02-11",
-    6
-   ],
-   [
-    "1602241358",
-    "Voci da un naufragio",
-    "OnePodcast",
-    "2021-12-27",
-    4
-   ],
-   [
-    "1637402541",
-    "I demoni di Salvini",
-    "la Repubblica",
-    "2023-04-04",
-    4
-   ],
-   [
-    "1796419738",
-    "Note a margine",
-    "la Repubblica",
-    "2026-10-04",
-    57
-   ],
-   [
-    "1634418856",
-    "Niente è come sembra",
-    "la Repubblica",
-    "2022-07-13",
-    4
-   ],
-   [
-    "1628331613",
-    "ECconomia",
-    "la Repubblica",
-    "2022-12-27",
-    38
-   ],
-   [
-    "1626476091",
-    "M. Il figlio del Secolo - Marco Paolini legge Antonio Scurati",
-    "la Repubblica",
-    "2018-12-19",
-    10
-   ],
-   [
-    "1840682596",
-    "ACRONIMI – Il calcio preso alla lettera",
-    "la Repubblica",
-    "2026-06-08",
-    41
-   ],
-   [
-    "1628323255",
-    "Casa+",
-    "la Repubblica",
-    "2022-06-07",
-    6
-   ],
-   [
-    "1570530769",
-    "SaluteSex",
-    "la Repubblica",
-    "2022-12-28",
-    10
-   ],
-   [
-    "1489304022",
-    "Piccole storie per Natale",
-    "la Repubblica",
-    "2019-12-22",
-    21
-   ],
-   [
-    "1661282225",
-    "Il mio Gaber",
-    "la Repubblica",
-    "2022-12-28",
-    4
-   ],
-   [
-    "1495839632",
-    "La prima cosa bella",
-    "la Repubblica",
-    "2020-12-13",
-    50
-   ],
-   [
-    "1632924816",
-    "Racconti di sport",
-    "la Repubblica",
-    "2022-07-10",
-    6
-   ],
-   [
-    "1444423025",
-    "Radio Radicale - Neureka",
-    "Radio Radicale - Tonia Mastrobuoni (corrispondente dalla Germania per il quotidiano La Repubblica) e Valeria Manieri",
-    "2026-12-15",
-    3
-   ],
-   [
-    "6796637671",
-    "Agnelli, il newyorkese",
-    "la Repubblica",
-    "2021-04-07",
-    1
-   ],
-   [
-    "1650816753",
-    "10 in Condò",
-    "la Repubblica",
-    "2024-05-27",
-    50
-   ],
-   [
-    "1565250133",
-    "RE-Public, la Repubblica cantata",
-    "Mac Making",
-    "2021-04-24",
-    1
-   ],
-   [
-    "1690341518",
-    "Il Pride secondo Luxuria",
-    "la Repubblica",
-    "2023-07-03",
-    7
-   ],
-   [
-    "1495666744",
-    "La Stella di Cartone",
-    "la Repubblica",
-    "2020-02-04",
-    3
-   ],
-   [
-    "1584540223",
-    "Il design è donna!",
-    "la Repubblica",
-    "2021-10-04",
-    5
-   ],
-   [
-    "1617262268",
-    "La Repubblica delle donne",
-    "The Skill Group",
-    "2021-12-23",
-    8
-   ],
-   [
-    "1658055482",
-    "La donna d’acciaio",
-    "la Repubblica",
-    "2023-01-04",
-    7
-   ],
-   [
-    "1651377626",
-    "La scuola spezzata",
-    "la Repubblica",
-    "2022-10-26",
-    3
-   ],
-   [
-    "1635355675",
-    "Segni dei tempi",
-    "la Repubblica",
-    "2023-01-20",
-    24
-   ],
-   [
-    "1649018210",
-    "Le schegge nell’anima",
-    "la Repubblica",
-    "2022-10-06",
-    4
-   ],
-   [
-    "1458101026",
-    "Jungle Europa",
-    "la Repubblica",
-    "2019-05-23",
-    9
-   ],
-   [
-    "1626864404",
-    "Bioritmi",
-    "la Repubblica",
-    "2022-07-28",
-    3
-   ],
-   [
-    "1649775924",
-    "Niente più cicatrici",
-    "la Repubblica",
-    "2021-05-17",
-    1
-   ],
-   [
-    "1545610730",
-    "Noi e loro",
-    "la Repubblica",
-    "2020-12-30",
-    6
-   ],
-   [
-    "1886810224",
-    "La nostra Repubblica. Il podcast del CCRR di Bollate",
-    "Consiglio Comunale dei Ragazzi e delle Ragazze di Bollate",
-    "2026-05-30",
-    12
-   ],
-   [
-    "1540691127",
-    "La Radio della Repubblica",
-    "Mario Vardabasso",
-    "2020-11-14",
-    1
-   ],
-   [
-    "1752261073",
-    "Le idee di Repubblica",
-    "OnePodcast",
-    "2025-06-16",
-    73
-   ],
-   [
-    "1605596661",
-    "Le Figlie della Repubblica",
-    "Fondazione De Gasperi",
-    "2024-03-12",
-    18
-   ],
-   [
-    "1575380800",
-    "ERNESTO ASSANTE PODCAST SHOW",
-    "Repubblica.it",
-    "2021-07-06",
-    179
-   ],
-   [
-    "1296854879",
-    "ALDO LASTELLA MUSICA SUI GENERIS",
-    "Repubblica.it",
-    "2014-07-19",
-    182
-   ],
-   [
-    "1896822799",
-    "LE DONNE DELLA REPUBBLICA.",
-    "ANSA - Agenzia ANSA",
-    "2026-05-30",
-    7
-   ],
-   [
-    "1809001099",
-    "Dalla Prima alla Seconda Repubblica. Come siamo arrivati fino a qui.",
-    "Martina Broccoli",
-    "2025-09-09",
-    10
-   ],
-   [
-    "1880164233",
-    "Repubblica degli Stagisti",
-    "Eleonora Voltolina",
-    "2023-11-24",
-    18
-   ],
-   [
-    "1746810236",
-    "Viale Della Repubblica a Diritto",
-    "Brando Rapazzati, 2S",
-    "2024-05-17",
-    6
-   ],
-   [
-    "6824291062",
-    "I segreti della Repubblica",
-    "Guglielmo Mastroianni",
-    "2026-11-10",
-    4
-   ],
-   [
-    "1543253690",
-    "CPR - Centro Studi sulla Costituzione e sulla Prima Repubblica",
-    "Centro Studi CPR",
-    "2021-04-26",
-    20
-   ],
-   [
-    "354152967",
-    "Il Vaso di Pandora",
-    "espresso.repubblica.it",
-    "2010-03-22",
-    4
-   ],
-   [
-    "1296852976",
-    "ANNA BANDETTINI RUMOR",
-    "Repubblica.it",
-    "2017-10-16",
-    124
-   ]
-  ],
-  "autore:Repubblica": [
-   [
-    "1564137097",
-    "La Giornata",
-    "la Repubblica",
-    "2026-12-21",
-    1149
-   ],
-   [
-    "1634418856",
-    "Niente è come sembra",
-    "la Repubblica",
-    "2022-07-13",
-    4
-   ],
-   [
-    "1628121379",
-    "Storie italiane",
-    "la Repubblica",
-    "2023-06-26",
-    49
-   ],
-   [
-    "1796419738",
-    "Note a margine",
-    "la Repubblica",
-    "2026-10-04",
-    57
-   ],
-   [
-    "1752261073",
-    "Le idee di Repubblica",
-    "OnePodcast",
-    "2025-06-16",
-    73
-   ],
-   [
-    "1868922683",
-    "la Repubblica, una storia di futuro - il podcast",
-    "la Repubblica",
-    "2026-02-11",
-    6
-   ],
-   [
-    "1489304022",
-    "Piccole storie per Natale",
-    "la Repubblica",
-    "2019-12-22",
-    21
-   ],
-   [
-    "1296854879",
-    "ALDO LASTELLA MUSICA SUI GENERIS",
-    "Repubblica.it",
-    "2014-07-19",
-    182
-   ],
-   [
-    "6796637671",
-    "Agnelli, il newyorkese",
-    "la Repubblica",
-    "2021-04-07",
-    1
-   ],
-   [
-    "1495839632",
-    "La prima cosa bella",
-    "la Repubblica",
-    "2020-12-13",
-    50
-   ],
-   [
-    "1626476091",
-    "M. Il figlio del Secolo - Marco Paolini legge Antonio Scurati",
-    "la Repubblica",
-    "2018-12-19",
-    10
-   ],
-   [
-    "1637402541",
-    "I demoni di Salvini",
-    "la Repubblica",
-    "2023-04-04",
-    4
-   ],
-   [
-    "1628323255",
-    "Casa+",
-    "la Repubblica",
-    "2022-06-07",
-    6
-   ],
-   [
-    "1575380800",
-    "ERNESTO ASSANTE PODCAST SHOW",
-    "Repubblica.it",
-    "2021-07-06",
-    179
-   ],
-   [
-    "1602241358",
-    "Voci da un naufragio",
-    "OnePodcast",
-    "2021-12-27",
-    4
-   ],
-   [
-    "1444423025",
-    "Radio Radicale - Neureka",
-    "Radio Radicale - Tonia Mastrobuoni (corrispondente dalla Germania per il quotidiano La Repubblica) e Valeria Manieri",
-    "2026-12-15",
-    3
-   ],
-   [
-    "1565250133",
-    "RE-Public, la Repubblica cantata",
-    "Mac Making",
-    "2021-04-24",
-    1
-   ],
-   [
-    "1896822799",
-    "LE DONNE DELLA REPUBBLICA.",
-    "ANSA - Agenzia ANSA",
-    "2026-05-30",
-    7
-   ],
-   [
-    "1605596661",
-    "Le Figlie della Repubblica",
-    "Fondazione De Gasperi",
-    "2024-03-12",
-    18
-   ],
-   [
-    "1809001099",
-    "Dalla Prima alla Seconda Repubblica. Come siamo arrivati fino a qui.",
-    "Martina Broccoli",
-    "2025-09-09",
-    10
-   ],
-   [
-    "1886810224",
-    "La nostra Repubblica. Il podcast del CCRR di Bollate",
-    "Consiglio Comunale dei Ragazzi e delle Ragazze di Bollate",
-    "2026-05-30",
-    12
-   ],
-   [
-    "1661282225",
-    "Il mio Gaber",
-    "la Repubblica",
-    "2022-12-28",
-    4
-   ],
-   [
-    "1632924816",
-    "Racconti di sport",
-    "la Repubblica",
-    "2022-07-10",
-    6
-   ],
-   [
-    "1650816753",
-    "10 in Condò",
-    "la Repubblica",
-    "2024-05-27",
-    50
-   ],
-   [
-    "1628331613",
-    "ECconomia",
-    "la Repubblica",
-    "2022-12-27",
-    38
-   ],
-   [
-    "1570530769",
-    "SaluteSex",
-    "la Repubblica",
-    "2022-12-28",
-    10
-   ],
-   [
-    "1840682596",
-    "ACRONIMI – Il calcio preso alla lettera",
-    "la Repubblica",
-    "2026-06-08",
-    41
-   ],
-   [
-    "1617262268",
-    "La Repubblica delle donne",
-    "The Skill Group",
-    "2021-12-23",
-    8
-   ],
-   [
-    "1658055482",
-    "La donna d’acciaio",
-    "la Repubblica",
-    "2023-01-04",
-    7
-   ],
-   [
-    "1690341518",
-    "Il Pride secondo Luxuria",
-    "la Repubblica",
-    "2023-07-03",
-    7
-   ],
-   [
-    "1495666744",
-    "La Stella di Cartone",
-    "la Repubblica",
-    "2020-02-04",
-    3
-   ],
-   [
-    "1584540223",
-    "Il design è donna!",
-    "la Repubblica",
-    "2021-10-04",
-    5
-   ],
-   [
-    "1651377626",
-    "La scuola spezzata",
-    "la Repubblica",
-    "2022-10-26",
-    3
-   ],
-   [
-    "1635355675",
-    "Segni dei tempi",
-    "la Repubblica",
-    "2023-01-20",
-    24
-   ],
-   [
-    "1649018210",
-    "Le schegge nell’anima",
-    "la Repubblica",
-    "2022-10-06",
-    4
-   ],
-   [
-    "1880164233",
-    "Repubblica degli Stagisti",
-    "Eleonora Voltolina",
-    "2023-11-24",
-    18
-   ],
-   [
-    "1746810236",
-    "Viale Della Repubblica a Diritto",
-    "Brando Rapazzati, 2S",
-    "2024-05-17",
-    6
-   ],
-   [
-    "6824291062",
-    "I segreti della Repubblica",
-    "Guglielmo Mastroianni",
-    "2026-11-10",
-    4
-   ],
-   [
-    "1540691127",
-    "La Radio della Repubblica",
-    "Mario Vardabasso",
-    "2020-11-14",
-    1
-   ],
-   [
-    "1543253690",
-    "CPR - Centro Studi sulla Costituzione e sulla Prima Repubblica",
-    "Centro Studi CPR",
-    "2021-04-26",
-    20
-   ],
-   [
-    "354152967",
-    "Il Vaso di Pandora",
-    "espresso.repubblica.it",
-    "2010-03-22",
-    4
-   ],
-   [
-    "1458101026",
-    "Jungle Europa",
-    "la Repubblica",
-    "2019-05-23",
-    9
-   ],
-   [
-    "1626864404",
-    "Bioritmi",
-    "la Repubblica",
-    "2022-07-28",
-    3
-   ],
-   [
-    "1649775924",
-    "Niente più cicatrici",
-    "la Repubblica",
-    "2021-05-17",
-    1
-   ],
-   [
-    "1296852976",
-    "ANNA BANDETTINI RUMOR",
-    "Repubblica.it",
-    "2017-10-16",
-    124
-   ],
-   [
-    "1545610730",
-    "Noi e loro",
-    "la Repubblica",
-    "2020-12-30",
-    6
-   ]
-  ],
-  "autore:GEDI": [
-   [
-    "1458219862",
-    "Gedi",
-    "Gedi",
-    "2019-03-26",
-    4
-   ],
-   [
-    "1085652855",
-    "EinGedi | 英语那些事儿！",
-    "EinGedi英语工作室",
-    "2016-03-30",
-    6
-   ],
-   [
-    "1434494281",
-    "The Gedi Gemini Podcast",
-    "The Gedi Gemini Podcast",
-    "2020-09-28",
-    6
-   ],
-   [
-    "1569116007",
-    "Gedi Media",
-    "Gedi Media",
-    "2022-10-11",
-    9
-   ],
-   [
-    "1553428254",
-    "GEDIcast",
-    "GEDI",
-    "2022-07-04",
-    12
-   ],
-   [
-    "1551012759",
-    "Gedi Talks",
-    "sam bhardwaj",
-    "2021-02-13",
-    3
-   ],
-   [
-    "1761126270",
-    "En Gedi; The Secret Place",
-    "HAZE",
-    "2024-08-29",
-    18
-   ],
-   [
-    "1658292754",
-    "Jalandhar di Gedi",
-    "Radio City",
-    "2023-10-17",
-    2
-   ],
-   [
-    "1810639037",
-    "Gedi Maaro – The Ultimate Car Show on Radio",
-    "City1016",
-    "2026-08-06",
-    25
-   ],
-   [
-    "1523522008",
-    "Bairro Planejado Colinas de Camboriú Village",
-    "Gedi dos Santos",
-    "2020-07-30",
-    2
-   ],
-   [
-    "1497915771",
-    "KRLE",
-    "Hibaaq Gedi",
-    "2023-02-24",
-    7
-   ],
-   [
-    "1726787716",
-    "Just Nje",
-    "T-gedi",
-    "2026-10-02",
-    10
-   ]
-  ],
-  "autore:Il Sole 24 Ore": [
-   [
-    "1781295359",
-    "La Bolla",
-    "Il Sole 24 Ore",
-    "2025-02-07",
-    10
-   ],
-   [
-    "1502634775",
-    "Start",
-    "Il Sole 24 Ore",
-    "2026-12-22",
-    2075
-   ],
-   [
-    "1561807549",
-    "PRESENTE! A scuola di educazione finanziaria",
-    "Il Sole 24 Ore",
-    "2021-02-15",
-    6
-   ],
-   [
-    "1737834340",
-    "History Telling",
-    "Il Sole 24 Ore",
-    "2026-11-30",
-    52
-   ],
-   [
-    "6827490676",
-    "I profeti del codice",
-    "Il Sole 24 Ore",
-    "2026-11-25",
-    6
-   ],
-   [
-    "1618946041",
-    "War Economy",
-    "Il Sole 24 Ore",
-    "2024-05-28",
-    11
-   ],
-   [
-    "1660000454",
-    "Macro",
-    "Il Sole 24 Ore",
-    "2026-12-21",
-    884
-   ],
-   [
-    "1793073080",
-    "Squali",
-    "Il Sole 24 Ore",
-    "2025-11-13",
-    16
-   ],
-   [
-    "1555213255",
-    "Le Borse oggi",
-    "Il Sole 24 Ore",
-    "2025-09-24",
-    685
-   ],
-   [
-    "1513156694",
-    "Se me lo dicevi prima",
-    "Il Sole 24 Ore",
-    "2020-07-06",
-    25
-   ],
-   [
-    "1540796758",
-    "Market Mover",
-    "Il Sole 24 Ore",
-    "2026-12-21",
-    1371
-   ],
-   [
-    "1811531541",
-    "Fentanyl. La molecola del diavolo",
-    "Il Sole 24 Ore",
-    "2025-10-08",
-    8
-   ],
-   [
-    "1752704928",
-    "...and the Economy",
-    "Il Sole 24 Ore",
-    "2026-07-21",
-    13
-   ],
-   [
-    "1867799420",
-    "Tecno",
-    "Il Sole 24 Ore",
-    "2026-12-17",
-    31
-   ],
-   [
-    "1798147881",
-    "La crepa",
-    "Il Sole 24 Ore",
-    "2025-12-22",
-    36
-   ],
-   [
-    "1790428640",
-    "Elon. Uno, nessuno, cento Musk",
-    "Il Sole 24 Ore",
-    "2025-07-30",
-    9
-   ],
-   [
-    "1852991541",
-    "Net",
-    "Il Sole 24 Ore",
-    "2026-07-09",
-    35
-   ],
-   [
-    "1713133175",
-    "Idee geniali, come nasce una startup",
-    "Il Sole 24 Ore",
-    "2024-05-02",
-    10
-   ],
-   [
-    "1469875008",
-    "I lavori del futuro",
-    "Il Sole 24 Ore",
-    "2020-07-15",
-    15
-   ],
-   [
-    "1650534351",
-    "Cripto",
-    "Il Sole 24 Ore",
-    "2026-12-16",
-    175
-   ],
-   [
-    "1564087483",
-    "Olivetti, l’occasione perduta",
-    "Il Sole 24 Ore",
-    "2025-10-29",
-    10
-   ],
-   [
-    "1565987645",
-    "Books24 - I libri del Sole 24 Ore",
-    "Il Sole 24 Ore",
-    "2024-05-28",
-    55
-   ],
-   [
-    "1583547810",
-    "Sopravvissuti, il mondo dopo l’11 settembre",
-    "Il Sole 24 Ore",
-    "2024-05-28",
-    6
-   ],
-   [
-    "1678260783",
-    "Comprami",
-    "Unknown",
-    "2026-02-26",
-    17
-   ],
-   [
-    "1636257858",
-    "Congo, una storia sbagliata",
-    "Il Sole 24 Ore",
-    "2025-11-24",
-    10
-   ],
-   [
-    "1469874713",
-    "Stories di successo",
-    "Il Sole 24 Ore",
-    "2020-02-26",
-    4
-   ],
-   [
-    "1862434353",
-    "Moneta: storia dell’invenzione che ha cambiato il mondo",
-    "Il Sole 24 Ore",
-    "2025-12-18",
-    5
-   ],
-   [
-    "1624470685",
-    "Il metodo Falcone",
-    "Il Sole 24 Ore",
-    "2024-05-28",
-    7
-   ],
-   [
-    "1583737268",
-    "Pillole di Design",
-    "Il Sole 24 Ore",
-    "2021-09-08",
-    5
-   ],
-   [
-    "1896899681",
-    "Capitalismo: luci e ombre dell’idea che ha rivoluzionato la storia",
-    "Il Sole 24 Ore",
-    "2026-06-09",
-    4
-   ],
-   [
-    "1759573191",
-    "L’altro zio Sam",
-    "Il Sole 24 Ore",
-    "2024-07-31",
-    8
-   ],
-   [
-    "1814856494",
-    "Disordine",
-    "Il Sole 24 Ore",
-    "2026-05-04",
-    12
-   ],
-   [
-    "1794970831",
-    "Squali",
-    "Il Sole 24 Ore",
-    "2025-11-13",
-    16
-   ],
-   [
-    "1654694882",
-    "Il tesoro di Maradona",
-    "Il Sole 24 Ore",
-    "2022-11-15",
-    6
-   ],
-   [
-    "1688147351",
-    "Young Finance",
-    "Il Sole 24 Ore",
-    "2026-11-24",
-    42
-   ],
-   [
-    "1648486737",
-    "Al di qua della linea d’ombra",
-    "Il Sole 24 Ore",
-    "2022-10-06",
-    10
-   ],
-   [
-    "1632002790",
-    "La vittoria del secolo",
-    "Il Sole 24 Ore",
-    "2022-07-11",
-    5
-   ],
-   [
-    "1556051956",
-    "Il punto",
-    "Il Sole 24 Ore",
-    "2024-11-29",
-    587
-   ],
-   [
-    "1670603645",
-    "La Rinuncia",
-    "Il Sole 24 Ore",
-    "2023-02-10",
-    6
-   ],
-   [
-    "1495839354",
-    "Fondi europei",
-    "Il Sole 24 Ore",
-    "2023-08-02",
-    32
-   ],
-   [
-    "1683855295",
-    "Vie di uscita",
-    "Il Sole 24 Ore",
-    "2024-04-19",
-    8
-   ],
-   [
-    "1620525422",
-    "Italian Innovators",
-    "Il Sole 24 Ore",
-    "2022-06-21",
-    11
-   ],
-   [
-    "1642733690",
-    "I re Mida del calcio",
-    "Il Sole 24 Ore",
-    "2022-09-02",
-    11
-   ],
-   [
-    "1634572990",
-    "Narcovid",
-    "Il Sole 24 Ore",
-    "2024-05-02",
-    11
-   ],
-   [
-    "1654694734",
-    "Il tesoro di Maradona",
-    "Il Sole 24 Ore",
-    "2022-11-15",
-    7
-   ],
-   [
-    "1669687324",
-    "Le voci di Telefisco",
-    "Il Sole 24 Ore",
-    "2023-02-03",
-    4
-   ],
-   [
-    "1576171687",
-    "I casi della vita",
-    "Il Sole 24 Ore",
-    "2021-07-30",
-    6
-   ],
-   [
-    "1659834383",
-    "L’inverno demografico - Cosa c’è da sapere",
-    "Il Sole 24 Ore",
-    "2022-12-14",
-    5
-   ],
-   [
-    "1541123931",
-    "Kennedy: il mito e il coraggio",
-    "Il Sole 24 Ore",
-    "2021-01-10",
-    10
-   ],
-   [
-    "1562135609",
-    "Covid, contagi e vaccini oggi",
-    "Il Sole 24 Ore",
-    "2024-11-01",
-    499
-   ],
-   [
-    "1474531154",
-    "Commenti a \"Il Sole 24 Ore\"",
-    "Angelo Leogrande",
-    "2025-10-28",
-    66
-   ],
-   [
-    "1774698619",
-    "Gentili condomini",
-    "Il Sole 24 Ore",
-    "2024-12-20",
-    12
-   ],
-   [
-    "1578856491",
-    "1944, la distruzione di Varsavia",
-    "Il Sole 24 Ore",
-    "2024-05-02",
-    7
-   ],
-   [
-    "1718546122",
-    "Americane - Storie di donne indimenticabili",
-    "Il Sole 24 Ore",
-    "2024-04-19",
-    11
-   ],
-   [
-    "1567394365",
-    "I ragazzi di Nisida",
-    "Il Sole 24 Ore",
-    "2024-05-02",
-    8
-   ],
-   [
-    "1670602272",
-    "La Rinuncia",
-    "Il Sole 24 Ore",
-    "2023-02-10",
-    6
-   ],
-   [
-    "1550796671",
-    "Voci della Memoria",
-    "Il Sole 24 Ore",
-    "2026-01-27",
-    20
-   ],
-   [
-    "1583533541",
-    "Sopravvissuti, il mondo dopo l’11 settembre",
-    "Il Sole 24 Ore",
-    "2024-05-28",
-    6
-   ],
-   [
-    "1524821915",
-    "Energia: il futuro presente",
-    "Il Sole 24 Ore",
-    "2020-10-15",
-    8
-   ],
-   [
-    "1605591735",
-    "Disco&Pride",
-    "Il Sole 24 Ore",
-    "2022-02-14",
-    8
-   ],
-   [
-    "1895714059",
-    "Marco. Sai chi era Pannella?",
-    "Il Sole 24 Ore",
-    "2026-05-18",
-    6
-   ],
-   [
-    "1752847515",
-    "...and the Economy",
-    "Il Sole 24 Ore",
-    "2026-07-21",
-    13
-   ],
-   [
-    "1727746809",
-    "Innocente, la storia di Beniamino Zuncheddu",
-    "Il Sole 24 Ore",
-    "2024-02-12",
-    5
-   ],
-   [
-    "1816526529",
-    "Edizione straordinaria",
-    "Il Sole 24 Ore",
-    "2025-11-09",
-    10
-   ],
-   [
-    "1612224171",
-    "Leader by example",
-    "Il Sole 24 Ore",
-    "2022-03-29",
-    5
-   ],
-   [
-    "1469874942",
-    "I duelli",
-    "Il Sole 24 Ore",
-    "2020-02-26",
-    3
-   ],
-   [
-    "1889111267",
-    "Milano l’Avana solo andata",
-    "Il Sole 24 Ore",
-    "2026-04-27",
-    7
-   ],
-   [
-    "1516169358",
-    "Company Culture",
-    "Il Sole 24 Ore",
-    "2021-07-06",
-    12
-   ],
-   [
-    "1541123807",
-    "Donne del futuro 2",
-    "Il Sole 24 Ore",
-    "2021-10-26",
-    6
-   ],
-   [
-    "1591831737",
-    "Capitali coraggiosi",
-    "Il Sole 24 Ore",
-    "2021-12-21",
-    8
-   ],
-   [
-    "1625156278",
-    "Note prima degli esami",
-    "Il Sole 24 Ore",
-    "2022-05-28",
-    5
-   ],
-   [
-    "1644692033",
-    "Gabbie",
-    "Il Sole 24 Ore",
-    "2024-05-28",
-    6
-   ],
-   [
-    "1593841132",
-    "Expo, storie di bellezza e genialità",
-    "Il Sole 24 Ore",
-    "2021-11-15",
-    9
-   ],
-   [
-    "1608572107",
-    "Mattarella e il dovere del bis",
-    "Il Sole 24 Ore",
-    "2022-02-05",
-    1
-   ],
-   [
-    "1593841236",
-    "Expo, storie di bellezza e genialità",
-    "Il Sole 24 Ore",
-    "2021-11-15",
-    9
-   ],
-   [
-    "1653078807",
-    "110% - Cosa c’è da sapere",
-    "Il Sole 24 Ore",
-    "2024-04-19",
-    5
-   ],
-   [
-    "6848027098",
-    "MICROCHIP: una storia di genio, tecnologia e potere",
-    "Il Sole 24 Ore",
-    "2026-12-16",
-    5
-   ],
-   [
-    "1716916510",
-    "A bordo",
-    "Il Sole 24 Ore",
-    "2023-11-23",
-    9
-   ],
-   [
-    "1896840518",
-    "Frontiere d’Impresa. Storie di aziende in evoluzione",
-    "Il Sole 24 Ore",
-    "2026-05-29",
-    6
-   ],
-   [
-    "6832937197",
-    "Oro Nero: come il petrolio ha plasmato il mondo moderno",
-    "Il Sole 24 Ore",
-    "2026-11-10",
-    5
-   ],
-   [
-    "1683869850",
-    "Vie di uscita",
-    "Il Sole 24 Ore",
-    "2024-04-19",
-    8
-   ],
-   [
-    "1654698237",
-    "Il tesoro di Maradona",
-    "Il Sole 24 Ore",
-    "2022-11-15",
-    7
-   ],
-   [
-    "1561804077",
-    "La salute di domani",
-    "Il Sole 24 Ore",
-    "2021-04-30",
-    6
-   ]
-  ],
-  "autore:Radio 24": [
-   [
-    "308039446",
-    "24 Mattino",
-    "Radio 24",
-    "2026-12-22",
-    32
-   ],
-   [
-    "6841056099",
-    "Noi, i ragazzi di Crans - Montana",
-    "Radio 24",
-    "2026-12-15",
-    7
-   ],
-   [
-    "1435052305",
-    "Uno, nessuno, 100Milan",
-    "Radio 24",
-    "2026-12-21",
-    34
-   ],
-   [
-    "6812396863",
-    "Le parole che contano",
-    "Radio 24",
-    "2026-12-10",
-    15
-   ],
-   [
-    "673995033",
-    "24 Mattino - Rassegna stampa",
-    "Radio 24",
-    "2026-12-22",
-    32
-   ],
-   [
-    "560454583",
-    "Tutti convocati",
-    "Radio 24",
-    "2026-12-22",
-    36
-   ],
-   [
-    "1584788102",
-    "Matteo Caccia racconta",
-    "Radio 24",
-    "2026-12-21",
-    33
-   ],
-   [
-    "1479855029",
-    "24 Mattino - Le interviste",
-    "Radio 24",
-    "2026-12-21",
-    31
-   ],
-   [
-    "291685321",
-    "Focus economia",
-    "Radio 24",
-    "2026-12-21",
-    33
-   ],
-   [
-    "673961966",
-    "Nessun luogo è lontano",
-    "Radio 24",
-    "2026-12-21",
-    35
-   ],
-   [
-    "1656213917",
-    "La Russia. Cosa c'è da sapere",
-    "Radio 24",
-    "2022-11-24",
-    5
-   ],
-   [
-    "1732121464",
-    "That's America",
-    "Radio 24",
-    "2026-12-09",
-    30
-   ],
-   [
-    "1734409459",
-    "Ti uccido",
-    "Radio 24",
-    "2024-03-07",
-    7
-   ],
-   [
-    "1780533056",
-    "Cherosene",
-    "Radio 24",
-    "2024-11-26",
-    8
-   ],
-   [
-    "290928166",
-    "Melog",
-    "Radio 24",
-    "2026-12-22",
-    32
-   ],
-   [
-    "1692130594",
-    "Materie",
-    "Radio 24",
-    "2026-06-22",
-    24
-   ],
-   [
-    "1565940244",
-    "La variante Parenzo",
-    "Radio 24",
-    "2026-12-22",
-    32
-   ],
-   [
-    "1687174172",
-    "2024 - Speciale Intelligenza Artificiale",
-    "Radio 24",
-    "2026-12-08",
-    30
-   ],
-   [
-    "1637594220",
-    "Black Ops",
-    "Radio 24",
-    "2024-08-08",
-    20
-   ],
-   [
-    "1896817024",
-    "La resa",
-    "Radio 24",
-    "2026-06-10",
-    7
-   ],
-   [
-    "290890570",
-    "2024",
-    "Radio 24",
-    "2026-12-11",
-    31
-   ],
-   [
-    "1281258442",
-    "Obiettivo Salute",
-    "Radio 24",
-    "2026-12-22",
-    33
-   ],
-   [
-    "291100561",
-    "La Zanzara",
-    "Radio 24",
-    "2026-12-18",
-    31
-   ],
-   [
-    "6795454996",
-    "Come stai?",
-    "Radio 24",
-    "2026-09-04",
-    30
-   ],
-   [
-    "1822294546",
-    "La legge di Paola",
-    "Radio 24",
-    "2026-10-28",
-    8
-   ],
-   [
-    "1648507218",
-    "Non mi capisci",
-    "Radio 24",
-    "2026-12-12",
-    30
-   ],
-   [
-    "1637963156",
-    "In primo piano - La rassegna stampa di Radio 24",
-    "Radio 24",
-    "2022-09-01",
-    29
-   ],
-   [
-    "1773061271",
-    "La geopolitica dello spazio",
-    "Radio 24",
-    "2026-12-09",
-    30
-   ],
-   [
-    "6815990373",
-    "Medium",
-    "Radio 24",
-    "2026-11-23",
-    7
-   ],
-   [
-    "6783732175",
-    "Nome in codice",
-    "Radio 24",
-    "2026-09-30",
-    8
-   ],
-   [
-    "719431928",
-    "Effetto giorno",
-    "Radio 24",
-    "2026-12-21",
-    35
-   ],
-   [
-    "1258097551",
-    "Personal best",
-    "Radio 24",
-    "2026-12-13",
-    30
-   ],
-   [
-    "1685799822",
-    "Re Carlo",
-    "Radio 24",
-    "2023-05-08",
-    5
-   ],
-   [
-    "1830877660",
-    "Il cowboy e lo stivale",
-    "Radio 24",
-    "2025-08-30",
-    6
-   ],
-   [
-    "1580046076",
-    "English bit",
-    "Radio 24",
-    "2026-12-12",
-    31
-   ],
-   [
-    "1711402745",
-    "La Razzia - Cinque storie dal ghetto di Roma",
-    "Radio 24",
-    "2023-10-16",
-    7
-   ],
-   [
-    "6797429899",
-    "Fake news",
-    "Radio 24",
-    "2026-09-05",
-    6
-   ],
-   [
-    "6797428121",
-    "Truffe no grazie",
-    "Radio 24",
-    "2026-09-06",
-    6
-   ],
-   [
-    "1637967333",
-    "Spazio ultima frontiera",
-    "Radio 24",
-    "2023-08-06",
-    12
-   ],
-   [
-    "1672628346",
-    "Destinazione Ucraina",
-    "Radio 24",
-    "2023-12-22",
-    13
-   ],
-   [
-    "435938670",
-    "Storiacce",
-    "Radio 24",
-    "2021-02-21",
-    30
-   ],
-   [
-    "1874329083",
-    "La gita",
-    "Radio 24",
-    "2026-02-04",
-    7
-   ],
-   [
-    "495637934",
-    "Smart City",
-    "Radio 24",
-    "2026-12-16",
-    34
-   ],
-   [
-    "1278866964",
-    "Due di denari",
-    "Radio 24",
-    "2026-12-22",
-    32
-   ],
-   [
-    "672288149",
-    "Il cacciatore di libri",
-    "Radio 24",
-    "2026-12-19",
-    31
-   ],
-   [
-    "1578456610",
-    "Rassegna Stampa Weekend",
-    "Radio 24",
-    "2026-12-20",
-    33
-   ],
-   [
-    "1699577651",
-    "Lezioni di futuro",
-    "Radio 24",
-    "2023-07-27",
-    3
-   ],
-   [
-    "6792680878",
-    "Oltre l’etichetta",
-    "Radio 24",
-    "2026-07-15",
-    6
-   ],
-   [
-    "1563013613",
-    "Storie di sognatori",
-    "Radio 24",
-    "2021-06-28",
-    12
-   ],
-   [
-    "1741326783",
-    "Don't Tell My Mom",
-    "Radio 24",
-    "2026-08-31",
-    16
-   ],
-   [
-    "6818609651",
-    "Un punto sulla mappa",
-    "Radio 24",
-    "2026-12-18",
-    24
-   ],
-   [
-    "1517441559",
-    "Darwin, l'evoluzione della scienza",
-    "Radio 24",
-    "2023-05-01",
-    30
-   ],
-   [
-    "1648096075",
-    "Leoni per Agnelli",
-    "Radio 24",
-    "2026-12-20",
-    30
-   ],
-   [
-    "1790160352",
-    "Radio Up&Down",
-    "Radio 24",
-    "2026-12-19",
-    30
-   ],
-   [
-    "303783921",
-    "Essere e avere",
-    "Radio 24",
-    "2026-12-20",
-    30
-   ],
-   [
-    "315957741",
-    "La rosa purpurea",
-    "Radio 24",
-    "2026-12-19",
-    30
-   ],
-   [
-    "1883641500",
-    "Mi chiamo Cristina",
-    "Radio 24",
-    "2026-04-15",
-    7
-   ],
-   [
-    "1637963305",
-    "24 Mattino estate",
-    "Radio 24",
-    "2026-09-04",
-    30
-   ],
-   [
-    "1423351384",
-    "Off Topic",
-    "Radio 24",
-    "2026-12-19",
-    30
-   ],
-   [
-    "1698966031",
-    "I monologhi di Manera",
-    "Radio 24",
-    "2026-12-10",
-    30
-   ],
-   [
-    "1621993920",
-    "Tracce - L'impronta degli esseri umani sulla Terra",
-    "Radio 24",
-    "2022-05-26",
-    6
-   ],
-   [
-    "1706651474",
-    "Amici e Nemici",
-    "Radio 24",
-    "2026-07-25",
-    30
-   ],
-   [
-    "964165743",
-    "Il falco e il gabbiano",
-    "Radio 24",
-    "2019-05-20",
-    30
-   ],
-   [
-    "1609451842",
-    "Monetine, cinque storie di Mani Pulite",
-    "Radio 24",
-    "2022-02-18",
-    6
-   ],
-   [
-    "1644751004",
-    "Grand tour",
-    "Radio 24",
-    "2026-12-13",
-    30
-   ],
-   [
-    "1569210205",
-    "Ombre di mostri senza nome",
-    "Radio 24",
-    "2021-06-08",
-    4
-   ],
-   [
-    "1649923230",
-    "Smart City XL",
-    "Radio 24",
-    "2024-06-28",
-    30
-   ],
-   [
-    "1896928271",
-    "Distinti e Popolari",
-    "Radio 24",
-    "2026-07-15",
-    9
-   ],
-   [
-    "1820511707",
-    "Space in Italy",
-    "Radio 24",
-    "2025-06-23",
-    5
-   ],
-   [
-    "1756055167",
-    "Come una marea - Il caso Franco Mastrogiovanni",
-    "Radio 24",
-    "2024-10-10",
-    7
-   ],
-   [
-    "1712379669",
-    "Videogame",
-    "Radio 24",
-    "2025-03-26",
-    30
-   ],
-   [
-    "1737759283",
-    "La nave va",
-    "Radio 24",
-    "2024-08-03",
-    20
-   ],
-   [
-    "1333058978",
-    "Effetto Mondo",
-    "Radio 24",
-    "2026-12-18",
-    32
-   ],
-   [
-    "1781858927",
-    "Oro Bianco",
-    "Radio 24",
-    "2024-12-19",
-    6
-   ],
-   [
-    "1590546613",
-    "Radiotube - Social Village",
-    "Radio 24",
-    "2026-12-12",
-    30
-   ],
-   [
-    "1873978502",
-    "I macchiaioli",
-    "Radio 24",
-    "2026-02-02",
-    12
-   ],
-   [
-    "1737761467",
-    "Animale a chi?",
-    "Radio 24",
-    "2026-12-21",
-    30
-   ],
-   [
-    "1410152398",
-    "Strade e motori",
-    "Radio 24",
-    "2025-03-02",
-    31
-   ],
-   [
-    "673997918",
-    "Rassegna Stampa Europa",
-    "Radio 24",
-    "2026-12-19",
-    30
-   ],
-   [
-    "1578457303",
-    "Effetto estate",
-    "Radio 24",
-    "2026-09-04",
-    30
-   ],
-   [
-    "724596063",
-    "Radiotube - Social Village",
-    "Radio 24",
-    "2026-12-12",
-    30
-   ],
-   [
-    "1769373720",
-    "Generazione climate change",
-    "Radio 24",
-    "2024-10-25",
-    7
-   ],
-   [
-    "1479579687",
-    "Linee d'ombra",
-    "Radio 24",
-    "2021-08-27",
-    30
-   ],
-   [
-    "6823568014",
-    "Questioni di privacy",
-    "Radio 24",
-    "2026-10-19",
-    7
-   ],
-   [
-    "1587317762",
-    "Ultrapop",
-    "Radio 24",
-    "2026-12-12",
-    30
-   ],
-   [
-    "1644752905",
-    "Grand tour - A ruota libera",
-    "Radio 24",
-    "2026-12-13",
-    30
-   ],
-   [
-    "6827890406",
-    "Marketing tracks",
-    "Radio 24",
-    "2026-10-28",
-    5
-   ],
-   [
-    "719431987",
-    "Effetto notte",
-    "Radio 24",
-    "2026-12-21",
-    34
-   ],
-   [
-    "1335337210",
-    "Obiettivo salute risveglio",
-    "Radio 24",
-    "2026-12-21",
-    33
-   ],
-   [
-    "673957831",
-    "A conti fatti. La storia e la memoria dell'economia",
-    "Radio 24",
-    "2026-12-12",
-    30
-   ],
-   [
-    "1706800871",
-    "In campo con Pardo",
-    "Radio 24",
-    "2026-12-19",
-    30
-   ],
-   [
-    "1292172441",
-    "Radio Next",
-    "Radio 24",
-    "2026-12-18",
-    30
-   ],
-   [
-    "1648444665",
-    "Immagini",
-    "Radio 24",
-    "2026-12-19",
-    30
-   ],
-   [
-    "1584958262",
-    "Smart Car",
-    "Radio 24",
-    "2026-12-17",
-    34
-   ],
-   [
-    "1586340606",
-    "La poco invidiabile classifica di Focus economia",
-    "Radio 24",
-    "2026-12-11",
-    30
-   ],
-   [
-    "6797435335",
-    "Senza saperlo",
-    "Radio 24",
-    "2026-09-05",
-    6
-   ],
-   [
-    "1644762752",
-    "Obiettivo salute in tavola",
-    "Radio 24",
-    "2026-12-20",
-    30
-   ],
-   [
-    "6825223227",
-    "Missione: Sicurezza",
-    "Radio 24",
-    "2026-10-20",
-    5
-   ],
-   [
-    "1793751127",
-    "Tutti gli sport del Presidente - Quando la Casa Bianca fa touchdown",
-    "Radio 24",
-    "2025-02-03",
-    6
-   ],
-   [
-    "1722494586",
-    "Sfide d’impresa - Quando gli esperti entrano in gioco",
-    "Radio 24",
-    "2024-01-25",
-    6
-   ]
-  ],
-  "Il Post podcast": [
-   [
-    "1818318124",
-    "Costellazioni, un podcast luminoso",
-    "Il Post - Luca Sofri e Vasco Brondi",
-    "2025-06-03",
-    1
-   ],
-   [
-    "1584957978",
-    "Tienimi Bordone - Il Post",
-    "Il Post",
-    "2023-08-30",
-    37
-   ],
-   [
-    "1584952409",
-    "Tienimi Bordone - Il Post",
-    "Il Post",
-    "2023-08-30",
-    37
-   ],
-   [
-    "6837194179",
-    "Post Brexit",
-    "Il Post - Matteo Castellucci",
-    "2026-12-15",
-    5
-   ],
-   [
-    "1616476688",
-    "Indagini",
-    "Il Post",
-    "2026-12-01",
-    137
-   ],
-   [
-    "1685218341",
-    "Il grande vecchio",
-    "Il Post",
-    "2023-05-02",
-    6
-   ],
-   [
-    "6840968026",
-    "Incubi",
-    "Il Post - Stefano Nazzi",
-    "2026-12-18",
-    4
-   ],
-   [
-    "1676929022",
-    "Comodino",
-    "Il Post",
-    "2026-11-15",
-    59
-   ],
-   [
-    "1785212380",
-    "Orazio",
-    "Il Post - Matteo Caccia",
-    "2026-12-21",
-    411
-   ],
-   [
-    "1814548989",
-    "Wilson - Le notizie, spiegate bene",
-    "Il Post - Francesco Costa",
-    "2026-12-17",
-    99
-   ]
-  ],
-  "Corriere della Sera podcast": [
-   [
-    "1625903202",
-    "La Milanese. Il podcast",
-    "Corriere della Sera",
-    "2022-10-11",
-    13
-   ],
-   [
-    "1522058082",
-    "Giorno per giorno",
-    "Corriere della Sera – Francesco Giambertone",
-    "2026-12-20",
-    1000
-   ],
-   [
-    "6822784208",
-    "Il Corriere racconta",
-    "Corriere della Sera_Produzione",
-    "2026-11-03",
-    19
-   ],
-   [
-    "1688732551",
-    "Diabolica. La coppia dell'acido",
-    "Corriere della Sera_Produzione",
-    "2023-07-02",
-    8
-   ],
-   [
-    "6816875625",
-    "Mappe. Capire il mondo",
-    "Corriere della Sera – Alessandra Coppola",
-    "2026-12-13",
-    14
-   ],
-   [
-    "1392485384",
-    "Racconti Mondiali - Corriere della Sera",
-    "Piano P",
-    "2018-06-11",
-    7
-   ],
-   [
-    "1848898972",
-    "AI nostri giorni",
-    "Corriere della Sera",
-    "2026-11-19",
-    13
-   ],
-   [
-    "1666342550",
-    "I divini dell'Olimpo",
-    "Corriere della Sera_Produzione",
-    "2023-01-05",
-    5
-   ],
-   [
-    "1694882957",
-    "Essere grandi - Perfetti o felici",
-    "Corriere della Sera_Produzione",
-    "2023-08-06",
-    7
-   ],
-   [
-    "1896758826",
-    "Sottoterra",
-    "Fondazione Corriere della Sera",
-    "2026-06-09",
-    6
-   ]
-  ],
-  "Repubblica podcast": [
-   [
-    "1868922683",
-    "la Repubblica, una storia di futuro - il podcast",
-    "la Repubblica",
-    "2026-02-11",
-    6
-   ],
-   [
-    "1752261073",
-    "Le idee di Repubblica",
-    "OnePodcast",
-    "2025-06-16",
-    73
-   ],
-   [
-    "1886810224",
-    "La nostra Repubblica. Il podcast del CCRR di Bollate",
-    "Consiglio Comunale dei Ragazzi e delle Ragazze di Bollate",
-    "2026-05-30",
-    12
-   ],
-   [
-    "1575380800",
-    "ERNESTO ASSANTE PODCAST SHOW",
-    "Repubblica.it",
-    "2021-07-06",
-    179
-   ],
-   [
-    "1564137097",
-    "La Giornata",
-    "la Repubblica",
-    "2026-12-21",
-    1149
-   ],
-   [
-    "1626476091",
-    "M. Il figlio del Secolo - Marco Paolini legge Antonio Scurati",
-    "la Repubblica",
-    "2018-12-19",
-    10
-   ],
-   [
-    "1602241358",
-    "Voci da un naufragio",
-    "OnePodcast",
-    "2021-12-27",
-    4
-   ],
-   [
-    "1796419738",
-    "Note a margine",
-    "la Repubblica",
-    "2026-10-04",
-    57
-   ],
-   [
-    "1634418856",
-    "Niente è come sembra",
-    "la Repubblica",
-    "2022-07-13",
-    4
-   ],
-   [
-    "1628121379",
-    "Storie italiane",
-    "la Repubblica",
-    "2023-06-26",
-    49
-   ]
-  ],
-  "Sole 24 Ore podcast": [
-   [
-    "1540796758",
-    "Market Mover",
-    "Il Sole 24 Ore",
-    "2026-12-21",
-    1371
-   ],
-   [
-    "1565987645",
-    "Books24 - I libri del Sole 24 Ore",
-    "Il Sole 24 Ore",
-    "2024-05-28",
-    55
-   ],
-   [
-    "1660000454",
-    "Macro",
-    "Il Sole 24 Ore",
-    "2026-12-21",
-    884
-   ],
-   [
-    "1650534351",
-    "Cripto",
-    "Il Sole 24 Ore",
-    "2026-12-16",
-    175
-   ],
-   [
-    "1564087483",
-    "Olivetti, l’occasione perduta",
-    "Il Sole 24 Ore",
-    "2025-10-29",
-    10
-   ],
-   [
-    "1688147351",
-    "Young Finance",
-    "Il Sole 24 Ore",
-    "2026-11-24",
-    42
-   ],
-   [
-    "1624470685",
-    "Il metodo Falcone",
-    "Il Sole 24 Ore",
-    "2024-05-28",
-    7
-   ],
-   [
-    "1469875008",
-    "I lavori del futuro",
-    "Il Sole 24 Ore",
-    "2020-07-15",
-    15
-   ],
-   [
-    "1636257858",
-    "Congo, una storia sbagliata",
-    "Il Sole 24 Ore",
-    "2025-11-24",
-    10
-   ],
-   [
-    "1583533541",
-    "Sopravvissuti, il mondo dopo l’11 settembre",
-    "Il Sole 24 Ore",
-    "2024-05-28",
-    6
-   ]
-  ]
- }
+ "classifica": "ok (100)"
 }
