@@ -35,13 +35,18 @@ jobs:
       - name: Salva e pubblica
         env:
           GH_TOKEN: ${{ github.token }}
+          # nome del bot valido per tutti i comandi git del passo, anche per il rebase quando nel frattempo è arrivato un altro commit
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
         run: |
           git add podcast
           if git diff --cached --quiet; then echo "Nessuna novità"; exit 0; fi
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Podcast: aggiornamento automatico"
+          git commit -q -m "Podcast: aggiornamento automatico"
           for i in 1 2 3; do
             if git push -q; then break; fi
-            git pull -q --rebase
+            git pull -q --rebase || { git rebase --abort 2>/dev/null; echo "Rebase non riuscito: riprovo al prossimo giro"; exit 1; }
           done
           # i commit fatti da un giro automatico non ripubblicano il sito da soli: lo chiedo io
           curl -fsS -o /dev/null -w "Ripubblicazione richiesta: %{http_code}\n" -X POST \
