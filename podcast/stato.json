@@ -127,7 +127,7 @@
    "feed": "https://feeds.megaphone.fm/CPSP4042702198",
    "apple": "1495593341",
    "visto": "2026-12-22",
-   "lm": "Tue, 22 Dec 2026 04:00:00 GMT",
+   "lm": "Tue, 22 Dec 2026 17:30:41 GMT",
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-22"
@@ -287,7 +287,7 @@
    "feed": "https://feeds.megaphone.fm/SIS6177785836",
    "apple": "1558665560",
    "visto": "2026-12-22",
-   "lm": "Tue, 22 Dec 2026 14:50:09 GMT",
+   "lm": "Tue, 22 Dec 2026 17:33:40 GMT",
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-22"
@@ -549,7 +549,7 @@
    "feed": "https://anchor.fm/s/10209254c/podcast/rss",
    "apple": "1802163963",
    "visto": "2026-12-22",
-   "etag": "W/\"17920-+qTBLeD/rAx2ihzGArgGaxEDgug\"",
+   "etag": "W/\"17920-erZUTBY106H6v3tsrJ+qs279Vqs\"",
    "esito": "ok",
    "eps": 54,
    "ultimo": "2026-12-18"
@@ -795,7 +795,7 @@
    "fonte": "apple:1631506090",
    "feed": "https://feeds.megaphone.fm/BCS5989190285",
    "apple": "1631506090",
-   "lm": "Wed, 29 Jul 2026 19:13:22 GMT",
+   "lm": "Tue, 22 Dec 2026 17:25:30 GMT",
    "esito": "ok",
    "eps": 7,
    "ultimo": "2022-06-27"
@@ -974,7 +974,7 @@
    "fonte": "apple:1650816753",
    "feed": "https://video.repubblica.it/php/services/podcast.php?skip=0&max=50&domain=repubblicatv&force=dcmgpd&refresh=dcmgpd&category_name=dieci-in-condo",
    "apple": "1650816753",
-   "lm": "Tue, 22 Dec 2026 17:24:50 GMT",
+   "lm": "Tue, 22 Dec 2026 17:34:07 GMT",
    "esito": "ok",
    "eps": 50,
    "ultimo": "2024-05-27"
@@ -1234,7 +1234,7 @@
    "fonte": "apple:1705847056",
    "feed": "https://feeds.megaphone.fm/GLT8247080596",
    "apple": "1705847056",
-   "lm": "Tue, 22 Dec 2026 16:59:17 GMT",
+   "lm": "Tue, 22 Dec 2026 17:30:04 GMT",
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-22"
@@ -1416,15 +1416,15 @@
    "feed": "https://feeds.megaphone.fm/IPS8860333488",
    "apple": "1616476688",
    "lm": "Tue, 22 Dec 2026 17:15:14 GMT",
-   "esito": "ok",
-   "eps": 100,
-   "ultimo": "2026-12-01",
    "prove": 10,
    "esempi": [
     "Milano, 14 maggio 1977 · 85 s · Altre Indagini è un podcast per le persone abbonate al Post , che racconta le grandi vicende che hanno cambiato l’Italia: per ascoltarlo ⁠⁠puoi abbonarti al Pos",
     "Milano, 12 dicembre 1969 · 629 s · Ogni due mesi c’è Altre Indagini: altre storie di Stefano Nazzi per le persone abbonate al Post. Per ascoltare Altre Indagini, abbonati al Post . Se hai già un ",
     "Giarre, 17 ottobre 1980 · 597 s · Ogni due mesi c’è Altre Indagini: altre storie di Stefano Nazzi per le persone abbonate al Post. Per ascoltare Altre Indagini, abbonati al Post .\nIl 17 ottobre "
-   ]
+   ],
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-01"
   },
   "infuga": {
    "fonte": "apple:1789364267",
@@ -1449,7 +1449,7 @@
    "fonte": "apple:1727764938",
    "feed": "https://feeds.megaphone.fm/IPS5831802818",
    "apple": "1727764938",
-   "lm": "Tue, 17 Nov 2026 14:41:59 GMT",
+   "lm": "Tue, 22 Dec 2026 17:23:52 GMT",
    "esito": "ok",
    "eps": 8,
    "ultimo": "2024-02-16"
@@ -2221,7 +2221,7 @@
    "fonte": "apple:1628121379",
    "feed": "https://video.repubblica.it/php/services/podcast.php?skip=0&max=50&domain=repubblicatv&force=dcmgpd&refresh=dcmgpd&category_name=storie-italiane-2023",
    "apple": "1628121379",
-   "lm": "Tue, 22 Dec 2026 17:24:55 GMT",
+   "lm": "Tue, 22 Dec 2026 17:34:11 GMT",
    "esito": "ok",
    "eps": 49,
    "ultimo": "2023-06-26"
@@ -2230,7 +2230,7 @@
    "fonte": "apple:1603848579",
    "feed": "https://feeds.megaphone.fm/GLT7160542006",
    "apple": "1603848579",
-   "lm": "Tue, 22 Dec 2026 17:22:52 GMT",
+   "lm": "Tue, 22 Dec 2026 17:24:10 GMT",
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-22"
