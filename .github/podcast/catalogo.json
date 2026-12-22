@@ -110,5 +110,6 @@
     { "id": "ruggito", "nome": "Il ruggito del coniglio", "cat": "int", "rai": "ilruggitodelconiglio" },
     { "id": "pennicanza", "nome": "La Pennicanza", "cat": "int", "rai": "lapennicanza" },
     { "id": "volomattino", "nome": "Il Volo del Mattino", "cat": "int", "apple": "716679011" }
-  ]
+  ],
+  "esplora": ["autore:Il Post", "autore:Chora Media", "autore:Chora", "autore:Corriere della Sera", "autore:Corriere", "autore:la Repubblica", "autore:Repubblica", "autore:GEDI", "autore:Il Sole 24 Ore", "autore:Radio 24", "Il Post podcast", "Corriere della Sera podcast", "Repubblica podcast", "Sole 24 Ore podcast"]
 }

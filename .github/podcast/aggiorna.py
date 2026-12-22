@@ -277,8 +277,11 @@ def leggi_rai(slug):
 
 
 # ---------------- Apple ----------------
-def itunes_cerca(term):
-    q = urllib.parse.urlencode({'term': term, 'country': 'IT', 'media': 'podcast', 'entity': 'podcast', 'limit': 15})
+def itunes_cerca(term, autore=False):
+    p = {'term': term, 'country': 'IT', 'media': 'podcast', 'entity': 'podcast', 'limit': 200 if autore else 15}
+    if autore:
+        p['attribute'] = 'authorTerm'                    # tutti i podcast di un editore
+    q = urllib.parse.urlencode(p)
     return get_json('https://itunes.apple.com/search?' + q).get('results') or []
 
 
@@ -412,9 +415,10 @@ def main():
     if cat.get('esplora'):
         stato['esplora'] = {}
         for term in cat['esplora'][:60]:
+            aut = term.startswith('autore:')
             try:
                 stato['esplora'][term] = [[str(r.get('collectionId')), r.get('collectionName'), r.get('artistName'), (r.get('releaseDate') or '')[:10], r.get('trackCount')]
-                                          for r in itunes_cerca(term)[:10]]
+                                          for r in itunes_cerca(term[7:] if aut else term, aut)[:200 if aut else 10]]
             except Exception as e:
                 stato['esplora'][term] = f'errore: {e}'
             time.sleep(3.2)
