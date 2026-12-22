@@ -48,6 +48,7 @@ TIENI_GIORNI = 60          # usciti dalla classifica: li aggiorno ancora per 60 
 NS_IT = '{http://www.itunes.com/dtds/podcast-1.0.dtd}'
 NS_CONTENT = '{http://purl.org/rss/1.0/modules/content/}'
 ID_OK = re.compile(r'^[a-z0-9]{1,40}$')
+DA_CLASSIFICA = re.compile(r'^a\d+$')     # podcast arrivati dalla classifica (a + numero Apple); quelli del catalogo hanno un nome
 VERSIONE = 3                # cambia quando cambia il modo di leggere i feed: al giro dopo li rilegge tutti per intero
 
 
@@ -446,7 +447,7 @@ def main():
                 lavori[pid] = {'apple': vfeeds[pid]['apple'], 'cat': None, 'top': i + 1, 'visto': (vfeeds[pid] or {}).get('visto') or oggi()}
     limite = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=TIENI_GIORNI)).strftime('%Y-%m-%d')
     for pid, v in vfeeds.items():                        # usciti dalla classifica di recente: restano ancora un po'
-        if pid not in lavori and pid.startswith('a') and v.get('apple') and (v.get('visto') or '') >= limite:
+        if pid not in lavori and DA_CLASSIFICA.match(pid) and v.get('apple') and v['apple'] not in per_apple and (v.get('visto') or '') >= limite:
             lavori[pid] = {'apple': v['apple'], 'cat': None, 'top': None, 'visto': v['visto']}
 
     # 3) dati di Apple (indirizzo del feed, copertina 600 px)
@@ -466,8 +467,8 @@ def main():
             w['feed'] = old.get('feed') or ''            # Apple non ha risposto: uso l'indirizzo del giro prima
 
     # stesso feed di un podcast del catalogo (Apple a volte ha due schede per lo stesso podcast): resta quello del catalogo
-    per_feed = {w['feed']: pid for pid, w in lavori.items() if w.get('feed') and not pid.startswith('a')}
-    for pid in [k for k, w in lavori.items() if k.startswith('a') and w.get('feed') in per_feed]:
+    per_feed = {w['feed']: pid for pid, w in lavori.items() if w.get('feed') and not DA_CLASSIFICA.match(pid)}
+    for pid in [k for k, w in lavori.items() if DA_CLASSIFICA.match(k) and w.get('feed') in per_feed]:
         dove = lavori[per_feed[lavori[pid]['feed']]]
         if lavori[pid].get('top') and not dove.get('top'):
             dove['top'] = lavori[pid]['top']
