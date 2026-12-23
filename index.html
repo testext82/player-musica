@@ -385,7 +385,7 @@ a.item{color:inherit;text-decoration:none}
 
 <script>
 'use strict';
-const VERSION = '1.86';
+const VERSION = '1.87';
 const AUTH_URL = 'https://www.dropbox.com/oauth2/authorize';
 const TOKEN_URL = 'https://api.dropboxapi.com/oauth2/token';
 const API = 'https://api.dropboxapi.com/2/';
@@ -2809,7 +2809,9 @@ function bindAudio(el) {
     if (!actBy && lockResumeRefused()) { actBy = null; return; }
     if (audio.getAttribute('src') && audio.readyState > 0 && !audio.ended && actBy !== 'fine della coda') {
       const det = actBy ? '' : ` · ${srcKind()} a ${fmtTime(relTime())} · rete ${audio.networkState} · dati ${audio.readyState}${audio.error ? ' · errore ' + audio.error.code : ''}${ac ? ' · motore «' + ac.state + '»' : ''}${PRE ? ' · precarico ' + (PRE.ready ? 'pronto' : 'in corso') : ''}`;
-      const ka = actBy && actBy !== 'nessun suono a schermo spento' && actBy !== 'radio' && actBy !== 'podcast' && kaStart();   // solo pause tue: il ▶ della schermata di blocco deve ripartire
+      const mine = actBy && actBy !== 'nessun suono a schermo spento' && actBy !== 'radio' && actBy !== 'podcast';
+      if (mine) PAUSED_AT = Date.now();
+      const ka = mine && kaStart();   // solo pause tue: il ▶ della schermata di blocco deve ripartire
       log(`⏸ Pausa · ${actBy || 'decisa da iOS'}${isHidden() ? ' · schermo spento' : ''}${det}${ka ? ' · sessione audio sveglia per 10 min' : ''}`); pausedLogged = true;
       sysPause = actBy ? 0 : Date.now(); sysHid = isHidden();
       if (sysPause) sysPauseCheck(sysPause); else if (!RAD.st && !POD.ep) senPause();     // radio e podcast usano lo stesso sensore
@@ -3038,6 +3040,7 @@ function radioPlay(by) {
 }
 function radioPause(by) {
   if (!RAD.el) return;
+  PAUSED_AT = Date.now();
   RAD.want = false; clearTimeout(RAD.retryT); RAD.retryT = 0;
   if (!RAD.el.paused) { RAD.by = by; RAD.el.pause(); }
   radioPaint();
@@ -3224,7 +3227,7 @@ function viewRadio() {
    collegato al motore audio né alla coda dei FLAC. Podcast seguiti e punti di ripresa stanno nel file dei dati su
    Dropbox (pod.f: seguiti, pod.p: posizioni), così valgono anche su altri dispositivi. */
 const POD = { el: null, ep: null, by: null, sys: 0, sysHid: false, want: false, t0: 0, tries: 0, retryT: 0, lastCt: 0, lastProg: 0, lastGood: 0, wd: 0,
-  seekTo: null, seeking: false, saveAt: 0, syncAt: 0, uiAt: 0, list: null, byId: new Map(), listAt: 0, listErr: '', listP: null, shows: new Map(), showErr: {}, rate: 1, q: '', topAll: false, catOpen: {}, unlocked: false, waitLog: 0, tuCt: -1, tuAt: 0 };
+  seekTo: null, seeking: false, saveAt: 0, syncAt: 0, uiAt: 0, list: null, byId: new Map(), listAt: 0, listErr: '', listP: null, shows: new Map(), showErr: {}, rate: 1, q: '', topAll: false, catOpen: {}, unlocked: false, waitLog: 0, tuCt: -1, tuAt: 0, evAt: 0 };
 const POD_ID = /^[a-z0-9]{1,40}$/;
 const POD_RATES = [1, 1.25, 1.5, 1.75, 2, 0.8];
 POD.rate = POD_RATES.includes(+load(K.podRate)) ? +load(K.podRate) : 1;
@@ -3235,7 +3238,8 @@ const podKey = (sid, k) => sid + '/' + k;
 const podOn = () => !!(POD.el && POD.ep && (!POD.el.paused || POD.retryT));
 const podConn = () => !!(POD.ep && (POD.retryT || (POD.t0 && POD.el && !POD.el.paused)));
 // v1.86: suona davvero (non si sta collegando e il tempo è andato avanti negli ultimi 3 s)
-const podAudible = () => { const el = POD.el; return !!(POD.ep && el && !el.paused && !el.ended && !el.error && !POD.t0 && !POD.retryT && performance.now() - POD.tuAt < 3000); };
+const podAudible = () => { const el = POD.el, now = performance.now(); return !!(POD.ep && el && !el.paused && !el.ended && !el.error && !POD.t0 && !POD.retryT && !POD.sys
+  && now - POD.tuAt < 3000 && now - POD.evAt > 3000 && senState() !== 'interrupted'); };
 const podRateLabel = () => String(POD.rate).replace('.', ',') + '×';
 const podView = () => ['podcast', 'pshow', 'pnow'].includes(NAV[NAV.length - 1].v);
 
@@ -3331,21 +3335,23 @@ function podElem() {
   });
   on('playing', () => {
     if (!POD.ep) return;
-    POD.tries = 0; POD.sys = 0; POD.by = null; POD.lastCt = el.currentTime; POD.lastProg = performance.now(); kaStop();
+    POD.tries = 0; POD.sys = 0; POD.by = null; POD.lastCt = el.currentTime; POD.lastProg = POD.evAt = performance.now(); kaStop();
     if (el.playbackRate !== POD.rate) el.playbackRate = POD.rate;
     if (POD.t0) { log(`▶ Podcast «${POD.ep.st}» · «${POD.ep.t}» da ${fmtTime(el.currentTime)} · partito in ${((performance.now() - POD.t0) / 1000).toFixed(1)} s${(el.getAttribute('src') || '').startsWith('blob:') ? ' · dal telefono' : ''}${POD.rate !== 1 ? ' · velocità ' + podRateLabel() : ''}`); POD.t0 = 0; }
     POD.want = true;
     senStart(); podWatchOn(); podMediaSession(); podPaint();
   });
   on('play', () => {      // v1.81: ripartito senza passare dai tasti di Basalto (prima non si vedeva nel registro)
+    POD.evAt = performance.now();
     if (POD.ep && !POD.t0 && !POD.retryT) { POD.want = true; POD.sys = 0; log(`▶ Podcast ripreso da iOS a ${fmtTime(el.currentTime)}${isHidden() ? ' · schermo spento' : ''} (cuffie, schermata di blocco o fine di un avviso)`); }
   });
   on('pause', () => {
+    POD.evAt = performance.now();
     if (!POD.ep) return;
     if (!POD.by && (POD.t0 || el.error || el.ended || POD.retryT)) return;     // nuovo caricamento, errore, fine o nuovo tentativo: non è una pausa
     podSaveProg(true);
     if (POD.by) {
-      POD.want = false;
+      POD.want = false; if (POD.by !== 'non raggiungibile') PAUSED_AT = Date.now();
       const ka = POD.by !== 'non raggiungibile' && kaStart();
       log(`⏸ Podcast in pausa · ${POD.by} a ${fmtTime(el.currentTime)}${ka ? ' · sessione audio sveglia per 10 min' : ''}`); senPause();
     } else {
@@ -4073,14 +4079,23 @@ function engIntLock() {
 /* v1.86 (registro del 22/12): un secondo «pausa» entro 2,5 s dal primo (doppio tocco, o schermata di blocco non ancora
    aggiornata) resta pausa; prima, con il silenzio che tiene sveglia la sessione, valeva come ▶ e il podcast ripartiva.
    Podcast: «▶» mentre suona davvero (la schermata di blocco mostrava ▶ per sbaglio) vale come ⏸. */
-let MS_PAUSE_AT = 0, MS_PLAY_AT = 0;
-const msJustPaused = () => Date.now() - MS_PAUSE_AT < 2500;
+/* v1.87 (registro del 23/12, 19:14 e 12:47): con la sessione tenuta sveglia la schermata di blocco mostra ancora ⏸ dopo la pausa;
+   toccandolo di nuovo per fermare, Basalto lo prendeva come ▶ e ripartiva (poi lo fermavi aprendo l'app). Ora, entro 30 s da una
+   tua pausa, il primo «pausa» con il lettore già fermo lascia in pausa; un secondo tocco entro 8 s lo fa ripartire. */
+let PAUSED_AT = 0, MS_PLAY_AT = 0, MS_HOLD_AT = 0;
+function msHoldPause(what) {
+  const now = Date.now(), ago = now - PAUSED_AT;
+  if (ago >= 30000 || now - MS_HOLD_AT < 8000) return false;
+  MS_HOLD_AT = now; try { navigator.mediaSession.playbackState = 'paused'; } catch (e) {}
+  log(`Schermata di blocco: «pausa» ${Math.max(0, Math.round(ago / 1000))} s dopo la tua pausa, ${what} resta in pausa (un altro tocco lo fa ripartire)`);
+  return true;
+}
 function setupMediaSession() {
   if (!('mediaSession' in navigator)) return;
   const hd = (n, f) => { try { navigator.mediaSession.setActionHandler(n, f); } catch (e) {} };
   if (RAD.st) {                   // radio: ▶ ⏸ sulla stazione, ⏮ ⏭ cambiano stazione, niente barra del tempo (è una diretta)
     hd('play', () => radioPlay('schermata di blocco'));
-    hd('pause', () => { if (radioOn()) { MS_PAUSE_AT = Date.now(); radioPause('schermata di blocco'); } else if (msJustPaused()) log('Schermata di blocco: secondo «pausa» subito dopo il primo, la radio resta ferma'); else if (kaActive() && isHidden()) { log('Schermata di blocco: «pausa» con la radio già ferma, la prendo come ▶'); radioPlay('schermata di blocco'); } });
+    hd('pause', () => { if (radioOn()) { PAUSED_AT = Date.now(); radioPause('schermata di blocco'); } else if (kaActive() && isHidden() && msHoldPause('la radio')) return; else if (kaActive() && isHidden()) { log('Schermata di blocco: «pausa» con la radio già ferma, la prendo come ▶'); radioPlay('schermata di blocco'); } });
     hd('previoustrack', () => radioStep(-1)); hd('nexttrack', () => radioStep(1));
     hd('seekto', null); hd('seekbackward', null); hd('seekforward', null);
     return;
@@ -4089,11 +4104,11 @@ function setupMediaSession() {
     hd('play', () => {
       if (podAudible()) {
         if (Date.now() - MS_PLAY_AT < 2500) return;                // secondo ▶ subito dopo il primo
-        log('Schermata di blocco: «▶» con il podcast che suona, la prendo come ⏸'); MS_PAUSE_AT = Date.now(); podPause('schermata di blocco'); return;
+        log('Schermata di blocco: «▶» con il podcast che suona, la prendo come ⏸'); PAUSED_AT = Date.now(); podPause('schermata di blocco'); return;
       }
       MS_PLAY_AT = Date.now(); podResume('schermata di blocco');
     });
-    hd('pause', () => { if (podOn()) { MS_PAUSE_AT = Date.now(); podPause('schermata di blocco'); } else if (msJustPaused()) log('Schermata di blocco: secondo «pausa» subito dopo il primo, il podcast resta in pausa'); else if (kaActive() && isHidden()) { log('Schermata di blocco: «pausa» con il podcast già fermo, la prendo come ▶'); podResume('schermata di blocco'); } });
+    hd('pause', () => { if (podOn()) { PAUSED_AT = Date.now(); podPause('schermata di blocco'); } else if (kaActive() && isHidden() && msHoldPause('il podcast')) return; else if (kaActive() && isHidden()) { log('Schermata di blocco: «pausa» con il podcast già fermo, la prendo come ▶'); podResume('schermata di blocco'); } });
     hd('previoustrack', null); hd('nexttrack', null);
     hd('seekbackward', d => podSkip(-((d && d.seekOffset) || 15)));
     hd('seekforward', d => podSkip((d && d.seekOffset) || 30));
@@ -4104,8 +4119,8 @@ function setupMediaSession() {
   // con la sessione tenuta sveglia iOS potrebbe credere che Basalto suoni e mandare «pausa» al posto di ▶: con la musica ferma vale come ▶
   hd('pause', () => {
     actBy = 'schermata di blocco';
-    if (!audio.paused) { MS_PAUSE_AT = Date.now(); audio.pause(); return; }
-    if (msJustPaused()) { log('Schermata di blocco: secondo «pausa» subito dopo il primo, la musica resta in pausa'); actBy = null; return; }
+    if (!audio.paused) { PAUSED_AT = Date.now(); audio.pause(); return; }
+    if (kaActive() && isHidden() && msHoldPause('la musica')) { actBy = null; return; }
     if (kaActive() && isHidden()) { log('Schermata di blocco: «pausa» con la musica già ferma, la prendo come ▶'); if (engIntLock()) return; togglePlay(); lockResumeMark(); lockPlayCheck(); } else actBy = null;
   });
   hd('previoustrack', prev);
