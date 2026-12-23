@@ -385,7 +385,7 @@ a.item{color:inherit;text-decoration:none}
 
 <script>
 'use strict';
-const VERSION = '1.85';
+const VERSION = '1.86';
 const AUTH_URL = 'https://www.dropbox.com/oauth2/authorize';
 const TOKEN_URL = 'https://api.dropboxapi.com/oauth2/token';
 const API = 'https://api.dropboxapi.com/2/';
@@ -2896,7 +2896,7 @@ function aliveCheck() {
   const A = loadJSON('mx_alive'); store('mx_alive', null);
   if (!A || !A.p || A.bye || Date.now() - A.t > 6 * 3600e3) return;
   const at = new Date(A.t).toTimeString().slice(0, 8), bg = A.h ? Math.max(0, Math.round((A.t - A.h) / 1000)) : 0;
-  log(`Riapertura: l'ultima volta Basalto si è chiuso mentre ${A.r === 2 ? 'il podcast' : A.r ? 'la radio' : 'la musica'} suonava (ultimo segno di vita alle ${at}${bg ? ', in sottofondo da ' + bg + ' s' : ', a schermo acceso'} · brani in memoria ${A.m} MB${A.air ? ' · AirPlay' : ''}): l'ha chiuso iOS, oppure l'hai chiuso tu dalle app aperte`);
+  log(`Riapertura: l'ultima volta Basalto si è chiuso mentre ${A.r === 2 ? 'il podcast' : A.r ? 'la radio' : 'la musica'} suonava (ultimo segno di vita alle ${at}${A.h ? (bg ? ', in sottofondo da ' + bg + ' s' : ', appena passato in sottofondo') : ', a schermo acceso'} · brani in memoria ${A.m} MB${A.air ? ' · AirPlay' : ''}): l'ha chiuso iOS, oppure l'hai chiuso tu dalle app aperte`);
 }
 setInterval(() => aliveBeat(), 5000);
 window.addEventListener('pagehide', () => { const A = loadJSON('mx_alive') || {}; A.bye = Date.now(); store('mx_alive', JSON.stringify(A)); if (POD.ep) podSaveProg(false); });
@@ -2915,7 +2915,13 @@ document.addEventListener('visibilitychange', () => {
   }
   const music = () => audio.paused ? 'musica in pausa' : 'musica in riproduzione';
   if (isHidden() && RAD.st) { radioMediaSession(); log(`Schermata di blocco: radio «${radioStation(RAD.st).name}» ${radioConn() ? 'in collegamento' : radioOn() ? 'in onda' : 'in pausa'}`); }
-  else if (isHidden() && POD.ep) { podMediaSession(); podSaveProg(true); log(`Schermata di blocco: podcast «${POD.ep.st}» ${podConn() ? 'in collegamento' : podOn() ? 'in ascolto' : 'in pausa'} a ${fmtTime(podPos())}`); }
+  else if (isHidden() && POD.ep) {
+    if (POD.want && (POD.t0 || POD.retryT)) {               // v1.86: si sta ancora collegando
+      const ka = kaStart(true);
+      if (POD.t0 && POD.el && POD.el.paused && !POD.retryT) { log('Podcast: iOS l\'ha fermato mentre si collegava, riprovo'); const p = POD.el.play(); if (p && p.catch) p.catch(() => {}); }
+      else log(`Podcast: schermo spento mentre si collega${ka ? ', tengo sveglia la sessione audio' : ''}`);
+    }
+    podMediaSession(); podSaveProg(true); log(`Schermata di blocco: podcast «${POD.ep.st}» ${podConn() ? 'in collegamento' : podOn() ? 'in ascolto' : 'in pausa'} a ${fmtTime(podPos())}`); }
   else if (isHidden() && curTrack()) {
     const say = () => { try { log(`Schermata di blocco: dichiaro «${navigator.mediaSession.playbackState}» a ${fmtTime(relTime())} · lettore ${audio.paused ? 'fermo' : 'in moto'} · ${srcKind()} · riserva ${spare.getAttribute('src') ? 'carica' : 'vuota'}${spare.muted ? ' muta' : ''}`); } catch (e) {} };
     reassertMediaSession(); say();
@@ -3218,7 +3224,7 @@ function viewRadio() {
    collegato al motore audio né alla coda dei FLAC. Podcast seguiti e punti di ripresa stanno nel file dei dati su
    Dropbox (pod.f: seguiti, pod.p: posizioni), così valgono anche su altri dispositivi. */
 const POD = { el: null, ep: null, by: null, sys: 0, sysHid: false, want: false, t0: 0, tries: 0, retryT: 0, lastCt: 0, lastProg: 0, lastGood: 0, wd: 0,
-  seekTo: null, seeking: false, saveAt: 0, syncAt: 0, uiAt: 0, list: null, byId: new Map(), listAt: 0, listErr: '', listP: null, shows: new Map(), showErr: {}, rate: 1, q: '', topAll: false, catOpen: {}, unlocked: false, waitLog: 0 };
+  seekTo: null, seeking: false, saveAt: 0, syncAt: 0, uiAt: 0, list: null, byId: new Map(), listAt: 0, listErr: '', listP: null, shows: new Map(), showErr: {}, rate: 1, q: '', topAll: false, catOpen: {}, unlocked: false, waitLog: 0, tuCt: -1, tuAt: 0 };
 const POD_ID = /^[a-z0-9]{1,40}$/;
 const POD_RATES = [1, 1.25, 1.5, 1.75, 2, 0.8];
 POD.rate = POD_RATES.includes(+load(K.podRate)) ? +load(K.podRate) : 1;
@@ -3228,6 +3234,8 @@ const podUrl = u => typeof u === 'string' && /^https:\/\/\S+$/.test(u) ? u : '';
 const podKey = (sid, k) => sid + '/' + k;
 const podOn = () => !!(POD.el && POD.ep && (!POD.el.paused || POD.retryT));
 const podConn = () => !!(POD.ep && (POD.retryT || (POD.t0 && POD.el && !POD.el.paused)));
+// v1.86: suona davvero (non si sta collegando e il tempo è andato avanti negli ultimi 3 s)
+const podAudible = () => { const el = POD.el; return !!(POD.ep && el && !el.paused && !el.ended && !el.error && !POD.t0 && !POD.retryT && performance.now() - POD.tuAt < 3000); };
 const podRateLabel = () => String(POD.rate).replace('.', ',') + '×';
 const podView = () => ['podcast', 'pshow', 'pnow'].includes(NAV[NAV.length - 1].v);
 
@@ -3353,6 +3361,7 @@ function podElem() {
   on('timeupdate', () => {
     if (!POD.ep) return;
     if (!el.seeking && el.currentTime > 0) POD.lastGood = el.currentTime;
+    if (!el.paused && el.currentTime !== POD.tuCt) { POD.tuCt = el.currentTime; POD.tuAt = performance.now(); }
     const now = Date.now();
     if (now - POD.uiAt > 900) { POD.uiAt = now; podTick(); }
     if (!el.paused && now - POD.saveAt > 15000) podSaveProg(now - POD.syncAt > 5 * 60e3);   // sul telefono ogni 15 s, su Dropbox ogni 5 min
@@ -3380,6 +3389,7 @@ function podLoad(at) {
   const e = POD.ep, el = podElem(); if (!e) return;
   clearTimeout(POD.retryT); POD.retryT = 0; POD.want = true; POD.t0 = performance.now(); POD.lastGood = at || 0; podWatchOn();
   POD.seekTo = at > 3 ? at : null;
+  if (!isHidden() || kaActive()) kaStart(true);   // v1.86: ponte di silenzio finché non suona (lo ferma «playing»)
   const go = src => {
     if (POD.ep !== e) return;
     el.defaultPlaybackRate = POD.rate; el.src = src;
@@ -3438,6 +3448,7 @@ function podResume(by) {
     const pr = podProg(e.sid, e.k), at = el.ended || (pr && pr[3]) ? 0 : POD.seekTo != null ? Math.max(0, POD.seekTo - 3) : pr ? Math.max(0, pr[0] - 3) : POD.lastGood;
     log(`▶ Podcast · ${by} · ricarico l'episodio${at ? ' da ' + fmtTime(at) : ''}`); podLoad(at); return;
   }
+  if (!el.paused && !POD.t0 && !POD.retryT) { POD.want = true; podPaint(); return; }      // v1.86: suona già
   if (by === 'ripartenza automatica' && el.currentTime > 5) try { el.currentTime -= 3; } catch (err) {}   // dopo un'interruzione riprendo qualche parola prima
   POD.want = true; POD.t0 = performance.now(); podWatchOn();
   const p = el.play();
@@ -3480,8 +3491,9 @@ function podWatchOn() { if (!POD.wd) POD.wd = setInterval(podWatch, 2000); }
 function podWatchOff() { clearInterval(POD.wd); POD.wd = 0; }
 function podWatch() {
   const el = POD.el; if (!POD.ep || !el || !POD.want || POD.retryT) return;
-  if (el.paused || el.seeking) return;
   const now = performance.now();
+  if (el.paused && POD.t0 && !el.error && now - POD.t0 > 4000 && senState() !== 'interrupted') { podRetry('fermato mentre si collegava'); return; }   // v1.86
+  if (el.paused || el.seeking) return;
   if (POD.t0) { if (now - POD.t0 > 20000) podRetry(`nessuna risposta in ${Math.round((now - POD.t0) / 1000)} s`); return; }
   if (el.currentTime > POD.lastCt + 0.2 || el.currentTime < POD.lastCt - 1) { POD.lastCt = el.currentTime; POD.lastProg = now; return; }
   if (now - POD.lastProg > 15000) podRetry(`fermo da ${Math.round((now - POD.lastProg) / 1000)} s`);
@@ -4058,19 +4070,30 @@ function engIntLock() {
   engLockDrop('▶ dalla schermata di blocco dopo un\'interruzione: il motore audio di iOS può restare muto, suono con il lettore normale (correzione, equalizzatore e Remix tornano al primo tocco a schermo acceso)');
   return true;
 }
+/* v1.86 (registro del 22/12): un secondo «pausa» entro 2,5 s dal primo (doppio tocco, o schermata di blocco non ancora
+   aggiornata) resta pausa; prima, con il silenzio che tiene sveglia la sessione, valeva come ▶ e il podcast ripartiva.
+   Podcast: «▶» mentre suona davvero (la schermata di blocco mostrava ▶ per sbaglio) vale come ⏸. */
+let MS_PAUSE_AT = 0, MS_PLAY_AT = 0;
+const msJustPaused = () => Date.now() - MS_PAUSE_AT < 2500;
 function setupMediaSession() {
   if (!('mediaSession' in navigator)) return;
   const hd = (n, f) => { try { navigator.mediaSession.setActionHandler(n, f); } catch (e) {} };
   if (RAD.st) {                   // radio: ▶ ⏸ sulla stazione, ⏮ ⏭ cambiano stazione, niente barra del tempo (è una diretta)
     hd('play', () => radioPlay('schermata di blocco'));
-    hd('pause', () => { if (radioOn()) radioPause('schermata di blocco'); else if (kaActive() && isHidden()) { log('Schermata di blocco: «pausa» con la radio già ferma, la prendo come ▶'); radioPlay('schermata di blocco'); } });
+    hd('pause', () => { if (radioOn()) { MS_PAUSE_AT = Date.now(); radioPause('schermata di blocco'); } else if (msJustPaused()) log('Schermata di blocco: secondo «pausa» subito dopo il primo, la radio resta ferma'); else if (kaActive() && isHidden()) { log('Schermata di blocco: «pausa» con la radio già ferma, la prendo come ▶'); radioPlay('schermata di blocco'); } });
     hd('previoustrack', () => radioStep(-1)); hd('nexttrack', () => radioStep(1));
     hd('seekto', null); hd('seekbackward', null); hd('seekforward', null);
     return;
   }
   if (POD.ep) {                   // podcast: ▶ ⏸, salti indietro e avanti, barra del tempo
-    hd('play', () => podResume('schermata di blocco'));
-    hd('pause', () => { if (podOn()) podPause('schermata di blocco'); else if (kaActive() && isHidden()) { log('Schermata di blocco: «pausa» con il podcast già fermo, la prendo come ▶'); podResume('schermata di blocco'); } });
+    hd('play', () => {
+      if (podAudible()) {
+        if (Date.now() - MS_PLAY_AT < 2500) return;                // secondo ▶ subito dopo il primo
+        log('Schermata di blocco: «▶» con il podcast che suona, la prendo come ⏸'); MS_PAUSE_AT = Date.now(); podPause('schermata di blocco'); return;
+      }
+      MS_PLAY_AT = Date.now(); podResume('schermata di blocco');
+    });
+    hd('pause', () => { if (podOn()) { MS_PAUSE_AT = Date.now(); podPause('schermata di blocco'); } else if (msJustPaused()) log('Schermata di blocco: secondo «pausa» subito dopo il primo, il podcast resta in pausa'); else if (kaActive() && isHidden()) { log('Schermata di blocco: «pausa» con il podcast già fermo, la prendo come ▶'); podResume('schermata di blocco'); } });
     hd('previoustrack', null); hd('nexttrack', null);
     hd('seekbackward', d => podSkip(-((d && d.seekOffset) || 15)));
     hd('seekforward', d => podSkip((d && d.seekOffset) || 30));
@@ -4081,7 +4104,8 @@ function setupMediaSession() {
   // con la sessione tenuta sveglia iOS potrebbe credere che Basalto suoni e mandare «pausa» al posto di ▶: con la musica ferma vale come ▶
   hd('pause', () => {
     actBy = 'schermata di blocco';
-    if (!audio.paused) { audio.pause(); return; }
+    if (!audio.paused) { MS_PAUSE_AT = Date.now(); audio.pause(); return; }
+    if (msJustPaused()) { log('Schermata di blocco: secondo «pausa» subito dopo il primo, la musica resta in pausa'); actBy = null; return; }
     if (kaActive() && isHidden()) { log('Schermata di blocco: «pausa» con la musica già ferma, la prendo come ▶'); if (engIntLock()) return; togglePlay(); lockResumeMark(); lockPlayCheck(); } else actBy = null;
   });
   hd('previoustrack', prev);
@@ -8761,6 +8785,15 @@ async function skAlbumMbid(al, arid) {
 }
 const MUSIC_IT = /\b(gruppo|band|cantante|cantautric|cantautor|musicist|rapper|compositor|chitarrist|batterist|bassist|pianist|duo|disc[oh]|album|singol)/i;
 const MUSIC_EN = /\b(band|singer|songwriter|musician|rapper|composer|guitarist|duo|group|album|record)/i;
+// v1.86: una voce che non parla del disco (discografia, pagina dell'artista, o rimando a una voce con un altro titolo)
+const SK_NOT_ALBUM = /discograph|discografia|videograph|videografia/i;
+function skNotAlbum(title, o, redirected) {
+  if (SK_NOT_ALBUM.test(title)) return true;
+  const t = normTitle(title), a = normTitle(o.title), ar = normTitle(o.artistName);
+  if (t && t === ar) return true;
+  return !!(redirected && a && t && !t.includes(a) && !a.includes(t));
+}
+const skBad = (kind, d) => !!(d && kind === 'album' && d.by === 'wikipedia' && d.how !== 'scelta da te' && SK_NOT_ALBUM.test(d.title || ''));
 async function wpGuess(l, kind, o) {
   const s = l === 'it' ? (kind === 'artista' ? ['', ' (gruppo musicale)', ' (cantante)', ' (musicista)', ' (rapper)'] : ['', ' (album)', ` (album ${o.artistName})`])
     : (kind === 'artista' ? ['', ' (band)', ' (musician)', ' (singer)', ' (rapper)'] : ['', ' (album)', ` (${o.artistName} album)`]);
@@ -8769,11 +8802,12 @@ async function wpGuess(l, kind, o) {
   const q = j.query || {}, map = new Map(titles.map(t => [t, t]));
   for (const x of q.normalized || []) for (const [k, v] of map) if (v === x.from) map.set(k, x.to);
   for (const x of q.redirects || []) for (const [k, v] of map) if (v === x.from) map.set(k, x.to);
-  const pages = new Map((q.pages || []).map(p => [p.title, p])), re = l === 'it' ? MUSIC_IT : MUSIC_EN;
+  const pages = new Map((q.pages || []).map(p => [p.title, p])), re = l === 'it' ? MUSIC_IT : MUSIC_EN, redir = new Set((q.redirects || []).map(x => x.to));
   for (const t of titles) {
     const p = pages.get(map.get(t)); if (!p || p.missing || !p.extract || (p.pageprops && 'disambiguation' in p.pageprops)) continue;
     if (!re.test(p.extract)) continue;
     if (kind === 'album' && !norm(p.extract).includes(norm(o.artistName))) continue;
+    if (kind === 'album' && skNotAlbum(p.title, o, redir.has(p.title))) continue;
     return p.title;
   }
   return null;
@@ -8910,10 +8944,11 @@ function skSection(kind, o) {
 }
 async function paintSk(box, kind, o, opts = {}) {
   const key = skPath(kind, o), busy = (t) => box.replaceChildren(h('div', { class: 'between' }, h('span', { class: 'small mut' }, t), h('span', { class: 'spin' })));
-  if (!opts.fresh && !opts.want && SKD.has(key) && !SKW.has(key)) { drawSk(box, kind, o, SKD.get(key)); return; }
+  if (!opts.fresh && !opts.want && SKD.has(key) && !SKW.has(key) && !skBad(kind, SKD.get(key))) { drawSk(box, kind, o, SKD.get(key)); return; }
   busy('Carico la scheda…');
   let d = null, err = null;
   if (!opts.fresh && !SKW.has(key)) { try { d = await skLoad(kind, o); } catch (e) { err = 'Dropbox: ' + e.message; } }
+  if (skBad(kind, d)) { log(`Scheda ${skLabel(kind, o)}: la voce salvata «${d.title}» non parla del disco, la cerco di nuovo`); d = null; opts = { ...opts, fresh: true }; }
   const stale = d && d.none && Date.now() - d.at > SK_NONE_DAYS * 864e5;
   if (!d && !err && !skOn() && !opts.fresh && !opts.want && !SKW.has(key)) {          // ricerca automatica spenta: solo su richiesta
     box.replaceChildren(h('p', { class: 'small mut', style: 'margin-top:0' }, `Cerca ${kind === 'artista' ? 'la biografia' : 'la storia del disco'} su Wikipedia (escono solo il nome dell'artista${kind === 'album' ? ' e il titolo' : ''}); resterà salvata su Dropbox.`),
