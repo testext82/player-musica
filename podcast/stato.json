@@ -73,8 +73,8 @@
    "feed": "https://podcast.nicolaporro.it/podcast.rss",
    "apple": "1440282187",
    "visto": "2026-12-25",
-   "etag": "W/\"b8ba9e0c4255bef183f07df9880db3b3\"",
-   "lm": "Fri, 25 Dec 2026 17:52:17 GMT",
+   "etag": "W/\"b146da39bae5382ec5347c91543e3161\"",
+   "lm": "Fri, 25 Dec 2026 22:59:22 GMT",
    "esito": "ok",
    "eps": 55,
    "ultimo": "2026-12-25"
@@ -167,7 +167,7 @@
    "feed": "https://feeds.megaphone.fm/RCS6570791877",
    "apple": "1511917213",
    "visto": "2026-12-25",
-   "lm": "Fri, 25 Dec 2026 14:23:02 GMT",
+   "lm": "Fri, 25 Dec 2026 21:02:06 GMT",
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-25"
@@ -287,7 +287,7 @@
    "feed": "https://feeds.megaphone.fm/SIS6177785836",
    "apple": "1558665560",
    "visto": "2026-12-25",
-   "lm": "Fri, 25 Dec 2026 18:35:22 GMT",
+   "lm": "Fri, 25 Dec 2026 21:52:27 GMT",
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-25"
@@ -742,7 +742,7 @@
    "feed": "https://feeds.megaphone.fm/mistergadgetdaily",
    "apple": "501023973",
    "visto": "2026-12-21",
-   "lm": "Fri, 25 Dec 2026 03:00:00 GMT",
+   "lm": "Fri, 25 Dec 2026 20:16:51 GMT",
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-25"
@@ -752,8 +752,8 @@
    "feed": "https://feeds.easypodcast.it/EasyApple",
    "apple": "523499126",
    "visto": "2026-12-20",
-   "etag": "\"6b2e9300-13df58\"",
-   "lm": "Fri, 25 Dec 2026 16:00:00 GMT",
+   "etag": "\"6b2efed0-13df58\"",
+   "lm": "Fri, 25 Dec 2026 23:40:00 GMT",
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-25"
@@ -784,7 +784,7 @@
    "feed": "https://anchor.fm/s/11a4eeca4/podcast/rss",
    "apple": "6836408788",
    "visto": "2026-12-25",
-   "etag": "W/\"8bfe-p3z+2xyKa5dFhSADBawK9cU31EI\"",
+   "etag": "W/\"8bfe-qbbwV3LYQzBk7uinTov2xmv/E2M\"",
    "esito": "ok",
    "eps": 25,
    "ultimo": "2026-12-24"
@@ -1036,7 +1036,7 @@
    "fonte": "apple:1650816753",
    "feed": "https://video.repubblica.it/php/services/podcast.php?skip=0&max=50&domain=repubblicatv&force=dcmgpd&refresh=dcmgpd&category_name=dieci-in-condo",
    "apple": "1650816753",
-   "lm": "Fri, 25 Dec 2026 18:43:09 GMT",
+   "lm": "Fri, 25 Dec 2026 23:59:02 GMT",
    "esito": "ok",
    "eps": 50,
    "ultimo": "2024-05-27"
@@ -1440,7 +1440,7 @@
    "feed": "",
    "esito": "ok",
    "eps": 100,
-   "ultimo": "2026-12-24",
+   "ultimo": "2026-12-25",
    "altro": [
     "Playlist → /programmi/hollywoodparty/playlist"
    ]
@@ -1730,10 +1730,10 @@
    "fonte": "apple:1711012571",
    "feed": "https://www.omnycontent.com/d/playlist/60311b15-274a-4e3f-8ba9-ac3000834f37/79898bd7-e2b3-461d-ac48-b08c00647ce3/b231fed3-1e9e-4280-b585-b08c00647d45/podcast.rss",
    "apple": "1711012571",
-   "etag": "W/\"149dd140eaa83e3589e47bba5b6a747815e78c96\"",
+   "etag": "W/\"5703292d67295496f8c222803684c9c78df1c802\"",
    "esito": "ok",
    "eps": 100,
-   "ultimo": "2026-12-24"
+   "ultimo": "2026-12-25"
   },
   "moneta": {
    "fonte": "apple:1862434353",
@@ -2283,7 +2283,7 @@
    "fonte": "apple:1628121379",
    "feed": "https://video.repubblica.it/php/services/podcast.php?skip=0&max=50&domain=repubblicatv&force=dcmgpd&refresh=dcmgpd&category_name=storie-italiane-2023",
    "apple": "1628121379",
-   "lm": "Fri, 25 Dec 2026 18:43:13 GMT",
+   "lm": "Fri, 25 Dec 2026 23:59:06 GMT",
    "esito": "ok",
    "eps": 49,
    "ultimo": "2023-06-26"
