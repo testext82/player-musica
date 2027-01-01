@@ -17,7 +17,7 @@
    "feed": "https://feeds.megaphone.fm/AMCS1442884114",
    "apple": "1275152867",
    "visto": "2027-01-01",
-   "lm": "Fri, 01 Jan 2027 04:50:00 GMT",
+   "lm": "Fri, 01 Jan 2027 21:14:10 GMT",
    "esito": "ok",
    "eps": 100,
    "ultimo": "2027-01-01",
@@ -42,8 +42,8 @@
    "feed": "https://podcasts.files.bbci.co.uk/p02nq0gn.rss",
    "apple": "135067274",
    "visto": "2027-01-01",
-   "etag": "\"e21d0779c239b02ac1176e7abf416b8d\"",
-   "lm": "Fri, 01 Jan 2027 05:46:12 GMT",
+   "etag": "\"3527c26355479dbf31ca60ef2f7c47e7\"",
+   "lm": "Fri, 01 Jan 2027 15:17:21 GMT",
    "esito": "ok",
    "eps": 100,
    "ultimo": "2027-01-01"
@@ -84,8 +84,8 @@
    "feed": "https://podcast.nicolaporro.it/podcast.rss",
    "apple": "1440282187",
    "visto": "2027-01-01",
-   "etag": "W/\"16a3f5676e59b8477050225ba9802ad8\"",
-   "lm": "Fri, 01 Jan 2027 10:52:57 GMT",
+   "etag": "W/\"0aefca4531d7653a4918c115b1ccc2e6\"",
+   "lm": "Fri, 01 Jan 2027 20:05:44 GMT",
    "esito": "ok",
    "eps": 53,
    "ultimo": "2026-12-31"
@@ -100,6 +100,15 @@
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-31"
+  },
+  "a146324637": {
+   "fonte": "apple:146324637",
+   "feed": "https://www.radioradicale.it/rubriche/74/stampa-e-regime/podcast",
+   "apple": "146324637",
+   "visto": "2027-01-01",
+   "esito": "ok",
+   "eps": 5,
+   "ultimo": "2027-01-01"
   },
   "a1479855029": {
    "fonte": "apple:1479855029",
@@ -178,7 +187,7 @@
    "feed": "https://feeds.megaphone.fm/RCS6570791877",
    "apple": "1511917213",
    "visto": "2027-01-01",
-   "lm": "Fri, 01 Jan 2027 12:13:07 GMT",
+   "lm": "Fri, 01 Jan 2027 20:51:51 GMT",
    "esito": "ok",
    "eps": 100,
    "ultimo": "2027-01-01"
@@ -253,6 +262,16 @@
    "eps": 100,
    "ultimo": "2026-12-31"
   },
+  "a1539194407": {
+   "fonte": "apple:1539194407",
+   "feed": "https://feeds.megaphone.fm/cosemoltoamericane",
+   "apple": "1539194407",
+   "visto": "2027-01-01",
+   "lm": "Thu, 31 Dec 2026 23:59:33 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-31"
+  },
   "a1542508909": {
    "fonte": "apple:1542508909",
    "feed": "https://feeds.megaphone.fm/crimeandcomedy",
@@ -309,8 +328,8 @@
    "feed": "https://www.spreaker.com/show/4778249/episodes/feed",
    "apple": "1552890064",
    "visto": "2027-01-01",
-   "etag": "W/\"f8a5a7d0ceb36b6785f1603892668de7\"",
-   "lm": "Sat, 26 Dec 2026 16:29:30 GMT",
+   "etag": "W/\"fc7ba2afc9d711fa11dbfa1e5a01af12\"",
+   "lm": "Fri, 01 Jan 2027 21:09:46 GMT",
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-26"
@@ -330,7 +349,7 @@
    "feed": "https://feeds.megaphone.fm/SIS6177785836",
    "apple": "1558665560",
    "visto": "2027-01-01",
-   "lm": "Fri, 01 Jan 2027 10:35:53 GMT",
+   "lm": "Fri, 01 Jan 2027 20:35:06 GMT",
    "esito": "ok",
    "eps": 100,
    "ultimo": "2027-01-01"
@@ -616,6 +635,16 @@
    "eps": 79,
    "ultimo": "2026-12-19"
   },
+  "a1780196188": {
+   "fonte": "apple:1780196188",
+   "feed": "https://feeds.megaphone.fm/MNTHA9067343076",
+   "apple": "1780196188",
+   "visto": "2027-01-01",
+   "lm": "Thu, 31 Dec 2026 23:00:00 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2026-12-31"
+  },
   "a1781213268": {
    "fonte": "apple:1781213268",
    "feed": "https://feeds.megaphone.fm/SONY4300078217",
@@ -804,11 +833,11 @@
    "feed": "https://www.spreaker.com/show/6755193/episodes/feed",
    "apple": "1896716561",
    "visto": "2027-01-01",
-   "etag": "W/\"e0ae4ad26a2834f8e0e468c62977e75f\"",
-   "lm": "Tue, 29 Dec 2026 19:25:32 GMT",
+   "etag": "W/\"3fd142dff6c9ba7fb82a3d70e220b52f\"",
+   "lm": "Fri, 01 Jan 2027 13:01:35 GMT",
    "esito": "ok",
-   "eps": 54,
-   "ultimo": "2026-12-29"
+   "eps": 55,
+   "ultimo": "2027-01-01"
   },
   "a262026947": {
    "fonte": "apple:262026947",
@@ -837,7 +866,7 @@
    "feed": "https://feeds.megaphone.fm/mistergadgetdaily",
    "apple": "501023973",
    "visto": "2026-12-31",
-   "lm": "Fri, 01 Jan 2027 03:00:00 GMT",
+   "lm": "Fri, 01 Jan 2027 21:16:15 GMT",
    "esito": "ok",
    "eps": 100,
    "ultimo": "2027-01-01"
@@ -847,11 +876,11 @@
    "feed": "https://feeds.easypodcast.it/EasyApple",
    "apple": "523499126",
    "visto": "2026-12-27",
-   "etag": "\"6b2efed0-13df58\"",
-   "lm": "Fri, 25 Dec 2026 23:40:00 GMT",
+   "etag": "\"6b37ea02-13eaf6\"",
+   "lm": "Fri, 01 Jan 2027 18:01:38 GMT",
    "esito": "ok",
    "eps": 100,
-   "ultimo": "2026-12-25"
+   "ultimo": "2027-01-01"
   },
   "a673995033": {
    "fonte": "apple:673995033",
@@ -1009,7 +1038,11 @@
    "fonte": "apple:1575380800",
    "feed": "https://www.repubblica.it/servizi/rss/musica_2017.xml",
    "apple": "1575380800",
-   "esito": "errore: HTTPError: HTTP Error 403: Forbidden"
+   "etag": "\"156f9-55babc89e699a\"",
+   "lm": "Mon, 16 Oct 2017 15:37:26 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2015-11-14"
   },
   "astrosemplice": {
    "fonte": "apple:1506717280",
@@ -1175,7 +1208,7 @@
    "fonte": "apple:1650816753",
    "feed": "https://video.repubblica.it/php/services/podcast.php?skip=0&max=50&domain=repubblicatv&force=dcmgpd&refresh=dcmgpd&category_name=dieci-in-condo",
    "apple": "1650816753",
-   "lm": "Fri, 01 Jan 2027 12:48:01 GMT",
+   "lm": "Fri, 01 Jan 2027 21:20:28 GMT",
    "esito": "ok",
    "eps": 50,
    "ultimo": "2024-05-27"
@@ -1474,7 +1507,7 @@
    "feed": "",
    "esito": "ok",
    "eps": 100,
-   "ultimo": "2026-12-31",
+   "ultimo": "2027-01-01",
    "altro": [
     "Playlist → /programmi/fahrenheit/playlist"
    ]
@@ -1579,7 +1612,7 @@
    "feed": "",
    "esito": "ok",
    "eps": 100,
-   "ultimo": "2026-12-31",
+   "ultimo": "2027-01-01",
    "altro": [
     "Playlist → /programmi/hollywoodparty/playlist"
    ]
@@ -1617,15 +1650,15 @@
    "feed": "https://feeds.megaphone.fm/IPS8860333488",
    "apple": "1616476688",
    "lm": "Fri, 01 Jan 2027 07:30:00 GMT",
-   "esito": "ok",
-   "eps": 100,
-   "ultimo": "2027-01-01",
    "prove": 10,
    "esempi": [
     "Milano, 14 maggio 1977 · 85 s · Altre Indagini è un podcast per le persone abbonate al Post , che racconta le grandi vicende che hanno cambiato l’Italia: per ascoltarlo ⁠⁠puoi abbonarti al Pos",
     "Milano, 12 dicembre 1969 · 629 s · Ogni due mesi c’è Altre Indagini: altre storie di Stefano Nazzi per le persone abbonate al Post. Per ascoltare Altre Indagini, abbonati al Post . Se hai già un ",
     "Giarre, 17 ottobre 1980 · 597 s · Ogni due mesi c’è Altre Indagini: altre storie di Stefano Nazzi per le persone abbonate al Post. Per ascoltare Altre Indagini, abbonati al Post .\nIl 17 ottobre "
-   ]
+   ],
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2027-01-01"
   },
   "infuga": {
    "fonte": "apple:1789364267",
@@ -1746,7 +1779,7 @@
    "fonte": "apple:1760775015",
    "feed": "https://feeds.megaphone.fm/manasportroma",
    "apple": "1760775015",
-   "lm": "Fri, 01 Jan 2027 12:00:00 GMT",
+   "lm": "Fri, 01 Jan 2027 16:00:00 GMT",
    "esito": "ok",
    "eps": 100,
    "ultimo": "2027-01-01"
@@ -1888,10 +1921,10 @@
    "fonte": "apple:1214715973",
    "feed": "https://anchor.fm/s/13d94c8/podcast/rss",
    "apple": "1214715973",
-   "etag": "W/\"19cd6d-E+C3uOweB7lleCn8ahkgqy9DunA\"",
+   "etag": "W/\"19d152-ebydqMdtt8W1+NQ8piPM8UUmEP8\"",
    "esito": "ok",
    "eps": 100,
-   "ultimo": "2026-12-29"
+   "ultimo": "2027-01-01"
   },
   "nessunluogo": {
    "fonte": "apple:673961966",
@@ -2340,10 +2373,10 @@
    "fonte": "apple:6785390300",
    "feed": "https://feed.podbean.com/radiosportiva/feed.xml",
    "apple": "6785390300",
-   "etag": "W/\"831bde8a43d9814c28e65a68f23032a1\"",
+   "etag": "W/\"3511859bcc9294828245c48d5dc16df8\"",
    "esito": "ok",
    "eps": 100,
-   "ultimo": "2026-12-31"
+   "ultimo": "2027-01-01"
   },
   "srebrenica": {
    "fonte": "apple:1824430413",
@@ -2422,7 +2455,7 @@
    "fonte": "apple:1628121379",
    "feed": "https://video.repubblica.it/php/services/podcast.php?skip=0&max=50&domain=repubblicatv&force=dcmgpd&refresh=dcmgpd&category_name=storie-italiane-2023",
    "apple": "1628121379",
-   "lm": "Fri, 01 Jan 2027 12:48:05 GMT",
+   "lm": "Fri, 01 Jan 2027 21:20:31 GMT",
    "esito": "ok",
    "eps": 49,
    "ultimo": "2023-06-26"
