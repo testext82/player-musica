@@ -17,15 +17,15 @@
    "feed": "https://feeds.megaphone.fm/AMCS1442884114",
    "apple": "1275152867",
    "visto": "2027-01-01",
-   "lm": "Thu, 31 Dec 2026 04:50:00 GMT",
+   "lm": "Fri, 01 Jan 2027 04:50:00 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2027-01-01",
    "prove": 2,
    "esempi": [
     "Elon Musk lancia Grok l'avversario di ChatGPT · 355 s · In questa puntata esploriamo il lancio del nuovo modello di intelligenza artificiale di Elon Musk, Grok di xAi. Solo per gli abbonati Premium+, Grok promette di",
     "In arrivo gli abbonamenti di Instagram per i creator · 355 s · Instagram lancia anche in Italia l'abbonamento mensile per finanziare i creatori di contenuti. Come avviene su Patreon e altre piattaforme, gli utenti potranno "
-   ],
-   "esito": "ok",
-   "eps": 100,
-   "ultimo": "2026-12-31"
+   ]
   },
   "a128515507": {
    "fonte": "apple:128515507",
@@ -42,11 +42,11 @@
    "feed": "https://podcasts.files.bbci.co.uk/p02nq0gn.rss",
    "apple": "135067274",
    "visto": "2027-01-01",
-   "etag": "\"3c2da59cdbfd58fe027d78dd425e0873\"",
-   "lm": "Thu, 31 Dec 2026 15:33:27 GMT",
+   "etag": "\"e21d0779c239b02ac1176e7abf416b8d\"",
+   "lm": "Fri, 01 Jan 2027 05:46:12 GMT",
    "esito": "ok",
    "eps": 100,
-   "ultimo": "2026-12-31"
+   "ultimo": "2027-01-01"
   },
   "a1392985832": {
    "fonte": "apple:1392985832",
@@ -84,10 +84,10 @@
    "feed": "https://podcast.nicolaporro.it/podcast.rss",
    "apple": "1440282187",
    "visto": "2027-01-01",
-   "etag": "W/\"bf83c9d9af35f35820c642fda6b70585\"",
-   "lm": "Fri, 01 Jan 2027 01:39:07 GMT",
+   "etag": "W/\"16a3f5676e59b8477050225ba9802ad8\"",
+   "lm": "Fri, 01 Jan 2027 10:52:57 GMT",
    "esito": "ok",
-   "eps": 54,
+   "eps": 53,
    "ultimo": "2026-12-31"
   },
   "a1448127905": {
@@ -127,8 +127,8 @@
    "feed": "https://www.spreaker.com/show/4672101/episodes/feed",
    "apple": "1485097768",
    "visto": "2026-12-23",
-   "etag": "W/\"90063c0b8138c781b12e6d895a10176b\"",
-   "lm": "Sat, 19 Dec 2026 08:04:25 GMT",
+   "etag": "W/\"c4e785b1147721bf6cf47852479fb592\"",
+   "lm": "Fri, 01 Jan 2027 11:13:24 GMT",
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-19"
@@ -178,10 +178,10 @@
    "feed": "https://feeds.megaphone.fm/RCS6570791877",
    "apple": "1511917213",
    "visto": "2027-01-01",
-   "lm": "Thu, 31 Dec 2026 20:52:43 GMT",
+   "lm": "Fri, 01 Jan 2027 12:13:07 GMT",
    "esito": "ok",
    "eps": 100,
-   "ultimo": "2026-12-31"
+   "ultimo": "2027-01-01"
   },
   "a1516443261": {
    "fonte": "apple:1516443261",
@@ -308,7 +308,7 @@
    "fonte": "apple:1552890064",
    "feed": "https://www.spreaker.com/show/4778249/episodes/feed",
    "apple": "1552890064",
-   "visto": "2026-12-28",
+   "visto": "2027-01-01",
    "etag": "W/\"f8a5a7d0ceb36b6785f1603892668de7\"",
    "lm": "Sat, 26 Dec 2026 16:29:30 GMT",
    "esito": "ok",
@@ -330,10 +330,10 @@
    "feed": "https://feeds.megaphone.fm/SIS6177785836",
    "apple": "1558665560",
    "visto": "2027-01-01",
-   "lm": "Thu, 31 Dec 2026 21:56:58 GMT",
+   "lm": "Fri, 01 Jan 2027 10:35:53 GMT",
    "esito": "ok",
    "eps": 100,
-   "ultimo": "2026-12-31"
+   "ultimo": "2027-01-01"
   },
   "a1561208999": {
    "fonte": "apple:1561208999",
@@ -360,10 +360,10 @@
    "feed": "https://feeds.megaphone.fm/pilloledistoria",
    "apple": "1571275972",
    "visto": "2027-01-01",
-   "lm": "Thu, 31 Dec 2026 11:00:00 GMT",
+   "lm": "Fri, 01 Jan 2027 11:00:00 GMT",
    "esito": "ok",
    "eps": 100,
-   "ultimo": "2026-12-31"
+   "ultimo": "2027-01-01"
   },
   "a1590831722": {
    "fonte": "apple:1590831722",
@@ -421,7 +421,7 @@
    "feed": "https://www.omnycontent.com/d/playlist/60311b15-274a-4e3f-8ba9-ac3000834f37/1c4241fc-691d-4819-b5b3-aea000d3b091/85f73d48-104b-401e-9ea7-aea000d3b0a9/podcast.rss",
    "apple": "1626082149",
    "visto": "2026-12-31",
-   "etag": "W/\"061b67513a526f3e7392df2bbf876f38a2ed2d6a\"",
+   "etag": "W/\"636b390b3d7ad76147b4e4e4a4c35e8876d8dce5\"",
    "esito": "ok",
    "eps": 80,
    "ultimo": "2026-12-17"
@@ -430,7 +430,7 @@
    "fonte": "apple:1632793641",
    "feed": "https://anchor.fm/s/730a413c/podcast/rss",
    "apple": "1632793641",
-   "visto": "2026-12-30",
+   "visto": "2027-01-01",
    "etag": "W/\"3ef2f-wIYZ00ntu2VzpjwQLY4ndNJCN4I\"",
    "esito": "ok",
    "eps": 100,
@@ -441,7 +441,7 @@
    "feed": "https://www.omnycontent.com/d/playlist/60311b15-274a-4e3f-8ba9-ac3000834f37/dff1ef20-3565-4c1e-be89-b09a00d58076/6c9eb625-3d78-4b7d-a842-b09a00d580ae/podcast.rss",
    "apple": "1637354322",
    "visto": "2026-12-24",
-   "etag": "W/\"c309c5f9ed9ed53b27597e82aaced18fffeee233\"",
+   "etag": "W/\"75853bb593ea8620fa4ca1013c16bb066ff65f81\"",
    "esito": "ok",
    "eps": 100,
    "ultimo": "2026-12-23"
@@ -592,7 +592,7 @@
    "fonte": "apple:1766168883",
    "feed": "https://www.spreaker.com/show/6408961/episodes/feed",
    "apple": "1766168883",
-   "visto": "2026-12-31",
+   "visto": "2027-01-01",
    "etag": "W/\"384c8d11785a5437b5c3f1b5a80dc446\"",
    "lm": "Thu, 03 Dec 2026 10:01:49 GMT",
    "esito": "ok",
@@ -765,11 +765,11 @@
    "fonte": "apple:1861335841",
    "feed": "https://anchor.fm/s/10cc2b368/podcast/rss",
    "apple": "1861335841",
-   "visto": "2026-12-27",
-   "etag": "W/\"1d7bd6-3fuJ/sDwlabTow/HqgbcrE1hldg\"",
+   "visto": "2027-01-01",
+   "etag": "W/\"1da928-wXn7VOay3MLFm+8J2UaclfKSvu8\"",
    "esito": "ok",
    "eps": 100,
-   "ultimo": "2026-12-30"
+   "ultimo": "2027-01-01"
   },
   "a1869867257": {
    "fonte": "apple:1869867257",
@@ -837,10 +837,10 @@
    "feed": "https://feeds.megaphone.fm/mistergadgetdaily",
    "apple": "501023973",
    "visto": "2026-12-31",
-   "lm": "Thu, 31 Dec 2026 17:32:34 GMT",
+   "lm": "Fri, 01 Jan 2027 03:00:00 GMT",
    "esito": "ok",
    "eps": 100,
-   "ultimo": "2026-12-31"
+   "ultimo": "2027-01-01"
   },
   "a523499126": {
    "fonte": "apple:523499126",
@@ -886,7 +886,7 @@
    "fonte": "apple:6817022205",
    "feed": "https://feeds.megaphone.fm/AMCS1492165770",
    "apple": "6817022205",
-   "visto": "2026-12-31",
+   "visto": "2027-01-01",
    "lm": "Tue, 22 Dec 2026 18:31:39 GMT",
    "esito": "ok",
    "eps": 11,
@@ -896,7 +896,7 @@
    "fonte": "apple:6835806172",
    "feed": "https://anchor.fm/s/11a01aa84/podcast/rss",
    "apple": "6835806172",
-   "visto": "2026-12-31",
+   "visto": "2027-01-01",
    "etag": "W/\"36420-m8GCnot84vp3MZgJoLFYFXqZ2XI\"",
    "esito": "ok",
    "eps": 25,
@@ -1009,11 +1009,7 @@
    "fonte": "apple:1575380800",
    "feed": "https://www.repubblica.it/servizi/rss/musica_2017.xml",
    "apple": "1575380800",
-   "etag": "\"156f9-55babc89e699a\"",
-   "lm": "Mon, 16 Oct 2017 15:37:26 GMT",
-   "esito": "ok",
-   "eps": 100,
-   "ultimo": "2015-11-14"
+   "esito": "errore: HTTPError: HTTP Error 403: Forbidden"
   },
   "astrosemplice": {
    "fonte": "apple:1506717280",
@@ -1103,11 +1099,11 @@
    "fonte": "apple:672288149",
    "feed": "https://feeds.simplecast.com/PZJfeyt0",
    "apple": "672288149",
-   "etag": "W/\"56dabcd469c5c07d19b222b40107daf8\"",
-   "lm": "Wed, 30 Dec 2026 13:06:39 GMT",
+   "etag": "W/\"391f4e22c36cce1fa4e75cc1f805a62f\"",
+   "lm": "Fri, 01 Jan 2027 11:07:32 GMT",
    "esito": "ok",
    "eps": 30,
-   "ultimo": "2026-12-30"
+   "ultimo": "2027-01-01"
   },
   "calciostoria": {
    "fonte": "apple:1771308908",
@@ -1179,7 +1175,7 @@
    "fonte": "apple:1650816753",
    "feed": "https://video.repubblica.it/php/services/podcast.php?skip=0&max=50&domain=repubblicatv&force=dcmgpd&refresh=dcmgpd&category_name=dieci-in-condo",
    "apple": "1650816753",
-   "lm": "Fri, 01 Jan 2027 02:44:43 GMT",
+   "lm": "Fri, 01 Jan 2027 12:48:01 GMT",
    "esito": "ok",
    "eps": 50,
    "ultimo": "2024-05-27"
@@ -1544,10 +1540,10 @@
    "fonte": "apple:1695901195",
    "feed": "https://feeds.megaphone.fm/CPS2408869581",
    "apple": "1695901195",
-   "lm": "Wed, 30 Dec 2026 16:44:10 GMT",
+   "lm": "Fri, 01 Jan 2027 06:00:00 GMT",
    "esito": "ok",
    "eps": 100,
-   "ultimo": "2026-12-30"
+   "ultimo": "2027-01-01"
   },
   "giornoxgiorno": {
    "fonte": "apple:1522058082",
@@ -1620,16 +1616,16 @@
    "fonte": "apple:1616476688",
    "feed": "https://feeds.megaphone.fm/IPS8860333488",
    "apple": "1616476688",
-   "lm": "Thu, 31 Dec 2026 18:14:05 GMT",
+   "lm": "Fri, 01 Jan 2027 07:30:00 GMT",
+   "esito": "ok",
+   "eps": 100,
+   "ultimo": "2027-01-01",
    "prove": 10,
    "esempi": [
     "Milano, 14 maggio 1977 · 85 s · Altre Indagini è un podcast per le persone abbonate al Post , che racconta le grandi vicende che hanno cambiato l’Italia: per ascoltarlo ⁠⁠puoi abbonarti al Pos",
     "Milano, 12 dicembre 1969 · 629 s · Ogni due mesi c’è Altre Indagini: altre storie di Stefano Nazzi per le persone abbonate al Post. Per ascoltare Altre Indagini, abbonati al Post . Se hai già un ",
     "Giarre, 17 ottobre 1980 · 597 s · Ogni due mesi c’è Altre Indagini: altre storie di Stefano Nazzi per le persone abbonate al Post. Per ascoltare Altre Indagini, abbonati al Post .\nIl 17 ottobre "
-   ],
-   "esito": "ok",
-   "eps": 100,
-   "ultimo": "2026-12-01"
+   ]
   },
   "infuga": {
    "fonte": "apple:1789364267",
@@ -1750,10 +1746,10 @@
    "fonte": "apple:1760775015",
    "feed": "https://feeds.megaphone.fm/manasportroma",
    "apple": "1760775015",
-   "lm": "Thu, 31 Dec 2026 20:29:29 GMT",
+   "lm": "Fri, 01 Jan 2027 12:00:00 GMT",
    "esito": "ok",
    "eps": 100,
-   "ultimo": "2026-12-31"
+   "ultimo": "2027-01-01"
   },
   "maperche": {
    "fonte": "apple:1666594164",
@@ -2004,7 +2000,7 @@
    "feed": "",
    "esito": "ok",
    "eps": 100,
-   "ultimo": "2026-12-31"
+   "ultimo": "2027-01-01"
   },
   "paoloconte": {
    "fonte": "apple:1717758259",
@@ -2426,7 +2422,7 @@
    "fonte": "apple:1628121379",
    "feed": "https://video.repubblica.it/php/services/podcast.php?skip=0&max=50&domain=repubblicatv&force=dcmgpd&refresh=dcmgpd&category_name=storie-italiane-2023",
    "apple": "1628121379",
-   "lm": "Fri, 01 Jan 2027 02:44:47 GMT",
+   "lm": "Fri, 01 Jan 2027 12:48:05 GMT",
    "esito": "ok",
    "eps": 49,
    "ultimo": "2023-06-26"
@@ -2500,17 +2496,17 @@
    "fonte": "apple:1434243021",
    "feed": "https://feeds.megaphone.fm/AMCS7780999547",
    "apple": "1434243021",
-   "lm": "Tue, 29 Dec 2026 11:30:00 GMT",
+   "lm": "Fri, 01 Jan 2027 04:00:00 GMT",
    "esito": "ok",
    "eps": 100,
-   "ultimo": "2026-12-29"
+   "ultimo": "2027-01-01"
   },
   "tuttalacitta": {
    "fonte": "rai:tuttalacittaneparla",
    "feed": "",
    "esito": "ok",
    "eps": 100,
-   "ultimo": "2026-12-31"
+   "ultimo": "2027-01-01"
   },
   "tutticonv": {
    "fonte": "apple:560454583",
